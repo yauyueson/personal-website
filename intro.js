@@ -12,9 +12,10 @@
     'use strict';
 
     var HOLD = 350;    // the mark stands still
+    var LATE = 550;    // on screen this long before we could start: too late, show the page
     var MOVE = 1450;   // the bars part
     var LIMIT = 3000;  // from first paint to the bare page, whatever happens
-    var EASE = 'cubic-bezier(0.72, 0, 0.22, 1)';   // heavy start, long settle, no overshoot
+    var EASE = 'cubic-bezier(0.65, 0, 0.25, 1)';   // heavy start, long settle, no overshoot
 
     var root = document.documentElement;
     var overlay = document.querySelector('.intro');
@@ -142,7 +143,7 @@
             // The mark may have been on screen for a while already (slow script)
             var paint = performance.getEntriesByType('paint')[0];
             var shown = overlay.hasAttribute('data-replay') || !paint ? 0 : performance.now() - paint.startTime;
-            if (window.scrollY > 0 || shown + MOVE > LIMIT) return finish();
+            if (window.scrollY > 0 || shown > LATE) return finish();
             var hold = Math.max(0, HOLD - shown);
 
             clearTimeout(window.introTimer);
@@ -155,8 +156,8 @@
             animate(part('cover'), { clipPath: s.cover }, hold, MOVE, EASE);
             animate(part('edges'), { clipPath: s.edges }, hold, MOVE, EASE);
             // The gap inside the mark is white paper; the sheet comes up in it as the bars leave
-            animate(part('paper'), { opacity: [1, 0] }, hold + 120, 360);
-            animate(part('edges'), { opacity: [0, 1] }, hold + 120, 360);
+            animate(part('paper'), { opacity: [1, 0] }, hold + 180, 220);
+            animate(part('edges'), { opacity: [0, 1] }, hold + 180, 220);
             animate(overlay.querySelector('svg'), { opacity: [0, 0] }, 0, 1);
             // The small mark in the nav strip returns once the bars have landed
             animate(document.querySelector('.ds-who svg'), { opacity: [0, 1] }, hold + MOVE - 220, 220);
