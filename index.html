@@ -55,11 +55,11 @@
     }
     .intro div { position: absolute; inset: 0; }
     .intro-paper, .intro-cover { background: #fff; }
-    .intro-cover, .intro-left, .intro-right { clip-path: polygon(0 0, 0 0, 0 0); }
-    .intro-left, .intro-right { background: #1a1a18; }
+    .intro-cover, .intro-edges, .intro-left, .intro-right { clip-path: polygon(0 0, 0 0, 0 0); }
+    .intro-edges, .intro-left, .intro-right { background: #1a1a18; }
     .intro svg { position: absolute; inset: 0; margin: auto; height: 42%; aspect-ratio: 38 / 80; fill: #1a1a18; }
     </style>
-    <script src="intro.js" defer></script>
+    <script src="intro.js" defer onerror="document.documentElement.removeAttribute('data-intro')"></script>
     <script src="shell.js" defer></script>
     <script src="vendor/gsap/gsap.min.js" defer></script>
     <script src="vendor/gsap/ScrollTrigger.min.js" defer></script>
@@ -117,7 +117,7 @@
 </head>
 
 <body class="ds ds-home">
-    <div class="intro" aria-hidden="true"><div class="intro-paper"></div><div class="intro-cover"></div><div class="intro-left"></div><div class="intro-right"></div><svg viewBox="0 0 38 80" focusable="false"><polygon points="0,0 11,6 11,80 0,80"/><polygon points="27,24 38,18 38,80 27,80"/></svg></div>
+    <div class="intro" aria-hidden="true"><div class="intro-paper"></div><div class="intro-cover"></div><div class="intro-edges"></div><div class="intro-left"></div><div class="intro-right"></div><svg viewBox="0 0 38 80" focusable="false"><polygon points="0,0 11,6 11,80 0,80"/><polygon points="27,24 38,18 38,80 27,80"/></svg></div>
     <a class="ds-skip" href="#main">Skip to content</a>
     <div class="ds-frame">
     <div class="ds-border">

@@ -46,7 +46,7 @@ No build, lint, or test commands exist.
 
 ### Page Flow
 
-1. **`index.html`** — Homepage (cover + portfolio merged, 2026-12 redesign, "drawing set" direction): 8-project index + a rail (Films / Websites / Research) + title block in the first screen, then Research, About + Contact, footer title block. Loads `shell.js` + `animations.js`.
+1. **`index.html`** — Homepage (cover + portfolio merged, 2026-12 redesign, "drawing set" direction): 8-project index + a rail (Films / Websites / Research) + title block in the first screen, then Research, About + Contact, footer title block. Loads `intro.js` (first visit only) + `shell.js` + `animations.js`.
 2. **`home.html`** — Retired. Vercel 301s it to `/` (`vercel.json`); the file is only a meta-refresh + canonical fallback. Don't link to it.
 3. **`projects/*.html`** — Individual project pages (7 total). Load `animations.js`. All paths use `../` prefix for assets.
 4. **`films.html`** — Films: screening room + film strip (`films.js`, click-to-load youtube-nocookie). **`films/*.html`** — pages for films with their own material (The X; Extraction, Control): project layout, `../` paths, also load `films.js`. **`websites.html`** — Websites: three stacked 3D renders of Datum on a laptop and phones, with two weekly figures laid over them as type (update them with `scripts/update-datum.py`, never by hand). Both root-relative, load `shell.js` + `animations.js`.
@@ -58,6 +58,7 @@ No build, lint, or test commands exist.
 - **`style.css`** — Single shared stylesheet. Top: drawing-set FAMILY tokens (shared with Datum) then SITE tokens (red pencil). Bottom: drawing-set family components (`.ds-*`) then site page layouts (`.idx-*`, `.home-*`, `.prj-*`). In between: base reset and the research-article body styles (§12). The legacy header/nav/footer/project rules were removed once every page moved to the drawing set.
 - **`films.js`** — Films page only: swaps the film on the stage and loads the youtube-nocookie iframe on Play.
 - **`shell.js`** — Drawing-set nav shell (family layer): mobile Menu and the site plaque (sheet index of sites). No GSAP dependency.
+- **`intro.js`** — Homepage opening (first visit only; `?intro=1` replays it). Native Web Animations, no GSAP. The decision to play, its CSS and the 3s fallback are inline in `index.html`. Spec: `DESIGN-GUIDELINES.md` §13 "Opening".
 - **`animations.js`** — Shared GSAP + ScrollTrigger animation engine. Auto-detects page context and runs appropriate animations. All functions are wrapped in an IIFE.
 - **`DESIGN-GUIDELINES.md`** — Comprehensive design spec: colors, typography, spacing, animation catalog, (§12) the article/research system and (§13) the drawing-set system that every page now uses; §2–8 are a record of the retired design. **Read this before making visual changes.**
 - **`research/_template.html`** — Reference skeleton for new articles (underscore prefix means "not a published article" — do not link).

@@ -10,7 +10,14 @@
     // Respect user preference for reduced motion
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    if (typeof gsap === 'undefined') return;
+    // GSAP did not load: show everything style.css pre-hides, then stop
+    if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') {
+        document.querySelectorAll('[data-reveal]').forEach(el => {
+            el.style.opacity = 1;
+            el.style.transform = 'none';
+        });
+        return;
+    }
 
     // Register ScrollTrigger plugin
     gsap.registerPlugin(ScrollTrigger);

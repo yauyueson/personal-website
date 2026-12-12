@@ -14,7 +14,7 @@
     var HOLD = 350;    // the mark stands still
     var MOVE = 1450;   // the bars part
     var LIMIT = 3000;  // from first paint to the bare page, whatever happens
-    var EASE = 'cubic-bezier(0.7, 0, 0.15, 1)';   // heavy start, long settle, no overshoot
+    var EASE = 'cubic-bezier(0.72, 0, 0.22, 1)';   // heavy start, long settle, no overshoot
 
     var root = document.documentElement;
     var overlay = document.querySelector('.intro');
@@ -66,41 +66,67 @@
         var u = mark.width / 38;
         var rule = parseFloat(getComputedStyle(frame).borderLeftWidth);
 
-        // Desktop: the first sheet closes on its own rule. Phones: the frame
-        // runs on past the screen, so the bars stop at the screen edge.
+        // Browsers draw borders on whole device pixels; land on the same ones
+        function snap(v) {
+            var dpr = window.devicePixelRatio || 1;
+            return Math.round(v * dpr) / dpr;
+        }
+
+        var left = snap(f.left), right = snap(f.right), top = snap(f.top);
+
+        // Desktop: the first sheet closes on its own rule, and the side rules stop
+        // where the paper gap (.idx::after) begins. Phones: the frame runs on past
+        // the screen, so everything ends just below its edge.
         var closed = parseFloat(getComputedStyle(sheet).marginBottom) > 0;
-        var end = closed ? sheet.getBoundingClientRect().bottom : f.bottom;
-        var top = f.top;
-        var bottom = Math.min(end, box.height);
+        var bottom = snap(closed ? sheet.getBoundingClientRect().bottom : f.bottom);
+        var foot = closed ? snap(bottom - rule + parseFloat(getComputedStyle(sheet, '::after').marginTop)) : bottom;
+        var below = box.height + 2 * rule;
+        bottom = Math.min(bottom, below);
+        foot = Math.min(foot, below);
 
         function at(x, y) {
             return [mark.left + x * u, mark.top + y * u];
         }
 
-        // The opening runs to the middle of each bar; the bar covers its edge.
-        function cover(tl, tr, br, bl, l, r) {
-            var W = box.width, H = box.height;
-            return polygon([
-                [0, 0], [W, 0], [W, H], [0, H], [0, 0],
-                [l, tl[1]], tl, tr, [r, tr[1]], [r, br[1]], [l, bl[1]], [l, tl[1]],
-                [0, 0]
-            ], 'evenodd');
+        // The opening between the bars' inner corners. It runs on to the middle
+        // of each bar, so the bar itself covers the edge and no seam can show.
+        // `trim` pulls the top and bottom in by the width of the frame rule.
+        function opening(c, trim) {
+            var t = trim || 0;
+            return [
+                [c.l, c.tl[1] + t], [c.tl[0], c.tl[1] + t], [c.tr[0], c.tr[1] + t], [c.r, c.tr[1] + t],
+                [c.r, c.y - t], [c.l, c.y - t], [c.l, c.tl[1] + t]
+            ];
         }
+
+        // White everywhere except the opening
+        function cover(c) {
+            var W = box.width, H = box.height;
+            return polygon([[0, 0], [W, 0], [W, H], [0, H], [0, 0]].concat(opening(c), [[0, 0]]), 'evenodd');
+        }
+
+        // The sheet's top and bottom rules, strung between the bars
+        function edges(c) {
+            return polygon(opening(c).concat(opening(c, rule), [[c.l, c.tl[1]]]), 'evenodd');
+        }
+
+        var from = { l: at(5.5, 0)[0], r: at(32.5, 0)[0], tl: at(11, 6), tr: at(27, 24), y: at(0, 80)[1] };
+        var to = {
+            l: left + rule / 2, r: right - rule / 2,
+            tl: [left + rule, top], tr: [right - rule, top], y: bottom
+        };
 
         return {
             left: [
                 polygon([at(0, 0), at(11, 6), at(11, 80), at(0, 80)]),
-                polygon([[f.left, top], [f.left + rule, top], [f.left + rule, bottom], [f.left, bottom]])
+                polygon([[left, top], [left + rule, top], [left + rule, foot], [left, foot]])
             ],
             right: [
                 polygon([at(27, 24), at(38, 18), at(38, 80), at(27, 80)]),
-                polygon([[f.right - rule, top], [f.right, top], [f.right, bottom], [f.right - rule, bottom]])
+                polygon([[right - rule, top], [right, top], [right, foot], [right - rule, foot]])
             ],
-            cover: [
-                cover(at(11, 6), at(27, 24), at(27, 80), at(11, 80), at(5.5, 0)[0], at(32.5, 0)[0]),
-                cover([f.left + rule, top], [f.right - rule, top], [f.right - rule, bottom], [f.left + rule, bottom],
-                    f.left + rule / 2, f.right - rule / 2)
-            ]
+            cover: [cover(from), cover(to)],
+            edges: [edges(from), edges(to)]
         };
     }
 
@@ -127,8 +153,10 @@
             var bar = animate(part('left'), { clipPath: s.left }, hold, MOVE, EASE);
             animate(part('right'), { clipPath: s.right }, hold, MOVE, EASE);
             animate(part('cover'), { clipPath: s.cover }, hold, MOVE, EASE);
+            animate(part('edges'), { clipPath: s.edges }, hold, MOVE, EASE);
             // The gap inside the mark is white paper; the sheet comes up in it as the bars leave
             animate(part('paper'), { opacity: [1, 0] }, hold + 120, 360);
+            animate(part('edges'), { opacity: [0, 1] }, hold + 120, 360);
             animate(overlay.querySelector('svg'), { opacity: [0, 0] }, 0, 1);
             // The small mark in the nav strip returns once the bars have landed
             animate(document.querySelector('.ds-who svg'), { opacity: [0, 1] }, hold + MOVE - 220, 220);

@@ -24,6 +24,7 @@ portfolio-site/
 ├── research.html           # Research index — long-form articles (reverse-chrono)
 ├── scripts/update-datum.py # Weekly figures on websites.html (not deployed)
 ├── style.css               # Shared stylesheet (drawing-set family + site layers)
+├── intro.js                # Homepage opening: the mark's bars uncover the sheet (first visit only)
 ├── animations.js           # GSAP + ScrollTrigger engine (all pages)
 ├── vendor/gsap/            # Self-hosted GSAP 3.12.7 + ScrollTrigger
 ├── images/
