@@ -11,8 +11,8 @@
 (function () {
     'use strict';
 
-    var HOLD = 350;    // the mark stands still
-    var LATE = 550;    // on screen this long before we could start: too late, show the page
+    var HOLD = 600;    // the mark stands still
+    var LATE = 800;    // on screen this long before we could start: too late, show the page
     var MOVE = 1450;   // the bars part
     var LIMIT = 3000;  // from first paint to the bare page, whatever happens
     var EASE = 'cubic-bezier(0.65, 0, 0.25, 1)';   // heavy start, long settle, no overshoot
