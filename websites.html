@@ -14,14 +14,14 @@
     <meta name="robots" content="index,follow,max-image-preview:large">
     <meta property="og:title" content="Websites | Yuchen Qiu">
     <meta property="og:description" content="Datum, an ARE study site: concept sheets with original drawings, quizzes, flashcards and practice exams.">
-    <meta property="og:image" content="https://yuchenqiu.com/images/datum/sheet-desktop.jpg">
+    <meta property="og:image" content="https://yuchenqiu.com/images/datum/laptop-2000.jpg">
     <meta property="og:url" content="https://yuchenqiu.com/websites.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Yuchen Qiu">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Websites | Yuchen Qiu">
     <meta name="twitter:description" content="Datum, an ARE study site: concept sheets with original drawings, quizzes, flashcards and practice exams.">
-    <meta name="twitter:image" content="https://yuchenqiu.com/images/datum/sheet-desktop.jpg">
+    <meta name="twitter:image" content="https://yuchenqiu.com/images/datum/laptop-2000.jpg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -76,47 +76,58 @@
         </header>
 
         <main id="main">
-        <header class="web-head">
-            <div>
-                <h1>Datum</h1>
+        <!-- Datum's numbers change weekly: run scripts/update-datum.py, do not
+             edit data-datum values by hand. The pictures are 3D renders; the
+             screens in them are real, signed-out pages of datumstudy.com. -->
+        <section class="web-stage is-paper" aria-labelledby="datum-name">
+            <picture>
+                <source media="(max-width: 640px)" type="image/avif" srcset="images/datum/laptop-tall-800.avif 800w, images/datum/laptop-tall-1400.avif 1400w" sizes="calc(100vw - 23px)">
+                <source media="(max-width: 640px)" srcset="images/datum/laptop-tall-800.jpg 800w, images/datum/laptop-tall-1400.jpg 1400w" sizes="calc(100vw - 23px)">
+                <source type="image/avif" srcset="images/datum/laptop-1200.avif 1200w, images/datum/laptop-2000.avif 2000w, images/datum/laptop-3200.avif 3200w, images/datum/laptop-3840.avif 3840w" sizes="calc(100vw - 56px)">
+                <img class="web-render" src="images/datum/laptop-2000.jpg" srcset="images/datum/laptop-1200.jpg 1200w, images/datum/laptop-2000.jpg 2000w" sizes="calc(100vw - 56px)" alt="Datum open on a laptop, showing a drawing of glulam and cross-laminated timber, and on a phone, showing the Acoustics STC/NRC/IIC sheet" width="3840" height="2160" fetchpriority="high" decoding="async">
+            </picture>
+            <div class="web-intro">
+                <h1 id="datum-name">Datum</h1>
                 <p>An ARE study site: what each of the six divisions tests, one concept sheet at a time.</p>
-            </div>
-            <span class="ds-label">Websites · public beta 2026</span>
-        </header>
-        <!-- Datum figures: as published on https://datumstudy.com/ (home page
-             counts and the six division links), checked 2026-12-11, and matched
-             against the site's source content (are-study/src/content/cards/en,
-             303 cards; per-card `divisions` tags; 1,780 drill items = flashcards).
-             Update by hand when Datum's numbers change. Screenshots taken the
-             same day. -->
-        <section class="web-data">
-            <div class="web-chart">
-                <h2>Concept sheets per ARE division</h2>
-                <p>A sheet can serve several divisions, so the six bars add up to more than 303.</p>
-                <ul class="web-bars">
-                    <li><b>PcM</b><span class="web-bar" style="--v: 50"><i></i><span>Practice Management</span></span><em>50</em></li>
-                    <li><b>PjM</b><span class="web-bar" style="--v: 115"><i></i><span>Project Management</span></span><em>115</em></li>
-                    <li><b>PA</b><span class="web-bar" style="--v: 174"><i></i><span>Programming &amp; Analysis</span></span><em>174</em></li>
-                    <li><b>PPD</b><span class="web-bar" style="--v: 220"><i></i><span>Project Planning &amp; Design</span></span><em>220</em></li>
-                    <li><b>PDD</b><span class="web-bar" style="--v: 205"><i></i><span>Project Development &amp; Documentation</span></span><em>205</em></li>
-                    <li><b>CE</b><span class="web-bar" style="--v: 192"><i></i><span>Construction &amp; Evaluation</span></span><em>192</em></li>
-                </ul>
-            </div>
-            <div class="web-side">
-                <h2>One sheet, as a reader sees it</h2>
-                <a class="web-shot" href="https://datumstudy.com/en/PPD/acoustics-stc-nrc-iic/"><picture><source srcset="images/datum/sheet-desktop.avif" type="image/avif"><img src="images/datum/sheet-desktop.jpg" alt="Datum concept sheet: Acoustics STC/NRC/IIC" width="1600" height="1000" decoding="async" fetchpriority="high"></picture></a>
-                <p>Each sheet pairs one concept with an original drawing; a quiz and flashcards then bring it back.</p>
                 <a class="site-btn" href="https://datumstudy.com/">Open datumstudy.com <span aria-hidden="true">↗</span></a>
             </div>
+            <div class="web-figures">
+                <dl>
+                    <div class="is-lead"><dt>Hours studied</dt><dd data-datum="hours" style="--chars: 3">250</dd></div>
+                </dl>
+                <p>As of <time data-datum="date" datetime="2026-12-12">2026-12-12</time>, updated weekly.</p>
+            </div>
         </section>
-        <dl class="web-totals">
-                <div><dt>Concept sheets</dt><dd>303</dd></div>
-                <div><dt>Original drawings</dt><dd>303</dd></div>
-                <div><dt>Quiz questions</dt><dd>422</dd></div>
-                <div><dt>Flashcards</dt><dd>1,780</dd></div>
-                <div><dt>Practice exams</dt><dd>12</dd></div>
-        </dl>
-        <p class="web-src">Figures as published on datumstudy.com, 2026-12-11.</p>
+        <section class="web-stage is-blue">
+            <picture>
+                <source media="(max-width: 640px)" type="image/avif" srcset="images/datum/phone-tall-800.avif 800w, images/datum/phone-tall-1400.avif 1400w" sizes="calc(100vw - 23px)">
+                <source media="(max-width: 640px)" srcset="images/datum/phone-tall-800.jpg 800w, images/datum/phone-tall-1400.jpg 1400w" sizes="calc(100vw - 23px)">
+                <source type="image/avif" srcset="images/datum/phone-1200.avif 1200w, images/datum/phone-2000.avif 2000w, images/datum/phone-3200.avif 3200w, images/datum/phone-3840.avif 3840w" sizes="calc(100vw - 56px)">
+                <img class="web-render" src="images/datum/phone-2000.jpg" srcset="images/datum/phone-1200.jpg 1200w, images/datum/phone-2000.jpg 2000w" sizes="calc(100vw - 56px)" alt="Datum on a phone, showing a sheet with a cutaway drawing of a retaining wall" width="3840" height="2160" loading="lazy" decoding="async">
+            </picture>
+            <div class="web-figures">
+                <dl>
+                    <div><dt>Registered accounts</dt><dd data-datum="readers">75</dd></div>
+                    <!-- datum:passed --><!-- /datum:passed -->
+                </dl>
+            </div>
+        </section>
+        <section class="web-stage is-tint">
+            <picture>
+                <source media="(max-width: 640px)" type="image/avif" srcset="images/datum/steps-tall-800.avif 800w, images/datum/steps-tall-1400.avif 1400w" sizes="calc(100vw - 23px)">
+                <source media="(max-width: 640px)" srcset="images/datum/steps-tall-800.jpg 800w, images/datum/steps-tall-1400.jpg 1400w" sizes="calc(100vw - 23px)">
+                <source type="image/avif" srcset="images/datum/steps-1200.avif 1200w, images/datum/steps-2000.avif 2000w, images/datum/steps-3200.avif 3200w, images/datum/steps-3840.avif 3840w" sizes="calc(100vw - 56px)">
+                <img class="web-render" src="images/datum/steps-2000.jpg" srcset="images/datum/steps-1200.jpg 1200w, images/datum/steps-2000.jpg 2000w" sizes="calc(100vw - 56px)" alt="Three phones on rising blocks, showing a Datum sheet, a quiz question and a flashcard" width="3840" height="2160" loading="lazy" decoding="async">
+            </picture>
+            <div class="web-figures">
+                <ul class="web-steps">
+                    <li>Sheets</li>
+                    <li>Quiz</li>
+                    <li>Flashcards</li>
+                </ul>
+                <p><a class="web-link" href="https://datumstudy.com/">datumstudy.com <span aria-hidden="true">↗</span></a></p>
+            </div>
+        </section>
         </main>
 
         <footer class="ds-foot">

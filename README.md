@@ -19,9 +19,10 @@ portfolio-site/
 ├── shell.js                # Drawing-set nav shell: mobile Menu + site plaque
 ├── films.html              # Films — screening room + film strip (films.js)
 ├── films/                  # A page each for The X and Extraction, Control
-├── websites.html           # Websites — Datum (data drawing + screenshot)
+├── websites.html           # Websites — Datum (three 3D renders + weekly figures)
 ├── films.js                # Films page: swap film, click-to-load youtube-nocookie
 ├── research.html           # Research index — long-form articles (reverse-chrono)
+├── scripts/update-datum.py # Weekly figures on websites.html (not deployed)
 ├── style.css               # Shared stylesheet (drawing-set family + site layers)
 ├── animations.js           # GSAP + ScrollTrigger engine (all pages)
 ├── vendor/gsap/            # Self-hosted GSAP 3.12.7 + ScrollTrigger
@@ -103,6 +104,10 @@ Every page loads `shell.js` and `animations.js` and shares the same nav strip an
 2. Add an `.art-row` link to `research.html` (and the homepage Research list), sorted by date descending
 3. Place article images in `images/research/[slug]/` per `DESIGN-GUIDELINES.md` §9.4 — keep originals in `_source/`, ship JPG + AVIF, cap longest side at 2000px
 4. Update prev/next links on adjacent articles when more than one exists
+
+### Update Datum's figures (weekly)
+
+`python3 scripts/update-datum.py --readers 80 --hours 275 --date 2026-12-19` (add `--passed N` to show exam divisions passed; without it that figure is not shown)
 
 ### Update Styles
 

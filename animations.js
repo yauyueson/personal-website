@@ -98,6 +98,24 @@
 
 
     /**
+     * Websites: the type on each lower screen settles in as it arrives.
+     * The renders never move or hide; scrolling stays native.
+     */
+    function initStageType() {
+        gsap.utils.toArray('.web-stage + .web-stage').forEach(stage => {
+            gsap.from(stage.querySelectorAll('.web-figures dl > div, .web-steps li, .web-figures > p'), {
+                y: 24,
+                opacity: 0,
+                duration: 0.7,
+                ease: 'power3.out',
+                stagger: 0.08,
+                clearProps: 'transform,opacity',
+                scrollTrigger: { trigger: stage, start: 'top 55%' }
+            });
+        });
+    }
+
+    /**
      * Initialize all animations based on page context
      */
     function init() {
@@ -107,6 +125,7 @@
         initIndexEntrance();
         initSheetTitleBlock();
         initDrawingReveal();
+        initStageType();
 
         // Refresh ScrollTrigger after all images load
         window.addEventListener('load', () => {
