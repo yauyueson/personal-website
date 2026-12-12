@@ -2890,7 +2890,7 @@ a.ds-site:hover {
 }
 
 /* ---------- Websites: Datum ----------
-   Three renders, one per screen, in plain document flow. Each fills the
+   3D renders, one per screen, in plain document flow. Each fills the
    frame; words and weekly figures are type laid over its empty left side.
    Sizes follow the stage (cqw), so 1440 and 2560 keep one composition.
    The height cap leaves the edge of the next picture in view. */
@@ -2917,11 +2917,6 @@ a.ds-site:hover {
     --web-ground: #e4e2dd;
 }
 
-.web-stage.is-blue {
-    --web-ground: #2c4899;
-    color: var(--paper);
-}
-
 .web-stage.is-tint {
     --web-ground: #cdd5ee;
 }
@@ -2934,12 +2929,7 @@ a.ds-site:hover {
     object-fit: cover;
 }
 
-/* The phone runs off the top; a shorter stage must not cut its foot */
-.is-blue .web-render {
-    object-position: center bottom;
-}
-
-/* Nor the top of the highest phone */
+/* A shorter stage must not cut the top of the highest phone */
 .is-tint .web-render {
     object-position: center 25%;
 }
@@ -3027,6 +3017,25 @@ a.ds-site:hover {
 .web-figures > p {
     margin-top: clamp(16px, 1.5cqw, 36px);
     font: 400 clamp(12px, 0.85cqw, 18px)/1.5 var(--font-mono);
+}
+
+/* A figure as one line of small type, under the steps */
+.web-figures .web-inline {
+    margin-top: clamp(16px, 1.5cqw, 36px);
+}
+
+.web-figures .web-inline > div {
+    flex: 0 1 auto;
+    flex-direction: row-reverse;
+    align-items: baseline;
+    gap: 0.6ch;
+}
+
+.web-figures .web-inline dt,
+.web-figures .web-inline dd {
+    margin: 0;
+    font: 500 clamp(13px, 1cqw, 22px)/1.35 var(--font-mono);
+    letter-spacing: 0;
 }
 
 /* Left to right on the blocks, top to bottom here */
@@ -3237,6 +3246,18 @@ a.ds-site:hover {
         padding: var(--s3);
         color: var(--ink);
         background: var(--paper);
+    }
+
+    .web-figures .web-inline {
+        grid-area: 3 / 1;
+        margin: 0;
+        padding: var(--s3) var(--s3) 0;
+        color: var(--ink);
+        background: var(--paper);
+    }
+
+    .web-figures .web-inline + p {
+        grid-area: 4 / 1;
     }
 
     .is-paper .web-figures > p {
