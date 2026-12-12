@@ -2485,10 +2485,6 @@ a.ds-site:hover {
     object-fit: cover;
 }
 
-.idx-also-img.is-top img {
-    object-position: top;
-}
-
 /* Research figures are drawings: shown whole, never cropped */
 .idx-also-img.is-fig {
     background: var(--paper);
