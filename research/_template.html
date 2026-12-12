@@ -9,8 +9,10 @@
     2. Replace [SLUG], [TITLE], [SUBTITLE], [DATE], [READING_TIME], [TAGS], [META_DESCRIPTION], [PROVENANCE]
     3. Replace TOC entries (one <li> per H2)
     4. Replace body sections (one <section> per H2, with id matching TOC anchor)
-    5. Update prev/next nav at bottom (or remove if first/last article)
+    5. Update the .prj-next nav at the bottom (back to index; add a next link when one exists)
     6. Add an entry to research.html index (sorted by date desc)
+    Shell: the .ds-strip and .ds-foot blocks must stay identical to the other pages
+    (DESIGN-GUIDELINES.md §13). The breadcrumb <b> holds the article title.
     7. Image assets: place in images/research/[slug]/ and reference as ../images/research/[slug]/foo.jpg
 -->
 <head>
@@ -40,8 +42,12 @@
     <meta name="twitter:image" content="https://yuchenqiu.com/images/research/[SLUG]/cover.jpg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital@0;1&family=Archivo:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&family=Libre+Baskerville:ital@0;1&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../style.css">
+    <script src="../shell.js" defer></script>
+    <script src="../vendor/gsap/gsap.min.js" defer></script>
+    <script src="../vendor/gsap/ScrollTrigger.min.js" defer></script>
+    <script src="../animations.js" defer></script>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -58,32 +64,48 @@
     }
     </script>
 </head>
-<body>
-    <header>
-        <a href="../home.html" class="logo"><img src="../images/mark-light.svg" alt="Yuchen Qiu" width="38" height="80"></a>
-        <nav>
-            <a href="../home.html">Projects</a>
-            <a href="../research.html" class="active">Research</a>
-            <a href="../home.html#about">About</a>
-            <a href="../home.html#contact">Contact</a>
-        </nav>
-    </header>
-
-    <main>
-        <article>
-            <section class="article-header" data-reveal>
-                <a href="../research.html" class="back-link">← Back to Research</a>
-                <div class="article-meta">
-                    <span>[DATE]</span>
-                    <span>[READING_TIME] min read</span>
-                    <span>[TAG_1]</span>
-                    <span>[TAG_2]</span>
+<body class="ds ds-article">
+    <a class="ds-skip" href="#main">Skip to content</a>
+    <div class="ds-frame">
+    <div class="ds-border">
+        <header class="ds-strip">
+            <a class="ds-who" href="../"><svg viewBox="0 0 38 80" aria-hidden="true" focusable="false"><polygon points="0,0 11,6 11,80 0,80" fill="currentColor"/><polygon points="27,24 38,18 38,80 27,80" fill="currentColor"/></svg>Yuchen Qiu</a>
+            <p class="ds-path"><a href="../research.html">Research</a><span aria-hidden="true">/</span><b>[TITLE]</b></p>
+            <button class="ds-menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+            <nav class="ds-nav" id="site-nav" aria-label="Primary">
+                <a href="../#projects">Projects</a>
+                <a href="../films.html">Films</a>
+                <a href="../websites.html">Websites</a>
+                <a href="../research.html" aria-current="true">Research</a>
+            </nav>
+            <div class="ds-plaque">
+                <button class="ds-plaque-btn" type="button" aria-expanded="false" aria-controls="site-list">yuchenqiu.com<span class="ds-caret" aria-hidden="true">▾</span><span class="sr-only">: other sites</span></button>
+                <div class="ds-plaque-panel" id="site-list" hidden>
+                    <p class="ds-label">Sites</p>
+                    <ul>
+                        <li><a class="ds-site" href="../" aria-current="true">yuchenqiu.com<small>Studio Liminal · you are here</small></a></li>
+                        <li><a class="ds-site" href="https://datumstudy.com/">datumstudy.com<small>ARE study, one concept at a time</small></a></li>
+                    </ul>
                 </div>
-                <h1>[TITLE]</h1>
-                <p class="article-subtitle">[SUBTITLE]</p>
-                <p class="article-byline">Yuchen Qiu</p>
-                <p class="article-provenance">[PROVENANCE — italic note about source / context. Optional.]</p>
-            </section>
+            </div>
+        </header>
+
+        <main id="main">
+        <article>
+            <header class="art-head">
+                <div class="art-title">
+                    <p class="ds-label">Research</p>
+                    <h1>[TITLE]</h1>
+                    <p class="art-sub">[SUBTITLE]</p>
+                    <p class="article-provenance">[PROVENANCE — italic note about source / context. Optional.]</p>
+                </div>
+                <dl class="art-facts">
+                    <div class="ds-cell"><dt class="ds-label">Published</dt><dd class="art-date">[DATE]</dd></div>
+                    <div class="ds-cell"><dt class="ds-label">Reading time</dt><dd>[READING_TIME] min read</dd></div>
+                    <div class="ds-cell is-wide"><dt class="ds-label">Author</dt><dd>Yuchen Qiu</dd></div>
+                    <div class="ds-cell is-wide"><dt class="ds-label">Topics</dt><dd class="art-tags">[TAG_1] · [TAG_2]</dd></div>
+                </dl>
+            </header>
 
             <nav class="article-toc" data-reveal aria-label="Table of contents">
                 <p class="article-toc-label">Contents</p>
@@ -140,19 +162,36 @@
             <aside class="article-acknowledgments" aria-label="Acknowledgments">
                 <p>Acknowledgments and co-author attribution go here.</p>
             </aside>
+            <nav class="ds-sheet prj-next is-single" aria-label="Article navigation">
+                <a href="../research.html"><span class="ds-label">← Back to</span><span class="ds-display">All research</span></a>
+                <!-- With a neighbouring article: drop "is-single" and add
+                <a href="next-slug.html" rel="next"><span class="ds-label">Next article →</span><span class="ds-display">[NEXT TITLE]</span></a> -->
+            </nav>
         </article>
+        </main>
 
-        <nav class="article-nav" aria-label="Article navigation">
-            <a href="../research.html" class="prev">← All articles</a>
-            <!-- <a href="next-slug.html" class="next">Next article →</a> -->
-        </nav>
-    </main>
-
-    <footer>
-        <span>© 2025 Yuchen Qiu</span>
-    </footer>
-    <script src="../vendor/gsap/gsap.min.js" defer></script>
-    <script src="../vendor/gsap/ScrollTrigger.min.js" defer></script>
-    <script src="../animations.js" defer></script>
+        <footer class="ds-foot">
+            <div>
+                <span class="ds-label">Studio</span>
+                <p class="ds-display">Studio Liminal <span lang="zh">间</span></p>
+            </div>
+            <div>
+                <span class="ds-label">Contact</span>
+                <p><a href="mailto:yauyueson@outlook.com">yauyueson@outlook.com</a><br>New York City</p>
+            </div>
+            <div>
+                <span class="ds-label">Sites</span>
+                <ul class="mono">
+                    <li><a href="../">yuchenqiu.com</a></li>
+                    <li><a href="https://datumstudy.com/">datumstudy.com</a></li>
+                </ul>
+            </div>
+            <div>
+                <span class="ds-label">Copyright</span>
+                <p class="mono">© 2026 Yuchen Qiu</p>
+            </div>
+        </footer>
+    </div>
+    </div>
 </body>
 </html>

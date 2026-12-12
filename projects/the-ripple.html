@@ -24,8 +24,13 @@
     <meta name="twitter:image" content="https://yuchenqiu.com/images/the-ripple.jpg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital@0;1&family=Archivo:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="preload" as="image" type="image/avif" imagesrcset="../images/the-ripple/01-aerial-1200.avif 1200w, ../images/the-ripple/01-aerial-2000.avif 2000w, ../images/the-ripple/01-aerial-3200.avif 3200w" imagesizes="(max-width: 900px) 94vw, calc(100vw - 420px)" fetchpriority="high">
     <link rel="stylesheet" href="../style.css">
+    <script src="../shell.js" defer></script>
+    <script src="../vendor/gsap/gsap.min.js" defer></script>
+    <script src="../vendor/gsap/ScrollTrigger.min.js" defer></script>
+    <script src="../animations.js" defer></script>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -39,112 +44,175 @@
     }
     </script>
 </head>
-<body>
-    <header>
-        <a href="../home.html" class="logo"><img src="../images/mark-light.svg" alt="Yuchen Qiu" width="38" height="80"></a>
-        <nav>
-            <a href="../home.html" class="active">Projects</a>
-            <a href="../research.html">Research</a>
-            <a href="../home.html#about">About</a>
-            <a href="../home.html#contact">Contact</a>
-        </nav>
-    </header>
+<body class="ds ds-project">
+    <a class="ds-skip" href="#main">Skip to content</a>
+    <div class="ds-frame">
+    <div class="ds-border">
+        <header class="ds-strip">
+            <a class="ds-who" href="../"><svg viewBox="0 0 38 80" aria-hidden="true" focusable="false"><polygon points="0,0 11,6 11,80 0,80" fill="currentColor"/><polygon points="27,24 38,18 38,80 27,80" fill="currentColor"/></svg>Yuchen Qiu</a>
+            <p class="ds-path"><a href="../#projects">Projects</a><span aria-hidden="true">/</span><b>The Ripple</b></p>
+            <button class="ds-menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+            <nav class="ds-nav" id="site-nav" aria-label="Primary">
+                <a href="../#projects" aria-current="true">Projects</a>
+                <a href="../films.html">Films</a>
+                <a href="../websites.html">Websites</a>
+                <a href="../research.html">Research</a>
+            </nav>
+            <div class="ds-plaque">
+                <button class="ds-plaque-btn" type="button" aria-expanded="false" aria-controls="site-list">yuchenqiu.com<span class="ds-caret" aria-hidden="true">▾</span><span class="sr-only">: other sites</span></button>
+                <div class="ds-plaque-panel" id="site-list" hidden>
+                    <p class="ds-label">Sites</p>
+                    <ul>
+                        <li><a class="ds-site" href="../" aria-current="true">yuchenqiu.com<small>Studio Liminal · you are here</small></a></li>
+                        <li><a class="ds-site" href="https://datumstudy.com/">datumstudy.com<small>ARE study, one concept at a time</small></a></li>
+                    </ul>
+                </div>
+            </div>
+        </header>
 
-    <main>
-    <section class="project-header">
-        <a href="../home.html" class="back-link">← Back to Projects</a>
-        <h1>The Ripple</h1>
-        <p class="project-subtitle">A hospice facility in NYC Chinatown that draws from the traditional Chinese concept of 祖屋 (ancestral house) to create spaces of comfort and dignity.</p>
-        
-        <div class="project-details">
-            <div class="project-detail">
-                <p class="project-detail-label">Program</p>
-                <p class="project-detail-value">Hospice</p>
+        <main id="main">
+        <article>
+            <div class="prj-first">
+                <figure class="prj-hero" style="--hero-pos: 50% 88%; --hw: 1600; --hh: 1600">
+                    <div class="prj-hero-img"><picture><source type="image/avif" srcset="../images/the-ripple/01-aerial-1200.avif 1200w, ../images/the-ripple/01-aerial-2000.avif 2000w, ../images/the-ripple/01-aerial-3200.avif 3200w" sizes="(max-width: 900px) 94vw, calc(100vw - 420px)"><img src="../images/the-ripple/01-aerial-2000.jpg" srcset="../images/the-ripple/01-aerial-1200.jpg 1200w, ../images/the-ripple/01-aerial-2000.jpg 2000w" sizes="(max-width: 900px) 94vw, calc(100vw - 420px)" alt="The Ripple - Aerial View" decoding="async" fetchpriority="high" width="3200" height="3200"></picture></div>
+                    <figcaption class="ds-cap"><span>Aerial view</span></figcaption>
+                </figure>
+                <header class="prj-tb">
+                    <div class="ds-cell prj-title">
+                        <p class="ds-label">Project</p>
+                        <h1>The Ripple</h1>
+                        <p class="prj-sub">A hospice facility in NYC Chinatown that draws from the traditional Chinese concept of 祖屋 (ancestral house) to create spaces of comfort and dignity.</p>
+                    </div>
+                    <dl class="prj-facts">
+                        <div class="ds-cell"><dt class="ds-label">Program</dt><dd>Hospice</dd></div>
+                        <div class="ds-cell"><dt class="ds-label">Year</dt><dd>2025</dd></div>
+                        <div class="ds-cell"><dt class="ds-label">Location</dt><dd>NYC Chinatown</dd></div>
+                        <div class="ds-cell"><dt class="ds-label">Team</dt><dd>With Hao Zhong, Minghan Lin</dd></div>
+                        <div class="ds-cell is-wide"><dt class="ds-label">Awards</dt><dd>A' Design Silver 2026<br><a href="https://dna.paris/social/zoom.php?eid=71-95209-26" target="_blank" rel="noopener">DNA Paris Design Awards Winner 2026</a><br><a href="https://loopdesignawards.com/studios/minghan-lin-hao-zhong-yuchen-qiu" target="_blank" rel="noopener">LOOP Design Awards Citation Winner 2026</a><br><a href="https://architecturecompetitions.com/hospice5/" target="_blank" rel="noopener">Hospice — Home for the Terminally Ill, 5th Edition Shortlist</a></dd></div>
+                    </dl>
+                    <div class="ds-cell prj-stamp"><span class="ds-label">Studio</span><p>Studio Liminal <span lang="zh">间</span></p></div>
+                    <nav class="prj-pn" aria-label="Adjacent projects">
+                        <a href="spira-silva.html" rel="prev"><span class="ds-label">← Previous</span>Spira Silva</a>
+                        <a href="the-carbon-island.html" rel="next"><span class="ds-label">Next →</span>The Carbon Island</a>
+                    </nav>
+                </header>
             </div>
-            <div class="project-detail">
-                <p class="project-detail-label">Location</p>
-                <p class="project-detail-value">NYC Chinatown</p>
-            </div>
-            <div class="project-detail">
-                <p class="project-detail-label">Year</p>
-                <p class="project-detail-value">2025</p>
-            </div>
-            <div class="project-detail">
-                <p class="project-detail-label">Team</p>
-                <p class="project-detail-value">With Hao Zhong, Tom Lin</p>
-            </div>
-            <div class="project-detail">
-                <p class="project-detail-label">Awards</p>
-                <p class="project-detail-value">A' Design Silver 2026<br><a href="https://architecturecompetitions.com/hospice5/" target="_blank" rel="noopener">Hospice — Home for the Terminally Ill, 5th Edition Shortlist</a></p>
-            </div>
-        </div>
-    </section>
 
-    <section class="project-content">
-        <div class="project-description">
-            <p>The Ripple reimagines end-of-life care through the lens of Chinese cultural traditions. Named for the gentle waves that radiate outward from a single point, the project creates spaces that honor both the individual journey and the community bonds that sustain us.</p>
-        </div>
+            <section class="ds-sheet" aria-labelledby="seq-title">
+                <div class="ds-sheethead"><h2 id="seq-title">Drawings &amp; notes</h2></div>
+                <div class="prj-group is-full">
+                    <div class="prj-lead" data-reveal>
+                        <p class="ds-label">Overview</p>
+                        <p>The Ripple reimagines end-of-life care through the lens of Chinese cultural traditions. Named for the gentle waves that radiate outward from a single point, the project creates spaces that honor both the individual journey and the community bonds that sustain us.</p>
+                    </div>
+                </div>
+                <div class="prj-group is-tall">
+                    <div class="prj-note"><div class="prj-note-inner" data-reveal>
+                        <p class="ds-label">Courtyard</p>
+                        <p>The design draws from the traditional Chinese 祖屋 (ancestral house)—a dwelling type organized around a central courtyard that serves as the heart of family life. Here, this courtyard becomes a healing garden, a place of gathering, reflection, and connection to nature for patients, families, and caregivers alike.</p>
+                    </div></div>
+                    <div class="prj-drawings">
+                    <figure class="ds-drawing" style="--ar: 0.697; --w: 635">
+                        <div class="ds-drawing-img"><picture><source type="image/avif" srcset="../images/the-ripple/08-plan-1270.avif 1270w" sizes="(max-width: 900px) 94vw, calc((100vh - 94px) * 0.697)"><img src="../images/the-ripple/08-plan-1270.jpg" srcset="../images/the-ripple/08-plan-1270.jpg 1270w" sizes="(max-width: 900px) 94vw, calc((100vh - 94px) * 0.697)" alt="The Ripple - Floor Plan" decoding="async" loading="lazy" width="1270" height="1821"></picture></div>
+                        <figcaption class="ds-cap"><span>Floor plan</span></figcaption>
+                    </figure>
+                    </div>
+                </div>
+                <div class="prj-group">
+                    <div class="prj-note"><div class="prj-note-inner" data-reveal>
+                        <p class="ds-label">Massing</p>
+                        <p>The building's massing ripples outward from the central courtyard, creating a series of intimate spaces at varying scales. Private patient rooms enjoy views of greenery and sky, while shared spaces encourage gentle social interaction without overwhelming those who seek solitude.</p>
+                    </div></div>
+                    <div class="prj-drawings">
+                    <figure class="ds-drawing" style="--ar: 1.000; --w: 1600">
+                        <div class="ds-drawing-img"><picture><source type="image/avif" srcset="../images/the-ripple/02-courtyard-1200.avif 1200w, ../images/the-ripple/02-courtyard-2000.avif 2000w, ../images/the-ripple/02-courtyard-3200.avif 3200w" sizes="(max-width: 900px) 94vw, 61vw"><img src="../images/the-ripple/02-courtyard-2000.jpg" srcset="../images/the-ripple/02-courtyard-1200.jpg 1200w, ../images/the-ripple/02-courtyard-2000.jpg 2000w" sizes="(max-width: 900px) 94vw, 61vw" alt="The Ripple - Courtyard" decoding="async" loading="lazy" width="3200" height="3200"></picture></div>
+                        <figcaption class="ds-cap"><span>Courtyard</span></figcaption>
+                    </figure>
+                    </div>
+                    <div class="prj-drawings prj-span">
+                    <figure class="ds-drawing is-strip" style="--ar: 3.798; --w: 1403">
+                        <div class="ds-drawing-img"><picture><source type="image/avif" srcset="../images/the-ripple/03-diagram-1200.avif 1200w, ../images/the-ripple/03-diagram-2000.avif 2000w, ../images/the-ripple/03-diagram-2807.avif 2807w" sizes="(max-width: 900px) calc(150px * 3.798), 94vw"><img src="../images/the-ripple/03-diagram-2000.jpg" srcset="../images/the-ripple/03-diagram-1200.jpg 1200w, ../images/the-ripple/03-diagram-2000.jpg 2000w" sizes="(max-width: 900px) calc(150px * 3.798), 94vw" alt="The Ripple - Concept Diagram" decoding="async" loading="lazy" width="2807" height="739"></picture></div>
+                        <figcaption class="ds-cap"><span>Concept diagram</span></figcaption>
+                    </figure>
+                    </div>
+                </div>
+                <div class="prj-group">
+                    <div class="prj-note"><div class="prj-note-inner" data-reveal>
+                        <p class="ds-label">Interiors</p>
+                        <p>Interior spaces are designed with warmth and softness—natural materials, diffused daylight, and carefully considered acoustics create an atmosphere of calm. A chapel, library, and therapy rooms offer different modes of comfort and contemplation.</p>
+                    </div></div>
+                    <div class="prj-drawings">
+                    <div class="prj-pair" style="--ar: 3.145; --w: 2123">
+                    <figure class="ds-drawing" style="--ar: 1.812; --w: 1600">
+                        <div class="ds-drawing-img"><picture><source type="image/avif" srcset="../images/the-ripple/04-street-view-1200.avif 1200w, ../images/the-ripple/04-street-view-2000.avif 2000w, ../images/the-ripple/04-street-view-3200.avif 3200w" sizes="(max-width: 560px) 94vw, calc(61vw * 0.576)"><img src="../images/the-ripple/04-street-view-2000.jpg" srcset="../images/the-ripple/04-street-view-1200.jpg 1200w, ../images/the-ripple/04-street-view-2000.jpg 2000w" sizes="(max-width: 560px) 94vw, calc(61vw * 0.576)" alt="The Ripple - Street View" decoding="async" loading="lazy" width="3200" height="1766"></picture></div>
+                        <figcaption class="ds-cap"><span>Street view</span></figcaption>
+                    </figure>
+                    <figure class="ds-drawing" style="--ar: 1.333; --w: 900">
+                        <div class="ds-drawing-img"><picture><source type="image/avif" srcset="../images/the-ripple/05-chapel-1200.avif 1200w, ../images/the-ripple/05-chapel-1800.avif 1800w" sizes="(max-width: 560px) 94vw, calc(61vw * 0.424)"><img src="../images/the-ripple/05-chapel-1800.jpg" srcset="../images/the-ripple/05-chapel-1200.jpg 1200w, ../images/the-ripple/05-chapel-1800.jpg 1800w" sizes="(max-width: 560px) 94vw, calc(61vw * 0.424)" alt="The Ripple - Chapel" decoding="async" loading="lazy" width="1800" height="1350"></picture></div>
+                        <figcaption class="ds-cap"><span>Chapel</span></figcaption>
+                    </figure>
+                    </div>
+                    <div class="prj-pair" style="--ar: 2.674; --w: 1804">
+                    <figure class="ds-drawing" style="--ar: 1.333; --w: 900">
+                        <div class="ds-drawing-img"><picture><source type="image/avif" srcset="../images/the-ripple/06-library-1200.avif 1200w, ../images/the-ripple/06-library-1800.avif 1800w" sizes="(max-width: 560px) 94vw, calc(61vw * 0.499)"><img src="../images/the-ripple/06-library-1800.jpg" srcset="../images/the-ripple/06-library-1200.jpg 1200w, ../images/the-ripple/06-library-1800.jpg 1800w" sizes="(max-width: 560px) 94vw, calc(61vw * 0.499)" alt="The Ripple - Library" decoding="async" loading="lazy" width="1800" height="1350"></picture></div>
+                        <figcaption class="ds-cap"><span>Library</span></figcaption>
+                    </figure>
+                    <figure class="ds-drawing" style="--ar: 1.341; --w: 1600">
+                        <div class="ds-drawing-img"><picture><source type="image/avif" srcset="../images/the-ripple/07-therapy-1200.avif 1200w, ../images/the-ripple/07-therapy-2000.avif 2000w, ../images/the-ripple/07-therapy-3200.avif 3200w" sizes="(max-width: 560px) 94vw, calc(61vw * 0.501)"><img src="../images/the-ripple/07-therapy-2000.jpg" srcset="../images/the-ripple/07-therapy-1200.jpg 1200w, ../images/the-ripple/07-therapy-2000.jpg 2000w" sizes="(max-width: 560px) 94vw, calc(61vw * 0.501)" alt="The Ripple - Therapy Room" decoding="async" loading="lazy" width="3200" height="2387"></picture></div>
+                        <figcaption class="ds-cap"><span>Therapy room</span></figcaption>
+                    </figure>
+                    </div>
+                    </div>
+                </div>
+                <div class="prj-group">
+                    <div class="prj-note"><div class="prj-note-inner" data-reveal>
+                        <p class="ds-label">Envelope</p>
+                        <p>The building envelope is designed for passive performance, with deep overhangs providing shade and operable windows enabling natural ventilation. Green roofs and rainwater harvesting systems reduce environmental impact while creating additional therapeutic landscapes.</p>
+                    </div></div>
+                    <div class="prj-drawings">
+                    <figure class="ds-drawing" style="--ar: 1.028; --w: 887">
+                        <div class="ds-drawing-img"><picture><source type="image/avif" srcset="../images/the-ripple/10-wall-section-1200.avif 1200w, ../images/the-ripple/10-wall-section-1774.avif 1774w" sizes="(max-width: 900px) 94vw, 61vw"><img src="../images/the-ripple/10-wall-section-1774.jpg" srcset="../images/the-ripple/10-wall-section-1200.jpg 1200w, ../images/the-ripple/10-wall-section-1774.jpg 1774w" sizes="(max-width: 900px) 94vw, 61vw" alt="The Ripple - Wall Section" decoding="async" loading="lazy" width="1774" height="1726"></picture></div>
+                        <figcaption class="ds-cap"><span>Wall section</span></figcaption>
+                    </figure>
+                    </div>
+                    <div class="prj-drawings prj-span">
+                    <figure class="ds-drawing is-strip" style="--ar: 5.248; --w: 1800">
+                        <div class="ds-drawing-img"><picture><source type="image/avif" srcset="../images/the-ripple/09-sustainability-1200.avif 1200w, ../images/the-ripple/09-sustainability-2000.avif 2000w, ../images/the-ripple/09-sustainability-3200.avif 3200w, ../images/the-ripple/09-sustainability-3600.avif 3600w" sizes="(max-width: 900px) calc(150px * 5.248), 94vw"><img src="../images/the-ripple/09-sustainability-2000.jpg" srcset="../images/the-ripple/09-sustainability-1200.jpg 1200w, ../images/the-ripple/09-sustainability-2000.jpg 2000w" sizes="(max-width: 900px) calc(150px * 5.248), 94vw" alt="The Ripple - Sustainability Diagram" decoding="async" loading="lazy" width="3600" height="686"></picture></div>
+                        <figcaption class="ds-cap"><span>Sustainability diagram</span></figcaption>
+                    </figure>
+                    </div>
+                </div>
+            </section>
 
-        <div class="project-images">
-            <!-- Hero - Aerial View -->
-            <picture><source srcset="../images/the-ripple/01-aerial.avif" type="image/avif"><img src="../images/the-ripple/01-aerial.jpg" alt="The Ripple - Aerial View" class="image-full" decoding="async" fetchpriority="high" width="1800" height="1800"></picture>
-            
-            <!-- Courtyard -->
-            <picture><source srcset="../images/the-ripple/02-courtyard.avif" type="image/avif"><img src="../images/the-ripple/02-courtyard.jpg" alt="The Ripple - Courtyard" class="image-full" decoding="async" loading="lazy" width="1800" height="1800"></picture>
-            
-            <div class="image-text">
-                <p>The design draws from the traditional Chinese 祖屋 (ancestral house)—a dwelling type organized around a central courtyard that serves as the heart of family life. Here, this courtyard becomes a healing garden, a place of gathering, reflection, and connection to nature for patients, families, and caregivers alike.</p>
-            </div>
-            
-            <!-- Concept Diagram -->
-            <picture><source srcset="../images/the-ripple/03-diagram.avif" type="image/avif"><img src="../images/the-ripple/03-diagram.jpg" alt="The Ripple - Concept Diagram" class="image-full" decoding="async" loading="lazy" width="1800" height="474"></picture>
-            
-            <div class="image-text">
-                <p>The building's massing ripples outward from the central courtyard, creating a series of intimate spaces at varying scales. Private patient rooms enjoy views of greenery and sky, while shared spaces encourage gentle social interaction without overwhelming those who seek solitude.</p>
-            </div>
-            
-            <!-- Street View + Chapel -->
-            <div class="image-grid">
-                <picture><source srcset="../images/the-ripple/04-street-view.avif" type="image/avif"><img src="../images/the-ripple/04-street-view.jpg" alt="The Ripple - Street View" decoding="async" loading="lazy" width="1000" height="552"></picture>
-                <picture><source srcset="../images/the-ripple/05-chapel.avif" type="image/avif"><img src="../images/the-ripple/05-chapel.jpg" alt="The Ripple - Chapel" decoding="async" loading="lazy" width="1000" height="750"></picture>
-            </div>
-            
-            <!-- Library + Therapy -->
-            <div class="image-grid">
-                <picture><source srcset="../images/the-ripple/06-library.avif" type="image/avif"><img src="../images/the-ripple/06-library.jpg" alt="The Ripple - Library" decoding="async" loading="lazy" width="1000" height="750"></picture>
-                <picture><source srcset="../images/the-ripple/07-therapy.avif" type="image/avif"><img src="../images/the-ripple/07-therapy.jpg" alt="The Ripple - Therapy Room" decoding="async" loading="lazy" width="1000" height="746"></picture>
-            </div>
-            
-            <div class="image-text">
-                <p>Interior spaces are designed with warmth and softness—natural materials, diffused daylight, and carefully considered acoustics create an atmosphere of calm. A chapel, library, and therapy rooms offer different modes of comfort and contemplation.</p>
-            </div>
-            
-            <!-- Floor Plan -->
-            <picture><source srcset="../images/the-ripple/08-plan.avif" type="image/avif"><img src="../images/the-ripple/08-plan.jpg" alt="The Ripple - Floor Plan" class="image-full" decoding="async" loading="lazy" width="1800" height="2581"></picture>
-            
-            <!-- Sustainability -->
-            <picture><source srcset="../images/the-ripple/09-sustainability.avif" type="image/avif"><img src="../images/the-ripple/09-sustainability.jpg" alt="The Ripple - Sustainability Diagram" class="image-full" decoding="async" loading="lazy" width="1800" height="343"></picture>
-            
-            <div class="image-text">
-                <p>The building envelope is designed for passive performance, with deep overhangs providing shade and operable windows enabling natural ventilation. Green roofs and rainwater harvesting systems reduce environmental impact while creating additional therapeutic landscapes.</p>
-            </div>
-            
-            <!-- Wall Section -->
-            <picture><source srcset="../images/the-ripple/10-wall-section.avif" type="image/avif"><img src="../images/the-ripple/10-wall-section.jpg" alt="The Ripple - Wall Section" class="image-full" decoding="async" loading="lazy" width="1800" height="1751"></picture>
-        </div>
-    </section>
+            <nav class="ds-sheet prj-next" aria-label="Previous and next project">
+                <a href="spira-silva.html" rel="prev"><span class="ds-label">← Previous project</span><span class="ds-display">Spira Silva</span></a>
+                <a href="the-carbon-island.html" rel="next"><span class="ds-label">Next project →</span><span class="ds-display">The Carbon Island</span></a>
+            </nav>
+        </article>
+        </main>
 
-    <nav class="project-nav">
-        <a href="spira-silva.html" class="prev" aria-label="Previous project: Spira Silva">← Spira Silva</a>
-        <a href="the-carbon-island.html" class="next" aria-label="Next project: The Carbon Island">The Carbon Island →</a>
-    </nav>
-    </main>
-
-    <footer>
-        <span>© 2025 Yuchen Qiu</span>
-    </footer>
-    <script src="../vendor/gsap/gsap.min.js" defer></script>
-    <script src="../vendor/gsap/ScrollTrigger.min.js" defer></script>
-    <script src="../animations.js" defer></script>
+        <footer class="ds-foot">
+            <div>
+                <span class="ds-label">Studio</span>
+                <p class="ds-display">Studio Liminal <span lang="zh">间</span></p>
+            </div>
+            <div>
+                <span class="ds-label">Contact</span>
+                <p><a href="mailto:yauyueson@outlook.com">yauyueson@outlook.com</a><br>New York City</p>
+            </div>
+            <div>
+                <span class="ds-label">Sites</span>
+                <ul class="mono">
+                    <li><a href="../">yuchenqiu.com</a></li>
+                    <li><a href="https://datumstudy.com/">datumstudy.com</a></li>
+                </ul>
+            </div>
+            <div>
+                <span class="ds-label">Copyright</span>
+                <p class="mono">© 2026 Yuchen Qiu</p>
+            </div>
+        </footer>
+    </div>
+    </div>
 </body>
 </html>

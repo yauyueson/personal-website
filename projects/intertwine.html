@@ -24,8 +24,13 @@
     <meta name="twitter:image" content="https://yuchenqiu.com/images/intertwine.jpg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital@0;1&family=Archivo:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="preload" as="image" type="image/avif" imagesrcset="../images/intertwine/01-aerial-night-1200.avif 1200w, ../images/intertwine/01-aerial-night-2000.avif 2000w, ../images/intertwine/01-aerial-night-2400.avif 2400w" imagesizes="(max-width: 900px) 94vw, calc(100vw - 420px)" fetchpriority="high">
     <link rel="stylesheet" href="../style.css">
+    <script src="../shell.js" defer></script>
+    <script src="../vendor/gsap/gsap.min.js" defer></script>
+    <script src="../vendor/gsap/ScrollTrigger.min.js" defer></script>
+    <script src="../animations.js" defer></script>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -39,113 +44,170 @@
     }
     </script>
 </head>
-<body>
-    <header>
-        <a href="../home.html" class="logo"><img src="../images/mark-light.svg" alt="Yuchen Qiu" width="38" height="80"></a>
-        <nav>
-            <a href="../home.html" class="active">Projects</a>
-            <a href="../research.html">Research</a>
-            <a href="../home.html#about">About</a>
-            <a href="../home.html#contact">Contact</a>
-        </nav>
-    </header>
+<body class="ds ds-project">
+    <a class="ds-skip" href="#main">Skip to content</a>
+    <div class="ds-frame">
+    <div class="ds-border">
+        <header class="ds-strip">
+            <a class="ds-who" href="../"><svg viewBox="0 0 38 80" aria-hidden="true" focusable="false"><polygon points="0,0 11,6 11,80 0,80" fill="currentColor"/><polygon points="27,24 38,18 38,80 27,80" fill="currentColor"/></svg>Yuchen Qiu</a>
+            <p class="ds-path"><a href="../#projects">Projects</a><span aria-hidden="true">/</span><b>Intertwine</b></p>
+            <button class="ds-menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+            <nav class="ds-nav" id="site-nav" aria-label="Primary">
+                <a href="../#projects" aria-current="true">Projects</a>
+                <a href="../films.html">Films</a>
+                <a href="../websites.html">Websites</a>
+                <a href="../research.html">Research</a>
+            </nav>
+            <div class="ds-plaque">
+                <button class="ds-plaque-btn" type="button" aria-expanded="false" aria-controls="site-list">yuchenqiu.com<span class="ds-caret" aria-hidden="true">▾</span><span class="sr-only">: other sites</span></button>
+                <div class="ds-plaque-panel" id="site-list" hidden>
+                    <p class="ds-label">Sites</p>
+                    <ul>
+                        <li><a class="ds-site" href="../" aria-current="true">yuchenqiu.com<small>Studio Liminal · you are here</small></a></li>
+                        <li><a class="ds-site" href="https://datumstudy.com/">datumstudy.com<small>ARE study, one concept at a time</small></a></li>
+                    </ul>
+                </div>
+            </div>
+        </header>
 
-    <main>
-    <section class="project-header">
-        <a href="../home.html" class="back-link">← Back to Projects</a>
-        <h1>Intertwine</h1>
-        <p class="project-subtitle">A unique experience bridging the past to the present through the mysterious ruins of Craco.</p>
-        
-        <div class="project-details">
-            <div class="project-detail">
-                <p class="project-detail-label">Program</p>
-                <p class="project-detail-value">Visitor Center</p>
+        <main id="main">
+        <article>
+            <div class="prj-first">
+                <figure class="prj-hero" style="--hero-pos: 50% 50%; --hw: 1200; --hh: 896">
+                    <div class="prj-hero-img"><picture><source type="image/avif" srcset="../images/intertwine/01-aerial-night-1200.avif 1200w, ../images/intertwine/01-aerial-night-2000.avif 2000w, ../images/intertwine/01-aerial-night-2400.avif 2400w" sizes="(max-width: 900px) 94vw, calc(100vw - 420px)"><img src="../images/intertwine/01-aerial-night-2000.jpg" srcset="../images/intertwine/01-aerial-night-1200.jpg 1200w, ../images/intertwine/01-aerial-night-2000.jpg 2000w" sizes="(max-width: 900px) 94vw, calc(100vw - 420px)" alt="Intertwine - Night View" decoding="async" fetchpriority="high" width="2400" height="1792"></picture></div>
+                    <figcaption class="ds-cap"><span>Night view</span></figcaption>
+                </figure>
+                <header class="prj-tb">
+                    <div class="ds-cell prj-title">
+                        <p class="ds-label">Project</p>
+                        <h1>Intertwine</h1>
+                        <p class="prj-sub">A unique experience bridging the past to the present through the mysterious ruins of Craco.</p>
+                    </div>
+                    <dl class="prj-facts">
+                        <div class="ds-cell"><dt class="ds-label">Program</dt><dd>Visitor Center</dd></div>
+                        <div class="ds-cell"><dt class="ds-label">Year</dt><dd>2019</dd></div>
+                        <div class="ds-cell"><dt class="ds-label">Location</dt><dd>Craco, Italy</dd></div>
+                        <div class="ds-cell"><dt class="ds-label">Team</dt><dd>With Hao Zhong, Peicong Zhang, Muyu Wu</dd></div>
+                        <div class="ds-cell is-wide"><dt class="ds-label">Award</dt><dd>Young Architects Competition Finalist 2020</dd></div>
+                    </dl>
+                    <div class="ds-cell prj-stamp"><span class="ds-label">Studio</span><p>Studio Liminal <span lang="zh">间</span></p></div>
+                    <nav class="prj-pn" aria-label="Adjacent projects">
+                        <a href="the-third-space.html" rel="prev"><span class="ds-label">← Previous</span>The Third Space</a>
+                        <a href="spira-silva.html" rel="next"><span class="ds-label">Next →</span>Spira Silva</a>
+                    </nav>
+                </header>
             </div>
-            <div class="project-detail">
-                <p class="project-detail-label">Location</p>
-                <p class="project-detail-value">Craco, Italy</p>
-            </div>
-            <div class="project-detail">
-                <p class="project-detail-label">Year</p>
-                <p class="project-detail-value">2019</p>
-            </div>
-            <div class="project-detail">
-                <p class="project-detail-label">Team</p>
-                <p class="project-detail-value">With Hao Zhong, Peicong Zhang, Muyu Wu</p>
-            </div>
-            <div class="project-detail">
-                <p class="project-detail-label">Award</p>
-                <p class="project-detail-value">Young Architects Competition Finalist 2020</p>
-            </div>
-        </div>
-    </section>
 
-    <section class="project-content">
-        <div class="project-description">
-            <p>Craco is a medieval hilltop town in southern Italy, abandoned since a landslide in 1963. Walking through its ruins—touching weathered stone, sensing ancient echoes—the project aims to create a unique experience that bridges past and present.</p>
-        </div>
+            <section class="ds-sheet" aria-labelledby="seq-title">
+                <div class="ds-sheethead"><h2 id="seq-title">Drawings &amp; notes</h2></div>
+                <div class="prj-group is-full">
+                    <div class="prj-lead" data-reveal>
+                        <p class="ds-label">Overview</p>
+                        <p>Craco is a medieval hilltop town in southern Italy, abandoned since a landslide in 1963. Walking through its ruins—touching weathered stone, sensing ancient echoes—the project aims to create a unique experience that bridges past and present.</p>
+                        <p>The design intertwines new construction with existing ruins, creating a visitor center and artist residency that occupies the unexplored northwest territory of the town. A network of elevated walkways connects to the existing travel route, offering alternative perspectives through the abandoned landscape.</p>
+                    </div>
+                </div>
+                <div class="prj-group">
+                    <div class="prj-note"><div class="prj-note-inner" data-reveal>
+                        <p class="ds-label">Three volumes</p>
+                        <p>The visitor center is composed of three volumes anchored to the mountain—a library, wellness center, and restaurant. Each building draws energy from Craco's local architecture, using new materials and techniques to interpret traditional forms in a contemporary way.</p>
+                    </div></div>
+                    <div class="prj-drawings">
+                    <figure class="ds-drawing" style="--ar: 1.778; --w: 1074">
+                        <div class="ds-drawing-img"><picture><source type="image/avif" srcset="../images/intertwine/02-plan-1200.avif 1200w, ../images/intertwine/02-plan-2149.avif 2149w" sizes="(max-width: 900px) 94vw, 61vw"><img src="../images/intertwine/02-plan-1200.jpg" srcset="../images/intertwine/02-plan-1200.jpg 1200w" sizes="(max-width: 900px) 94vw, 61vw" alt="Intertwine - Site Plan" decoding="async" loading="lazy" width="2149" height="1209"></picture></div>
+                        <figcaption class="ds-cap"><span>Site plan</span></figcaption>
+                    </figure>
+                    <figure class="ds-drawing" style="--ar: 2.375; --w: 1800">
+                        <div class="ds-drawing-img"><picture><source type="image/avif" srcset="../images/intertwine/03-section-1200.avif 1200w, ../images/intertwine/03-section-2000.avif 2000w, ../images/intertwine/03-section-3200.avif 3200w, ../images/intertwine/03-section-3600.avif 3600w" sizes="(max-width: 900px) 94vw, 61vw"><img src="../images/intertwine/03-section-2000.jpg" srcset="../images/intertwine/03-section-1200.jpg 1200w, ../images/intertwine/03-section-2000.jpg 2000w" sizes="(max-width: 900px) 94vw, 61vw" alt="Intertwine - Section" decoding="async" loading="lazy" width="3600" height="1516"></picture></div>
+                        <figcaption class="ds-cap"><span>Section</span></figcaption>
+                    </figure>
+                    </div>
+                </div>
+                <div class="prj-group">
+                    <div class="prj-note"><div class="prj-note-inner" data-reveal>
+                        <p class="ds-label">Walkways</p>
+                        <p>At night, soft lights trace pathways through the ghost town while overhead the Milky Way wheels through unpolluted darkness. The walkways are designed to minimize impact on the ruins while creating safe passage for visitors exploring after sunset.</p>
+                    </div></div>
+                    <div class="prj-drawings">
+                    <figure class="ds-drawing" style="--ar: 1.364; --w: 1200">
+                        <div class="ds-drawing-img"><picture><source type="image/avif" srcset="../images/intertwine/04-shelter-1200.avif 1200w, ../images/intertwine/04-shelter-2000.avif 2000w, ../images/intertwine/04-shelter-2400.avif 2400w" sizes="(max-width: 900px) 94vw, 61vw"><img src="../images/intertwine/04-shelter-2000.jpg" srcset="../images/intertwine/04-shelter-1200.jpg 1200w, ../images/intertwine/04-shelter-2000.jpg 2000w" sizes="(max-width: 900px) 94vw, 61vw" alt="Intertwine - Night Walkway" decoding="async" loading="lazy" width="2400" height="1759"></picture></div>
+                        <figcaption class="ds-cap"><span>Night walkway</span></figcaption>
+                    </figure>
+                    </div>
+                </div>
+                <div class="prj-group">
+                    <div class="prj-note"><div class="prj-note-inner" data-reveal>
+                        <p class="ds-label">Materials</p>
+                        <p>The new buildings feature concrete structures with geometric skylights that filter southern Italian light into the interiors. Materials are kept simple—exposed concrete, stone, wood—to complement rather than compete with the textured ruins surrounding them.</p>
+                    </div></div>
+                    <div class="prj-drawings">
+                    <div class="prj-pair" style="--ar: 3.559; --w: 3000">
+                    <figure class="ds-drawing" style="--ar: 1.779; --w: 1500">
+                        <div class="ds-drawing-img"><picture><source type="image/avif" srcset="../images/intertwine/05-library-1200.avif 1200w, ../images/intertwine/05-library-2000.avif 2000w, ../images/intertwine/05-library-3000.avif 3000w" sizes="(max-width: 560px) 94vw, calc(61vw * 0.500)"><img src="../images/intertwine/05-library-2000.jpg" srcset="../images/intertwine/05-library-1200.jpg 1200w, ../images/intertwine/05-library-2000.jpg 2000w" sizes="(max-width: 560px) 94vw, calc(61vw * 0.500)" alt="Intertwine - Library" decoding="async" loading="lazy" width="3000" height="1686"></picture></div>
+                        <figcaption class="ds-cap"><span>Library</span></figcaption>
+                    </figure>
+                    <figure class="ds-drawing" style="--ar: 1.779; --w: 1500">
+                        <div class="ds-drawing-img"><picture><source type="image/avif" srcset="../images/intertwine/06-restaurant-1200.avif 1200w, ../images/intertwine/06-restaurant-2000.avif 2000w, ../images/intertwine/06-restaurant-3000.avif 3000w" sizes="(max-width: 560px) 94vw, calc(61vw * 0.500)"><img src="../images/intertwine/06-restaurant-2000.jpg" srcset="../images/intertwine/06-restaurant-1200.jpg 1200w, ../images/intertwine/06-restaurant-2000.jpg 2000w" sizes="(max-width: 560px) 94vw, calc(61vw * 0.500)" alt="Intertwine - Restaurant" decoding="async" loading="lazy" width="3000" height="1686"></picture></div>
+                        <figcaption class="ds-cap"><span>Restaurant</span></figcaption>
+                    </figure>
+                    </div>
+                    </div>
+                </div>
+                <div class="prj-group">
+                    <div class="prj-note"><div class="prj-note-inner" data-reveal>
+                        <p class="ds-label">Suites</p>
+                        <p>Different types of suites are strategically nestled within existing relics throughout the site, offering an unprecedented experience of coexistence between past and present. Guests sleep within ancient stone walls while enjoying contemporary comfort—an architecture that speaks two languages simultaneously.</p>
+                    </div></div>
+                    <div class="prj-drawings">
+                    <figure class="ds-drawing" style="--ar: 1.555; --w: 1248">
+                        <div class="ds-drawing-img"><picture><source type="image/avif" srcset="../images/intertwine/07-suite-entry-1200.avif 1200w, ../images/intertwine/07-suite-entry-2000.avif 2000w, ../images/intertwine/07-suite-entry-2497.avif 2497w" sizes="(max-width: 900px) 94vw, 61vw"><img src="../images/intertwine/07-suite-entry-2000.jpg" srcset="../images/intertwine/07-suite-entry-1200.jpg 1200w, ../images/intertwine/07-suite-entry-2000.jpg 2000w" sizes="(max-width: 900px) 94vw, 61vw" alt="Intertwine - Suite Entry" decoding="async" loading="lazy" width="2497" height="1606"></picture></div>
+                        <figcaption class="ds-cap"><span>Suite entry</span></figcaption>
+                    </figure>
+                    <figure class="ds-drawing" style="--ar: 1.908; --w: 1500">
+                        <div class="ds-drawing-img"><picture><source type="image/avif" srcset="../images/intertwine/08-suite-walkway-1200.avif 1200w, ../images/intertwine/08-suite-walkway-2000.avif 2000w, ../images/intertwine/08-suite-walkway-3000.avif 3000w" sizes="(max-width: 900px) 94vw, 61vw"><img src="../images/intertwine/08-suite-walkway-2000.jpg" srcset="../images/intertwine/08-suite-walkway-1200.jpg 1200w, ../images/intertwine/08-suite-walkway-2000.jpg 2000w" sizes="(max-width: 900px) 94vw, 61vw" alt="Intertwine - Suite Walkway" decoding="async" loading="lazy" width="3000" height="1572"></picture></div>
+                        <figcaption class="ds-cap"><span>Suite walkway</span></figcaption>
+                    </figure>
+                    </div>
+                </div>
+                <div class="prj-group is-full">
+                    <div class="prj-drawings">
+                    <figure class="ds-drawing" style="--ar: 1.778; --w: 1500">
+                        <div class="ds-drawing-img"><picture><source type="image/avif" srcset="../images/intertwine/09-wellness-1200.avif 1200w, ../images/intertwine/09-wellness-2000.avif 2000w, ../images/intertwine/09-wellness-3000.avif 3000w" sizes="(max-width: 900px) 94vw, 94vw"><img src="../images/intertwine/09-wellness-2000.jpg" srcset="../images/intertwine/09-wellness-1200.jpg 1200w, ../images/intertwine/09-wellness-2000.jpg 2000w" sizes="(max-width: 900px) 94vw, 94vw" alt="Intertwine - Wellness Center" decoding="async" loading="lazy" width="3000" height="1687"></picture></div>
+                        <figcaption class="ds-cap"><span>Wellness center</span></figcaption>
+                    </figure>
+                    </div>
+                </div>
+            </section>
 
-        <div class="project-images">
-            <!-- Hero - Night Aerial -->
-            <picture><source srcset="../images/intertwine/01-aerial-night.avif" type="image/avif"><img src="../images/intertwine/01-aerial-night.jpg" alt="Intertwine - Night View" class="image-full" decoding="async" fetchpriority="high" width="1800" height="1344"></picture>
-            
-            <div class="image-text">
-                <p>The design intertwines new construction with existing ruins, creating a visitor center and artist residency that occupies the unexplored northwest territory of the town. A network of elevated walkways connects to the existing travel route, offering alternative perspectives through the abandoned landscape.</p>
-            </div>
-            
-            <!-- Overall Plan -->
-            <picture><source srcset="../images/intertwine/02-plan.avif" type="image/avif"><img src="../images/intertwine/02-plan.jpg" alt="Intertwine - Site Plan" class="image-full" decoding="async" loading="lazy" width="1800" height="1013"></picture>
-            
-            <!-- Overall Section -->
-            <picture><source srcset="../images/intertwine/03-section.avif" type="image/avif"><img src="../images/intertwine/03-section.jpg" alt="Intertwine - Section" class="image-full" decoding="async" loading="lazy" width="1800" height="758"></picture>
-            
-            <div class="image-text">
-                <p>The visitor center is composed of three volumes anchored to the mountain—a library, wellness center, and restaurant. Each building draws energy from Craco's local architecture, using new materials and techniques to interpret traditional forms in a contemporary way.</p>
-            </div>
-            
-            <!-- Night Walkway -->
-            <picture><source srcset="../images/intertwine/04-shelter.avif" type="image/avif"><img src="../images/intertwine/04-shelter.jpg" alt="Intertwine - Night Walkway" class="image-full" decoding="async" loading="lazy" width="1800" height="1319"></picture>
-            
-            <div class="image-text">
-                <p>At night, soft lights trace pathways through the ghost town while overhead the Milky Way wheels through unpolluted darkness. The walkways are designed to minimize impact on the ruins while creating safe passage for visitors exploring after sunset.</p>
-            </div>
-            
-            <!-- Library + Restaurant (same ratio, good for grid) -->
-            <div class="image-grid">
-                <picture><source srcset="../images/intertwine/05-library.avif" type="image/avif"><img src="../images/intertwine/05-library.jpg" alt="Intertwine - Library" decoding="async" loading="lazy" width="1000" height="562"></picture>
-                <picture><source srcset="../images/intertwine/06-restaurant.avif" type="image/avif"><img src="../images/intertwine/06-restaurant.jpg" alt="Intertwine - Restaurant" decoding="async" loading="lazy" width="1000" height="562"></picture>
-            </div>
-            
-            <div class="image-text">
-                <p>The new buildings feature concrete structures with geometric skylights that filter southern Italian light into the interiors. Materials are kept simple—exposed concrete, stone, wood—to complement rather than compete with the textured ruins surrounding them.</p>
-            </div>
-            
-            <!-- Suite Entry -->
-            <picture><source srcset="../images/intertwine/07-suite-entry.avif" type="image/avif"><img src="../images/intertwine/07-suite-entry.jpg" alt="Intertwine - Suite Entry" class="image-full" decoding="async" loading="lazy" width="1000" height="643"></picture>
-            
-            <!-- Suite Walkway -->
-            <picture><source srcset="../images/intertwine/08-suite-walkway.avif" type="image/avif"><img src="../images/intertwine/08-suite-walkway.jpg" alt="Intertwine - Suite Walkway" class="image-full" decoding="async" loading="lazy" width="1000" height="524"></picture>
-            
-            <div class="image-text">
-                <p>Different types of suites are strategically nestled within existing relics throughout the site, offering an unprecedented experience of coexistence between past and present. Guests sleep within ancient stone walls while enjoying contemporary comfort—an architecture that speaks two languages simultaneously.</p>
-            </div>
-            
-            <!-- Wellness Center -->
-            <picture><source srcset="../images/intertwine/09-wellness.avif" type="image/avif"><img src="../images/intertwine/09-wellness.jpg" alt="Intertwine - Wellness Center" class="image-full" decoding="async" loading="lazy" width="1800" height="1012"></picture>
-        </div>
-    </section>
+            <nav class="ds-sheet prj-next" aria-label="Previous and next project">
+                <a href="the-third-space.html" rel="prev"><span class="ds-label">← Previous project</span><span class="ds-display">The Third Space</span></a>
+                <a href="spira-silva.html" rel="next"><span class="ds-label">Next project →</span><span class="ds-display">Spira Silva</span></a>
+            </nav>
+        </article>
+        </main>
 
-    <nav class="project-nav">
-        <a href="the-third-space.html" class="prev" aria-label="Previous project: The Third Space">← The Third Space</a>
-        <a href="spira-silva.html" class="next" aria-label="Next project: Spira Silva">Spira Silva →</a>
-    </nav>
-    </main>
-
-    <footer>
-        <span>© 2025 Yuchen Qiu</span>
-    </footer>
-    <script src="../vendor/gsap/gsap.min.js" defer></script>
-    <script src="../vendor/gsap/ScrollTrigger.min.js" defer></script>
-    <script src="../animations.js" defer></script>
+        <footer class="ds-foot">
+            <div>
+                <span class="ds-label">Studio</span>
+                <p class="ds-display">Studio Liminal <span lang="zh">间</span></p>
+            </div>
+            <div>
+                <span class="ds-label">Contact</span>
+                <p><a href="mailto:yauyueson@outlook.com">yauyueson@outlook.com</a><br>New York City</p>
+            </div>
+            <div>
+                <span class="ds-label">Sites</span>
+                <ul class="mono">
+                    <li><a href="../">yuchenqiu.com</a></li>
+                    <li><a href="https://datumstudy.com/">datumstudy.com</a></li>
+                </ul>
+            </div>
+            <div>
+                <span class="ds-label">Copyright</span>
+                <p class="mono">© 2026 Yuchen Qiu</p>
+            </div>
+        </footer>
+    </div>
+    </div>
 </body>
 </html>

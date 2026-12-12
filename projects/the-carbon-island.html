@@ -24,8 +24,13 @@
     <meta name="twitter:image" content="https://yuchenqiu.com/images/the-carbon-island.jpg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital@0;1&family=Archivo:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="preload" as="image" type="image/avif" imagesrcset="../images/the-carbon-island/01-island-arrival-1200.avif 1200w, ../images/the-carbon-island/01-island-arrival-1559.avif 1559w" imagesizes="(max-width: 900px) calc(94vw * 1.159), calc((100vh - 160px) * 1.545)" fetchpriority="high">
     <link rel="stylesheet" href="../style.css">
+    <script src="../shell.js" defer></script>
+    <script src="../vendor/gsap/gsap.min.js" defer></script>
+    <script src="../vendor/gsap/ScrollTrigger.min.js" defer></script>
+    <script src="../animations.js" defer></script>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -39,174 +44,216 @@
     }
     </script>
 </head>
-<body>
-    <header>
-        <a href="../home.html" class="logo"><img src="../images/mark-light.svg" alt="Yuchen Qiu" width="38" height="80"></a>
-        <nav>
-            <a href="../home.html" class="active">Projects</a>
-            <a href="../research.html">Research</a>
-            <a href="../home.html#about">About</a>
-            <a href="../home.html#contact">Contact</a>
-        </nav>
-    </header>
-
-    <main>
-    <section class="project-header">
-        <a href="../home.html" class="back-link">← Back to Projects</a>
-        <h1>The Carbon Island</h1>
-        <p class="project-subtitle">An experimental island economy where carbon footprint replaces money as the medium of exchange.</p>
-
-        <div class="project-details">
-            <div class="project-detail">
-                <p class="project-detail-label">Program</p>
-                <p class="project-detail-value">Speculative Resort</p>
+<body class="ds ds-project">
+    <a class="ds-skip" href="#main">Skip to content</a>
+    <div class="ds-frame">
+    <div class="ds-border">
+        <header class="ds-strip">
+            <a class="ds-who" href="../"><svg viewBox="0 0 38 80" aria-hidden="true" focusable="false"><polygon points="0,0 11,6 11,80 0,80" fill="currentColor"/><polygon points="27,24 38,18 38,80 27,80" fill="currentColor"/></svg>Yuchen Qiu</a>
+            <p class="ds-path"><a href="../#projects">Projects</a><span aria-hidden="true">/</span><b>The Carbon Island</b></p>
+            <button class="ds-menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+            <nav class="ds-nav" id="site-nav" aria-label="Primary">
+                <a href="../#projects" aria-current="true">Projects</a>
+                <a href="../films.html">Films</a>
+                <a href="../websites.html">Websites</a>
+                <a href="../research.html">Research</a>
+            </nav>
+            <div class="ds-plaque">
+                <button class="ds-plaque-btn" type="button" aria-expanded="false" aria-controls="site-list">yuchenqiu.com<span class="ds-caret" aria-hidden="true">▾</span><span class="sr-only">: other sites</span></button>
+                <div class="ds-plaque-panel" id="site-list" hidden>
+                    <p class="ds-label">Sites</p>
+                    <ul>
+                        <li><a class="ds-site" href="../" aria-current="true">yuchenqiu.com<small>Studio Liminal · you are here</small></a></li>
+                        <li><a class="ds-site" href="https://datumstudy.com/">datumstudy.com<small>ARE study, one concept at a time</small></a></li>
+                    </ul>
+                </div>
             </div>
-            <div class="project-detail">
-                <p class="project-detail-label">Location</p>
-                <p class="project-detail-value">Davids Island, New York</p>
-            </div>
-            <div class="project-detail">
-                <p class="project-detail-label">Year</p>
-                <p class="project-detail-value">2021</p>
-            </div>
-            <div class="project-detail">
-                <p class="project-detail-label">Team</p>
-                <p class="project-detail-value">With Claire Chen</p>
-            </div>
-            <div class="project-detail">
-                <p class="project-detail-label">Studio</p>
-                <p class="project-detail-value">Columbia GSAPP<br>Lindsey Wikstrom, Critic</p>
-            </div>
-            <div class="project-detail">
-                <p class="project-detail-label">Publication</p>
-                <p class="project-detail-value"><a href="https://www.arch.columbia.edu/student-work/9578-carbon-island" target="_blank" rel="noopener">Columbia GSAPP Student Work</a></p>
-            </div>
-        </div>
-    </section>
+        </header>
 
-    <section class="project-content">
-        <div class="project-description">
-            <p>The Carbon Island reimagines economic value through the lens of carbon footprint. Sited on Davids Island—a quiet former military post in Long Island Sound, used here as a testbed outside the mainstream—the project proposes a closed system in which visitors arrive without their accustomed wealth and leave with a transformed relationship to consumption, labor, and ecology. The premise is unforgiving: every action on the island is priced in carbon, and the only currency anyone holds is the carbon they have personally offset through their own labor.</p>
-        </div>
-
-        <div class="project-images">
-            <!-- Hero -->
-            <figure class="image-full">
-                <picture><source srcset="../images/the-carbon-island/01-island-arrival.avif" type="image/avif"><img src="../images/the-carbon-island/01-island-arrival.jpg" alt="The Carbon Island - Arrival" decoding="async" fetchpriority="high" width="1800" height="1165"></picture>
-                <figcaption>Arrival on the island — visitors disembark with no carbon balance.</figcaption>
-            </figure>
-
-            <figure class="image-full">
-                <picture><source srcset="../images/the-carbon-island/02-island-overview.avif" type="image/avif"><img src="../images/the-carbon-island/02-island-overview.jpg" alt="The Carbon Island - Overview" decoding="async" loading="lazy" width="1800" height="1175"></picture>
-                <figcaption>Overview of the island, with farm, forest, and resort woven together.</figcaption>
-            </figure>
-
-            <div class="image-text">
-                <p>The island divides itself into two interlocking programs: labor and leisure. Labor takes the form of agroforestry—a balance between cultivation and forest stewardship—through which participants earn carbon coins. Mornings are spent tapping maples, tending mushroom beds, and maintaining trail and canopy; afternoons and evenings are spent spending. Coins buy upgrades to the baseline: better meals, larger rooms, a private bath, an hour at the spa, an evening at the pool.</p>
-                <p>No matter the wealth one arrives with—billionaire or backpacker—status on the island depends entirely on carbon offset, and the social hierarchy resets every morning. Wealth, here, is not a thing you brought; it is something you produce, daily, with your hands.</p>
+        <main id="main">
+        <article>
+            <div class="prj-first">
+                <figure class="prj-hero" style="--hero-pos: 50% 50%; --hw: 779; --hh: 504">
+                    <div class="prj-hero-img"><picture><source type="image/avif" srcset="../images/the-carbon-island/01-island-arrival-1200.avif 1200w, ../images/the-carbon-island/01-island-arrival-1559.avif 1559w" sizes="(max-width: 900px) calc(94vw * 1.159), calc((100vh - 160px) * 1.545)"><img src="../images/the-carbon-island/01-island-arrival-1559.jpg" srcset="../images/the-carbon-island/01-island-arrival-1200.jpg 1200w, ../images/the-carbon-island/01-island-arrival-1559.jpg 1559w" sizes="(max-width: 900px) calc(94vw * 1.159), calc((100vh - 160px) * 1.545)" alt="The Carbon Island - Arrival" decoding="async" fetchpriority="high" width="1559" height="1009"></picture></div>
+                    <figcaption class="ds-cap"><span>Arrival on the island — visitors disembark with no carbon balance.</span></figcaption>
+                </figure>
+                <header class="prj-tb">
+                    <div class="ds-cell prj-title">
+                        <p class="ds-label">Project</p>
+                        <h1>The Carbon Island</h1>
+                        <p class="prj-sub">An experimental island economy where carbon footprint replaces money as the medium of exchange.</p>
+                    </div>
+                    <dl class="prj-facts">
+                        <div class="ds-cell"><dt class="ds-label">Program</dt><dd>Speculative Resort</dd></div>
+                        <div class="ds-cell"><dt class="ds-label">Year</dt><dd>2021</dd></div>
+                        <div class="ds-cell"><dt class="ds-label">Location</dt><dd>Davids Island, New York</dd></div>
+                        <div class="ds-cell"><dt class="ds-label">Team</dt><dd>With Claire Chen</dd></div>
+                        <div class="ds-cell is-wide"><dt class="ds-label">Studio</dt><dd>Columbia GSAPP<br>Lindsey Wikstrom, Critic</dd></div>
+                        <div class="ds-cell is-wide"><dt class="ds-label">Publication</dt><dd><a href="https://www.arch.columbia.edu/student-work/9578-carbon-island" target="_blank" rel="noopener">Columbia GSAPP Student Work</a></dd></div>
+                    </dl>
+                    <div class="ds-cell prj-stamp"><span class="ds-label">Studio</span><p>Studio Liminal <span lang="zh">间</span></p></div>
+                    <nav class="prj-pn" aria-label="Adjacent projects">
+                        <a href="the-ripple.html" rel="prev"><span class="ds-label">← Previous</span>The Ripple</a>
+                        <a href="the-loop.html" rel="next"><span class="ds-label">Next →</span>The Loop</a>
+                    </nav>
+                </header>
             </div>
 
-            <figure class="image-full">
-                <picture><source srcset="../images/the-carbon-island/03-island-map.avif" type="image/avif"><img src="../images/the-carbon-island/03-island-map.jpg" alt="The Carbon Island - Programmatic Map" decoding="async" loading="lazy" width="1800" height="1200"></picture>
-                <figcaption>Programmatic map: labor at the perimeter, leisure at the edges, the carbon market at center.</figcaption>
-            </figure>
+            <section class="ds-sheet" aria-labelledby="seq-title">
+                <div class="ds-sheethead"><h2 id="seq-title">Drawings &amp; notes</h2></div>
+                <div class="prj-group is-full">
+                    <div class="prj-lead" data-reveal>
+                        <p class="ds-label">Overview</p>
+                        <p>The Carbon Island reimagines economic value through the lens of carbon footprint. Sited on Davids Island—a quiet former military post in Long Island Sound, used here as a testbed outside the mainstream—the project proposes a closed system in which visitors arrive without their accustomed wealth and leave with a transformed relationship to consumption, labor, and ecology. The premise is unforgiving: every action on the island is priced in carbon, and the only currency anyone holds is the carbon they have personally offset through their own labor.</p>
+                    </div>
+                </div>
+                <div class="prj-group">
+                    <div class="prj-note"><div class="prj-note-inner" data-reveal>
+                        <p class="ds-label">Labor and leisure</p>
+                        <p>The island divides itself into two interlocking programs: labor and leisure. Labor takes the form of agroforestry—a balance between cultivation and forest stewardship—through which participants earn carbon coins. Mornings are spent tapping maples, tending mushroom beds, and maintaining trail and canopy; afternoons and evenings are spent spending. Coins buy upgrades to the baseline: better meals, larger rooms, a private bath, an hour at the spa, an evening at the pool.</p>
+                        <p>No matter the wealth one arrives with—billionaire or backpacker—status on the island depends entirely on carbon offset, and the social hierarchy resets every morning. Wealth, here, is not a thing you brought; it is something you produce, daily, with your hands.</p>
+                    </div></div>
+                    <div class="prj-drawings">
+                    <figure class="ds-drawing" style="--ar: 1.536; --w: 777">
+                        <div class="ds-drawing-img"><picture><source type="image/avif" srcset="../images/the-carbon-island/02-island-overview-1200.avif 1200w, ../images/the-carbon-island/02-island-overview-1554.avif 1554w" sizes="(max-width: 900px) 94vw, 61vw"><img src="../images/the-carbon-island/02-island-overview-1554.jpg" srcset="../images/the-carbon-island/02-island-overview-1200.jpg 1200w, ../images/the-carbon-island/02-island-overview-1554.jpg 1554w" sizes="(max-width: 900px) 94vw, 61vw" alt="The Carbon Island - Overview" decoding="async" loading="lazy" width="1554" height="1012"></picture></div>
+                        <figcaption class="ds-cap"><span>Overview of the island, with farm, forest, and resort woven together.</span></figcaption>
+                    </figure>
+                    <figure class="ds-drawing" style="--ar: 1.500; --w: 768">
+                        <div class="ds-drawing-img"><picture><source type="image/avif" srcset="../images/the-carbon-island/03-island-map-1200.avif 1200w, ../images/the-carbon-island/03-island-map-1536.avif 1536w" sizes="(max-width: 900px) 94vw, 61vw"><img src="../images/the-carbon-island/03-island-map-1536.jpg" srcset="../images/the-carbon-island/03-island-map-1200.jpg 1200w, ../images/the-carbon-island/03-island-map-1536.jpg 1536w" sizes="(max-width: 900px) 94vw, 61vw" alt="The Carbon Island - Programmatic Map" decoding="async" loading="lazy" width="1536" height="1024"></picture></div>
+                        <figcaption class="ds-cap"><span>Programmatic map: labor at the perimeter, leisure at the edges, the carbon market at center.</span></figcaption>
+                    </figure>
+                    </div>
+                </div>
+                <div class="prj-group">
+                    <div class="prj-note"><div class="prj-note-inner" data-reveal>
+                        <p class="ds-label">Carbon market</p>
+                        <p>At the center of the island sits the Carbon Market—reception, exchange, gathering hall, and public ledger collapsed into a single timber-framed building. Plans and section perspectives reveal an open, agora-like volume gathered around a central courtyard, where the day's harvests are weighed, prices are posted on a long announcement board, and visitors line up to convert effort into entitlement.</p>
+                        <p>The market is also where the island enforces its rule: prices are not set by demand but by embodied carbon. A bowl of mushroom soup costs what its growing, harvesting, and serving cost the atmosphere; a hot bath costs what its water and heat cost the atmosphere. The ledger is public, continuous, and inescapable.</p>
+                    </div></div>
+                    <div class="prj-drawings">
+                    <figure class="ds-drawing" style="--ar: 1.546; --w: 1800">
+                        <div class="ds-drawing-img"><picture><source type="image/avif" srcset="../images/the-carbon-island/04-reception-carbon-market-plan-1200.avif 1200w, ../images/the-carbon-island/04-reception-carbon-market-plan-2000.avif 2000w, ../images/the-carbon-island/04-reception-carbon-market-plan-3200.avif 3200w, ../images/the-carbon-island/04-reception-carbon-market-plan-3600.avif 3600w" sizes="(max-width: 900px) 94vw, 61vw"><img src="../images/the-carbon-island/04-reception-carbon-market-plan-2000.jpg" srcset="../images/the-carbon-island/04-reception-carbon-market-plan-1200.jpg 1200w, ../images/the-carbon-island/04-reception-carbon-market-plan-2000.jpg 2000w" sizes="(max-width: 900px) 94vw, 61vw" alt="The Carbon Island - Reception and Carbon Market Plan" decoding="async" loading="lazy" width="3600" height="2328"></picture></div>
+                        <figcaption class="ds-cap"><span>Plan of the carbon market and reception hall, organised around a central skylit courtyard.</span></figcaption>
+                    </figure>
+                    <figure class="ds-drawing" style="--ar: 1.546; --w: 1800">
+                        <div class="ds-drawing-img"><picture><source type="image/avif" srcset="../images/the-carbon-island/05-carbon-market-section-1200.avif 1200w, ../images/the-carbon-island/05-carbon-market-section-2000.avif 2000w, ../images/the-carbon-island/05-carbon-market-section-3200.avif 3200w, ../images/the-carbon-island/05-carbon-market-section-3600.avif 3600w" sizes="(max-width: 900px) 94vw, 61vw"><img src="../images/the-carbon-island/05-carbon-market-section-2000.jpg" srcset="../images/the-carbon-island/05-carbon-market-section-1200.jpg 1200w, ../images/the-carbon-island/05-carbon-market-section-2000.jpg 2000w" sizes="(max-width: 900px) 94vw, 61vw" alt="The Carbon Island - Carbon Market Section Perspective" decoding="async" loading="lazy" width="3600" height="2328"></picture></div>
+                        <figcaption class="ds-cap"><span>Section perspective through the market: timber roof, central courtyard, layered programs from reception to exchange.</span></figcaption>
+                    </figure>
+                    </div>
+                </div>
+                <div class="prj-group is-full">
+                    <div class="prj-lead is-text" data-reveal>
+                        <p class="ds-label">Timber</p>
+                        <p>Every building on the island is itself part of the carbon ledger. The market hall, the spa, the courtyards, and the living quarters are framed in cross-laminated timber—much of it harvested from the surrounding managed forest and assembled on site by visiting labor. CLT is chosen for its lightness, its prefabrication economy, and its quiet performance as a structural material, but above all for what it represents on the island's terms: each panel is a measurable bank of sequestered atmosphere, a building element whose carbon cost is negative rather than positive.</p>
+                        <p>The same accounting that prices a meal in atmospheric cost prices the buildings themselves. Walls, floors, and roof beams become the physical receipts of what the island has stored against what it spends. The architecture, in other words, is not background to the economy; it is the economy at scale.</p>
+                    </div>
+                </div>
+                <div class="prj-group">
+                    <div class="prj-note"><div class="prj-note-inner" data-reveal>
+                        <p class="ds-label">Arrival day</p>
+                        <p>On day one the building is quiet. Visitors arrive at the reception desk and register with a starting balance of zero, then step into the central courtyard, where a single tree—lit from above through a skylight cut into the timber roof—is the first thing the island shows them. Wealth, here, is not what you brought; it is what the next two weeks will earn you.</p>
+                    </div></div>
+                    <div class="prj-drawings">
+                    <figure class="ds-drawing" style="--ar: 1.548; --w: 780">
+                        <div class="ds-drawing-img"><picture><source type="image/avif" srcset="../images/the-carbon-island/06-reception-render-1200.avif 1200w, ../images/the-carbon-island/06-reception-render-1560.avif 1560w" sizes="(max-width: 900px) 94vw, 61vw"><img src="../images/the-carbon-island/06-reception-render-1560.jpg" srcset="../images/the-carbon-island/06-reception-render-1200.jpg 1200w, ../images/the-carbon-island/06-reception-render-1560.jpg 1560w" sizes="(max-width: 900px) 94vw, 61vw" alt="The Carbon Island - Reception Interior" decoding="async" loading="lazy" width="1560" height="1008"></picture></div>
+                        <figcaption class="ds-cap"><span>The reception hall on arrival day — quiet, lit from a single skylight, an interior tree as first impression.</span></figcaption>
+                    </figure>
+                    </div>
+                </div>
+                <div class="prj-group">
+                    <div class="prj-note"><div class="prj-note-inner" data-reveal>
+                        <p class="ds-label">Midday</p>
+                        <p>By midmorning the same building changes character. Weighing stations open, exchange counters fill, harvest stalls line the courtyard. Visitors return through the hall every day—at sunrise to queue for tools, at dusk to tally and trade their coins. The market is the rhythm of the island, and the daily ledger is published on its longest wall.</p>
+                    </div></div>
+                    <div class="prj-drawings">
+                    <figure class="ds-drawing" style="--ar: 1.548; --w: 780">
+                        <div class="ds-drawing-img"><picture><source type="image/avif" srcset="../images/the-carbon-island/07-carbon-market-render-1200.avif 1200w, ../images/the-carbon-island/07-carbon-market-render-1560.avif 1560w" sizes="(max-width: 900px) 94vw, 61vw"><img src="../images/the-carbon-island/07-carbon-market-render-1560.jpg" srcset="../images/the-carbon-island/07-carbon-market-render-1200.jpg 1200w, ../images/the-carbon-island/07-carbon-market-render-1560.jpg 1560w" sizes="(max-width: 900px) 94vw, 61vw" alt="The Carbon Island - Carbon Market Interior" decoding="async" loading="lazy" width="1560" height="1008"></picture></div>
+                        <figcaption class="ds-cap"><span>The carbon market by midday — exchange counters, harvest stalls, and the running ledger on the long wall.</span></figcaption>
+                    </figure>
+                    </div>
+                </div>
+                <div class="prj-group">
+                    <div class="prj-note"><div class="prj-note-inner" data-reveal>
+                        <p class="ds-label">Living quarters</p>
+                        <p>Living quarters cluster around shared courtyards in radial bands stepping back from the central market. Each baseline unit is modest but tactile—a CLT shell, a single window framing the forest, a bed, a desk, and shared bathing facilities down the hall. Earned coins unlock upgrades: a private bath, a south-facing terrace, a cabin closer to the spa.</p>
+                        <p>Radial planning brings every household within a ten-minute walk of both the farms and the market, so the daily commute is part of the experience rather than something wasted. The forest is never more than the next door away.</p>
+                    </div></div>
+                    <div class="prj-drawings">
+                    <figure class="ds-drawing" style="--ar: 1.546; --w: 1800">
+                        <div class="ds-drawing-img"><picture><source type="image/avif" srcset="../images/the-carbon-island/08-living-quarter-plan-1200.avif 1200w, ../images/the-carbon-island/08-living-quarter-plan-2000.avif 2000w, ../images/the-carbon-island/08-living-quarter-plan-3200.avif 3200w, ../images/the-carbon-island/08-living-quarter-plan-3600.avif 3600w" sizes="(max-width: 900px) 94vw, 61vw"><img src="../images/the-carbon-island/08-living-quarter-plan-2000.jpg" srcset="../images/the-carbon-island/08-living-quarter-plan-1200.jpg 1200w, ../images/the-carbon-island/08-living-quarter-plan-2000.jpg 2000w" sizes="(max-width: 900px) 94vw, 61vw" alt="The Carbon Island - Living Quarter Plan" decoding="async" loading="lazy" width="3600" height="2328"></picture></div>
+                        <figcaption class="ds-cap"><span>Living quarter plan: radial clusters around shared courtyards, stepping back from the market.</span></figcaption>
+                    </figure>
+                    <figure class="ds-drawing" style="--ar: 1.545; --w: 779">
+                        <div class="ds-drawing-img"><picture><source type="image/avif" srcset="../images/the-carbon-island/09-living-quarter-render-1200.avif 1200w, ../images/the-carbon-island/09-living-quarter-render-1559.avif 1559w" sizes="(max-width: 900px) 94vw, 61vw"><img src="../images/the-carbon-island/09-living-quarter-render-1559.jpg" srcset="../images/the-carbon-island/09-living-quarter-render-1200.jpg 1200w, ../images/the-carbon-island/09-living-quarter-render-1559.jpg 1559w" sizes="(max-width: 900px) 94vw, 61vw" alt="The Carbon Island - Living Quarter Interior" decoding="async" loading="lazy" width="1559" height="1009"></picture></div>
+                        <figcaption class="ds-cap"><span>Baseline unit interior — CLT shell, single window, the forest as the only luxury included.</span></figcaption>
+                    </figure>
+                    </div>
+                </div>
+                <div class="prj-group">
+                    <div class="prj-note"><div class="prj-note-inner" data-reveal>
+                        <p class="ds-label">Agroforestry</p>
+                        <p>The agroforestry program is split between maple syrup tapping in the open canopy and mushroom cultivation in the dim understory, with forest maintenance—pruning, thinning, replanting, trail clearance—pulling everything together. Some of the felled timber feeds the CLT shop on the far side of the island, where panels are pressed and stacked for the next phase of construction; the rest is left to decompose and feed the soil.</p>
+                        <p>Each task is precisely metered: a kilogram of syrup, a tray of mushrooms, an hour of trail work, a single felled and stacked log. Productivity and consumption are published in real time on the market's announcement board, so the island's carbon balance is never a mystery. It is a public number that swings up and down with the day's work and the day's spending—a collective ledger no one is allowed to forget.</p>
+                    </div></div>
+                    <div class="prj-drawings">
+                    <figure class="ds-drawing" style="--ar: 1.546; --w: 1800">
+                        <div class="ds-drawing-img"><picture><source type="image/avif" srcset="../images/the-carbon-island/10-maple-syrup-farm-plan-1200.avif 1200w, ../images/the-carbon-island/10-maple-syrup-farm-plan-2000.avif 2000w, ../images/the-carbon-island/10-maple-syrup-farm-plan-3200.avif 3200w, ../images/the-carbon-island/10-maple-syrup-farm-plan-3600.avif 3600w" sizes="(max-width: 900px) 94vw, 61vw"><img src="../images/the-carbon-island/10-maple-syrup-farm-plan-2000.jpg" srcset="../images/the-carbon-island/10-maple-syrup-farm-plan-1200.jpg 1200w, ../images/the-carbon-island/10-maple-syrup-farm-plan-2000.jpg 2000w" sizes="(max-width: 900px) 94vw, 61vw" alt="The Carbon Island - Maple Syrup Farm Plan" decoding="async" loading="lazy" width="3600" height="2328"></picture></div>
+                        <figcaption class="ds-cap"><span>Maple syrup farm plan, woven into the open canopy at the eastern edge of the island.</span></figcaption>
+                    </figure>
+                    <figure class="ds-drawing" style="--ar: 1.545; --w: 779">
+                        <div class="ds-drawing-img"><picture><source type="image/avif" srcset="../images/the-carbon-island/11-maple-syrup-farm-render-1200.avif 1200w, ../images/the-carbon-island/11-maple-syrup-farm-render-1559.avif 1559w" sizes="(max-width: 900px) 94vw, 61vw"><img src="../images/the-carbon-island/11-maple-syrup-farm-render-1559.jpg" srcset="../images/the-carbon-island/11-maple-syrup-farm-render-1200.jpg 1200w, ../images/the-carbon-island/11-maple-syrup-farm-render-1559.jpg 1559w" sizes="(max-width: 900px) 94vw, 61vw" alt="The Carbon Island - Maple Syrup Farm" decoding="async" loading="lazy" width="1559" height="1009"></picture></div>
+                        <figcaption class="ds-cap"><span>Tapping the maples — one of the morning labor activities, metered and priced in coins.</span></figcaption>
+                    </figure>
+                    <figure class="ds-drawing" style="--ar: 1.546; --w: 1800">
+                        <div class="ds-drawing-img"><picture><source type="image/avif" srcset="../images/the-carbon-island/12-mushroom-farm-section-1200.avif 1200w, ../images/the-carbon-island/12-mushroom-farm-section-2000.avif 2000w, ../images/the-carbon-island/12-mushroom-farm-section-3200.avif 3200w, ../images/the-carbon-island/12-mushroom-farm-section-3600.avif 3600w" sizes="(max-width: 900px) 94vw, 61vw"><img src="../images/the-carbon-island/12-mushroom-farm-section-2000.jpg" srcset="../images/the-carbon-island/12-mushroom-farm-section-1200.jpg 1200w, ../images/the-carbon-island/12-mushroom-farm-section-2000.jpg 2000w" sizes="(max-width: 900px) 94vw, 61vw" alt="The Carbon Island - Mushroom Farm Section Perspective" decoding="async" loading="lazy" width="3600" height="2328"></picture></div>
+                        <figcaption class="ds-cap"><span>Section through the mushroom cultivation house, set under the managed forest canopy.</span></figcaption>
+                    </figure>
+                    </div>
+                </div>
+                <div class="prj-group">
+                    <div class="prj-note"><div class="prj-note-inner" data-reveal>
+                        <p class="ds-label">Carbon as currency</p>
+                        <p>By making carbon the medium of exchange, the project transforms what is usually invisible into something tangible, social, and consequential. A meal becomes a measurement. A swim becomes a transaction with the atmosphere. The architecture, the labor, the food, even the pool of warm water at the end of a long day—all of it is denominated in the same unit, all of it visible on the same ledger.</p>
+                        <p>The stay is short by design, two weeks at most, but the habits it cultivates are meant to outlast it. Visitors leave with their bodies tuned to a different accounting—one they will carry back into a world that still prices almost everything in dollars and almost nothing in carbon.</p>
+                    </div></div>
+                    <div class="prj-drawings">
+                    <figure class="ds-drawing" style="--ar: 1.545; --w: 779">
+                        <div class="ds-drawing-img"><picture><source type="image/avif" srcset="../images/the-carbon-island/13-spa-render-1200.avif 1200w, ../images/the-carbon-island/13-spa-render-1559.avif 1559w" sizes="(max-width: 900px) 94vw, 61vw"><img src="../images/the-carbon-island/13-spa-render-1559.jpg" srcset="../images/the-carbon-island/13-spa-render-1200.jpg 1200w, ../images/the-carbon-island/13-spa-render-1559.jpg 1559w" sizes="(max-width: 900px) 94vw, 61vw" alt="The Carbon Island - Spa" decoding="async" loading="lazy" width="1559" height="1009"></picture></div>
+                        <figcaption class="ds-cap"><span>The spa — the most expensive amenity on the island, priced in days of accumulated labor.</span></figcaption>
+                    </figure>
+                    </div>
+                </div>
+            </section>
 
-            <div class="image-text">
-                <p>At the center of the island sits the Carbon Market—reception, exchange, gathering hall, and public ledger collapsed into a single timber-framed building. Plans and section perspectives reveal an open, agora-like volume gathered around a central courtyard, where the day's harvests are weighed, prices are posted on a long announcement board, and visitors line up to convert effort into entitlement.</p>
-                <p>The market is also where the island enforces its rule: prices are not set by demand but by embodied carbon. A bowl of mushroom soup costs what its growing, harvesting, and serving cost the atmosphere; a hot bath costs what its water and heat cost the atmosphere. The ledger is public, continuous, and inescapable.</p>
+            <nav class="ds-sheet prj-next" aria-label="Previous and next project">
+                <a href="the-ripple.html" rel="prev"><span class="ds-label">← Previous project</span><span class="ds-display">The Ripple</span></a>
+                <a href="the-loop.html" rel="next"><span class="ds-label">Next project →</span><span class="ds-display">The Loop</span></a>
+            </nav>
+        </article>
+        </main>
+
+        <footer class="ds-foot">
+            <div>
+                <span class="ds-label">Studio</span>
+                <p class="ds-display">Studio Liminal <span lang="zh">间</span></p>
             </div>
-
-            <figure class="image-full">
-                <picture><source srcset="../images/the-carbon-island/04-reception-carbon-market-plan.avif" type="image/avif"><img src="../images/the-carbon-island/04-reception-carbon-market-plan.jpg" alt="The Carbon Island - Reception and Carbon Market Plan" decoding="async" loading="lazy" width="1800" height="1164"></picture>
-                <figcaption>Plan of the carbon market and reception hall, organised around a central skylit courtyard.</figcaption>
-            </figure>
-
-            <figure class="image-full">
-                <picture><source srcset="../images/the-carbon-island/05-carbon-market-section.avif" type="image/avif"><img src="../images/the-carbon-island/05-carbon-market-section.jpg" alt="The Carbon Island - Carbon Market Section Perspective" decoding="async" loading="lazy" width="1800" height="1164"></picture>
-                <figcaption>Section perspective through the market: timber roof, central courtyard, layered programs from reception to exchange.</figcaption>
-            </figure>
-
-            <div class="image-text">
-                <p>Every building on the island is itself part of the carbon ledger. The market hall, the spa, the courtyards, and the living quarters are framed in cross-laminated timber—much of it harvested from the surrounding managed forest and assembled on site by visiting labor. CLT is chosen for its lightness, its prefabrication economy, and its quiet performance as a structural material, but above all for what it represents on the island's terms: each panel is a measurable bank of sequestered atmosphere, a building element whose carbon cost is negative rather than positive.</p>
-                <p>The same accounting that prices a meal in atmospheric cost prices the buildings themselves. Walls, floors, and roof beams become the physical receipts of what the island has stored against what it spends. The architecture, in other words, is not background to the economy; it is the economy at scale.</p>
+            <div>
+                <span class="ds-label">Contact</span>
+                <p><a href="mailto:yauyueson@outlook.com">yauyueson@outlook.com</a><br>New York City</p>
             </div>
-
-            <div class="image-text">
-                <p>On day one the building is quiet. Visitors arrive at the reception desk and register with a starting balance of zero, then step into the central courtyard, where a single tree—lit from above through a skylight cut into the timber roof—is the first thing the island shows them. Wealth, here, is not what you brought; it is what the next two weeks will earn you.</p>
+            <div>
+                <span class="ds-label">Sites</span>
+                <ul class="mono">
+                    <li><a href="../">yuchenqiu.com</a></li>
+                    <li><a href="https://datumstudy.com/">datumstudy.com</a></li>
+                </ul>
             </div>
-
-            <figure class="image-full">
-                <picture><source srcset="../images/the-carbon-island/06-reception-render.avif" type="image/avif"><img src="../images/the-carbon-island/06-reception-render.jpg" alt="The Carbon Island - Reception Interior" decoding="async" loading="lazy" width="1800" height="1163"></picture>
-                <figcaption>The reception hall on arrival day — quiet, lit from a single skylight, an interior tree as first impression.</figcaption>
-            </figure>
-
-            <div class="image-text">
-                <p>By midmorning the same building changes character. Weighing stations open, exchange counters fill, harvest stalls line the courtyard. Visitors return through the hall every day—at sunrise to queue for tools, at dusk to tally and trade their coins. The market is the rhythm of the island, and the daily ledger is published on its longest wall.</p>
+            <div>
+                <span class="ds-label">Copyright</span>
+                <p class="mono">© 2026 Yuchen Qiu</p>
             </div>
-
-            <figure class="image-full">
-                <picture><source srcset="../images/the-carbon-island/07-carbon-market-render.avif" type="image/avif"><img src="../images/the-carbon-island/07-carbon-market-render.jpg" alt="The Carbon Island - Carbon Market Interior" decoding="async" loading="lazy" width="1800" height="1163"></picture>
-                <figcaption>The carbon market by midday — exchange counters, harvest stalls, and the running ledger on the long wall.</figcaption>
-            </figure>
-
-            <div class="image-text">
-                <p>Living quarters cluster around shared courtyards in radial bands stepping back from the central market. Each baseline unit is modest but tactile—a CLT shell, a single window framing the forest, a bed, a desk, and shared bathing facilities down the hall. Earned coins unlock upgrades: a private bath, a south-facing terrace, a cabin closer to the spa.</p>
-                <p>Radial planning brings every household within a ten-minute walk of both the farms and the market, so the daily commute is part of the experience rather than something wasted. The forest is never more than the next door away.</p>
-            </div>
-
-            <figure class="image-full">
-                <picture><source srcset="../images/the-carbon-island/08-living-quarter-plan.avif" type="image/avif"><img src="../images/the-carbon-island/08-living-quarter-plan.jpg" alt="The Carbon Island - Living Quarter Plan" decoding="async" loading="lazy" width="1800" height="1164"></picture>
-                <figcaption>Living quarter plan: radial clusters around shared courtyards, stepping back from the market.</figcaption>
-            </figure>
-
-            <figure class="image-full">
-                <picture><source srcset="../images/the-carbon-island/09-living-quarter-render.avif" type="image/avif"><img src="../images/the-carbon-island/09-living-quarter-render.jpg" alt="The Carbon Island - Living Quarter Interior" decoding="async" loading="lazy" width="1800" height="1165"></picture>
-                <figcaption>Baseline unit interior — CLT shell, single window, the forest as the only luxury included.</figcaption>
-            </figure>
-
-            <div class="image-text">
-                <p>The agroforestry program is split between maple syrup tapping in the open canopy and mushroom cultivation in the dim understory, with forest maintenance—pruning, thinning, replanting, trail clearance—pulling everything together. Some of the felled timber feeds the CLT shop on the far side of the island, where panels are pressed and stacked for the next phase of construction; the rest is left to decompose and feed the soil.</p>
-                <p>Each task is precisely metered: a kilogram of syrup, a tray of mushrooms, an hour of trail work, a single felled and stacked log. Productivity and consumption are published in real time on the market's announcement board, so the island's carbon balance is never a mystery. It is a public number that swings up and down with the day's work and the day's spending—a collective ledger no one is allowed to forget.</p>
-            </div>
-
-            <figure class="image-full">
-                <picture><source srcset="../images/the-carbon-island/10-maple-syrup-farm-plan.avif" type="image/avif"><img src="../images/the-carbon-island/10-maple-syrup-farm-plan.jpg" alt="The Carbon Island - Maple Syrup Farm Plan" decoding="async" loading="lazy" width="1800" height="1164"></picture>
-                <figcaption>Maple syrup farm plan, woven into the open canopy at the eastern edge of the island.</figcaption>
-            </figure>
-
-            <figure class="image-full">
-                <picture><source srcset="../images/the-carbon-island/11-maple-syrup-farm-render.avif" type="image/avif"><img src="../images/the-carbon-island/11-maple-syrup-farm-render.jpg" alt="The Carbon Island - Maple Syrup Farm" decoding="async" loading="lazy" width="1800" height="1165"></picture>
-                <figcaption>Tapping the maples — one of the morning labor activities, metered and priced in coins.</figcaption>
-            </figure>
-
-            <figure class="image-full">
-                <picture><source srcset="../images/the-carbon-island/12-mushroom-farm-section.avif" type="image/avif"><img src="../images/the-carbon-island/12-mushroom-farm-section.jpg" alt="The Carbon Island - Mushroom Farm Section Perspective" decoding="async" loading="lazy" width="1800" height="1164"></picture>
-                <figcaption>Section through the mushroom cultivation house, set under the managed forest canopy.</figcaption>
-            </figure>
-
-            <div class="image-text">
-                <p>By making carbon the medium of exchange, the project transforms what is usually invisible into something tangible, social, and consequential. A meal becomes a measurement. A swim becomes a transaction with the atmosphere. The architecture, the labor, the food, even the pool of warm water at the end of a long day—all of it is denominated in the same unit, all of it visible on the same ledger.</p>
-                <p>The stay is short by design, two weeks at most, but the habits it cultivates are meant to outlast it. Visitors leave with their bodies tuned to a different accounting—one they will carry back into a world that still prices almost everything in dollars and almost nothing in carbon.</p>
-            </div>
-
-            <figure class="image-full">
-                <picture><source srcset="../images/the-carbon-island/13-spa-render.avif" type="image/avif"><img src="../images/the-carbon-island/13-spa-render.jpg" alt="The Carbon Island - Spa" decoding="async" loading="lazy" width="1800" height="1165"></picture>
-                <figcaption>The spa — the most expensive amenity on the island, priced in days of accumulated labor.</figcaption>
-            </figure>
-        </div>
-    </section>
-
-    <nav class="project-nav">
-        <a href="the-ripple.html" class="prev" aria-label="Previous project: The Ripple">← The Ripple</a>
-        <a href="the-loop.html" class="next" aria-label="Next project: The Loop">The Loop →</a>
-    </nav>
-    </main>
-
-    <footer>
-        <span>© 2025 Yuchen Qiu</span>
-    </footer>
-    <script src="../vendor/gsap/gsap.min.js" defer></script>
-    <script src="../vendor/gsap/ScrollTrigger.min.js" defer></script>
-    <script src="../animations.js" defer></script>
+        </footer>
+    </div>
+    </div>
 </body>
 </html>

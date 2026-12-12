@@ -31,8 +31,12 @@
     <meta name="twitter:image" content="https://yuchenqiu.com/images/spira-silva.jpg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital@0;1&family=Archivo:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&family=Libre+Baskerville:ital@0;1&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../style.css">
+    <script src="../shell.js" defer></script>
+    <script src="../vendor/gsap/gsap.min.js" defer></script>
+    <script src="../vendor/gsap/ScrollTrigger.min.js" defer></script>
+    <script src="../animations.js" defer></script>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -61,32 +65,47 @@
     }
     </script>
 </head>
-<body>
-    <header>
-        <a href="../home.html" class="logo"><img src="../images/mark-light.svg" alt="Yuchen Qiu" width="38" height="80"></a>
-        <nav>
-            <a href="../home.html">Projects</a>
-            <a href="../research.html" class="active">Research</a>
-            <a href="../home.html#about">About</a>
-            <a href="../home.html#contact">Contact</a>
-        </nav>
-    </header>
-
-    <main>
-        <article>
-            <section class="article-header" data-reveal>
-                <a href="../research.html" class="back-link">← Back to Research</a>
-                <div class="article-meta">
-                    <span>2025.08</span>
-                    <span>17 min read</span>
-                    <span>Computational Design</span>
-                    <span>Building Performance</span>
-                    <span>Sustainability</span>
+<body class="ds ds-article">
+    <a class="ds-skip" href="#main">Skip to content</a>
+    <div class="ds-frame">
+    <div class="ds-border">
+        <header class="ds-strip">
+            <a class="ds-who" href="../"><svg viewBox="0 0 38 80" aria-hidden="true" focusable="false"><polygon points="0,0 11,6 11,80 0,80" fill="currentColor"/><polygon points="27,24 38,18 38,80 27,80" fill="currentColor"/></svg>Yuchen Qiu</a>
+            <p class="ds-path"><a href="../research.html">Research</a><span aria-hidden="true">/</span><b>Performance-informed integrated design</b></p>
+            <button class="ds-menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+            <nav class="ds-nav" id="site-nav" aria-label="Primary">
+                <a href="../#projects">Projects</a>
+                <a href="../films.html">Films</a>
+                <a href="../websites.html">Websites</a>
+                <a href="../research.html" aria-current="true">Research</a>
+            </nav>
+            <div class="ds-plaque">
+                <button class="ds-plaque-btn" type="button" aria-expanded="false" aria-controls="site-list">yuchenqiu.com<span class="ds-caret" aria-hidden="true">▾</span><span class="sr-only">: other sites</span></button>
+                <div class="ds-plaque-panel" id="site-list" hidden>
+                    <p class="ds-label">Sites</p>
+                    <ul>
+                        <li><a class="ds-site" href="../" aria-current="true">yuchenqiu.com<small>Studio Liminal · you are here</small></a></li>
+                        <li><a class="ds-site" href="https://datumstudy.com/">datumstudy.com<small>ARE study, one concept at a time</small></a></li>
+                    </ul>
                 </div>
-                <h1>Performance-informed integrated design</h1>
-                <p class="article-subtitle">Performance-informed integrated design — what it is, the five levers it works on, and the cases from practice that show where each lever actually lives in design.</p>
-                <p class="article-byline">Yuchen Qiu</p>
-            </section>
+            </div>
+        </header>
+
+        <main id="main">
+        <article>
+            <header class="art-head">
+                <div class="art-title">
+                    <p class="ds-label">Research</p>
+                    <h1>Performance-informed integrated design</h1>
+                    <p class="art-sub">Performance-informed integrated design — what it is, the five levers it works on, and the cases from practice that show where each lever actually lives in design.</p>
+                </div>
+                <dl class="art-facts">
+                    <div class="ds-cell"><dt class="ds-label">Published</dt><dd class="art-date"><time datetime="2025-08">2025.08</time></dd></div>
+                    <div class="ds-cell"><dt class="ds-label">Reading time</dt><dd>17 min read</dd></div>
+                    <div class="ds-cell is-wide"><dt class="ds-label">Author</dt><dd>Yuchen Qiu</dd></div>
+                    <div class="ds-cell is-wide"><dt class="ds-label">Topics</dt><dd class="art-tags">Computational Design · Building Performance · Sustainability</dd></div>
+                </dl>
+            </header>
 
             <nav class="article-toc" data-reveal aria-label="Table of contents">
                 <p class="article-toc-label">Contents</p>
@@ -147,33 +166,33 @@
                     <p>Operational energy used to dominate the lifetime balance by an order of magnitude. Code progress has changed that. As envelopes tighten and equipment improves, upfront embodied impact claims a larger share — far enough that a high-performance building with a concrete-and-steel structure can spend a decade or more of avoided operational energy paying back what it took to build.</p>
 
                     <figure class="article-figure" data-reveal>
-                        <svg viewBox="0 0 800 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fig-energy-balance-title">
+                        <svg viewBox="0 0 800 376" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fig-energy-balance-title">
                             <title id="fig-energy-balance-title">Operational vs embodied energy across building generations</title>
 
                             <text x="130" y="68" font-family="Libre Baskerville, serif" font-size="14" fill="currentColor">1990s code-min office</text>
-                            <text x="130" y="84" font-family="Archivo, sans-serif" font-size="9" fill="currentColor" opacity="0.6" letter-spacing="0.6">concrete frame · 50-yr operational (EUI sum) + A1–A5 embodied</text>
+                            <text x="130" y="84" font-family="Archivo, sans-serif" font-size="11" fill="currentColor" opacity="0.6" letter-spacing="0.6">concrete frame · 50-yr operational (EUI sum) + A1–A5 embodied</text>
 
                             <rect x="130" y="100" width="494" height="48" fill="currentColor" opacity="0.18"/>
                             <rect x="624" y="100" width="99" height="48" fill="currentColor" opacity="0.85"/>
                             <text x="377" y="129" font-family="Libre Baskerville, serif" font-size="13" fill="currentColor" text-anchor="middle">Operational</text>
-                            <text x="377" y="170" font-family="Archivo, sans-serif" font-size="10" fill="currentColor" opacity="0.7" text-anchor="middle" letter-spacing="0.4">83% · ~3,750 kBtu/sf</text>
+                            <text x="377" y="170" font-family="Archivo, sans-serif" font-size="11" fill="currentColor" opacity="0.7" text-anchor="middle" letter-spacing="0.4">83% · ~3,750 kBtu/sf</text>
                             <text x="673" y="129" font-family="Libre Baskerville, serif" font-size="12" fill="#ffffff" text-anchor="middle">Emb.</text>
-                            <text x="673" y="170" font-family="Archivo, sans-serif" font-size="10" fill="currentColor" opacity="0.7" text-anchor="middle" letter-spacing="0.4">17% · ~750 kBtu/sf</text>
+                            <text x="673" y="170" font-family="Archivo, sans-serif" font-size="11" fill="currentColor" opacity="0.7" text-anchor="middle" letter-spacing="0.4">17% · ~750 kBtu/sf</text>
 
                             <text x="130" y="220" font-family="Libre Baskerville, serif" font-size="14" fill="currentColor">high-performance office</text>
-                            <text x="130" y="236" font-family="Archivo, sans-serif" font-size="9" fill="currentColor" opacity="0.6" letter-spacing="0.6">same materials, tighter envelope + better systems</text>
+                            <text x="130" y="236" font-family="Archivo, sans-serif" font-size="11" fill="currentColor" opacity="0.6" letter-spacing="0.6">same materials, tighter envelope + better systems</text>
 
                             <rect x="130" y="252" width="132" height="48" fill="currentColor" opacity="0.18"/>
                             <rect x="262" y="252" width="99" height="48" fill="currentColor" opacity="0.85"/>
                             <text x="196" y="281" font-family="Libre Baskerville, serif" font-size="12" fill="currentColor" text-anchor="middle">Op.</text>
-                            <text x="196" y="322" font-family="Archivo, sans-serif" font-size="10" fill="currentColor" opacity="0.7" text-anchor="middle" letter-spacing="0.4">57% · ~1,000</text>
+                            <text x="196" y="322" font-family="Archivo, sans-serif" font-size="11" fill="currentColor" opacity="0.7" text-anchor="middle" letter-spacing="0.4">57% · ~1,000</text>
                             <text x="312" y="281" font-family="Libre Baskerville, serif" font-size="12" fill="#ffffff" text-anchor="middle">Emb.</text>
-                            <text x="312" y="322" font-family="Archivo, sans-serif" font-size="10" fill="currentColor" opacity="0.7" text-anchor="middle" letter-spacing="0.4">43% · ~750</text>
+                            <text x="312" y="322" font-family="Archivo, sans-serif" font-size="11" fill="currentColor" opacity="0.7" text-anchor="middle" letter-spacing="0.4">43% · ~750</text>
 
                             <line x1="624" y1="148" x2="262" y2="252" stroke="currentColor" stroke-width="0.5" opacity="0.28" stroke-dasharray="3 3"/>
                             <line x1="723" y1="148" x2="361" y2="252" stroke="currentColor" stroke-width="0.5" opacity="0.28" stroke-dasharray="3 3"/>
 
-                            <text x="130" y="350" font-family="Archivo, sans-serif" font-size="10" fill="currentColor" opacity="0.55" letter-spacing="0.4" font-style="italic">Operational shrinks with code progress; embodied stays roughly fixed for the same structure — its share grows from ~17% to ~43%.</text>
+                            <text x="130" y="350" font-family="Archivo, sans-serif" font-size="11" fill="currentColor" opacity="0.55" letter-spacing="0.4" font-style="italic"><tspan x="130">Operational shrinks with code progress; embodied stays roughly fixed for the same structure —</tspan><tspan x="130" dy="15">its share grows from ~17% to ~43%.</tspan></text>
                         </svg>
                         <figcaption>The shift in balance. Operational energy drops sharply as envelopes tighten and systems improve; the embodied energy of a concrete-and-steel frame stays put. By the time a project is hitting deep operational targets, the structure decision can do nearly as much lifetime work as everything else combined. Numbers are indicative; embodied is A1–A5 cradle-to-practical-completion (~5–10 GJ/m² range), operational is the straight 50-year sum of EUI.</figcaption>
                     </figure>
@@ -203,13 +222,13 @@
                                 <line x1="100" y1="50" x2="100" y2="270"/>
                                 <line x1="100" y1="270" x2="740" y2="270"/>
                             </g>
-                            <g font-family="Archivo, sans-serif" font-size="10" fill="currentColor" opacity="0.7" text-anchor="middle" letter-spacing="1.4">
+                            <g font-family="Archivo, sans-serif" font-size="11" fill="currentColor" opacity="0.7" text-anchor="middle" letter-spacing="1.4">
                                 <text x="180" y="290">PRE-DESIGN</text>
                                 <text x="340" y="290">SCHEMATIC</text>
                                 <text x="500" y="290">DD</text>
                                 <text x="660" y="290">CD / VE</text>
                             </g>
-                            <g font-family="Archivo, sans-serif" font-size="9" fill="currentColor" opacity="0.55" letter-spacing="1.4" text-anchor="end">
+                            <g font-family="Archivo, sans-serif" font-size="11" fill="currentColor" opacity="0.55" letter-spacing="1.4" text-anchor="end">
                                 <text x="92" y="58">HIGH</text>
                                 <text x="92" y="274">LOW</text>
                             </g>
@@ -218,8 +237,8 @@
                             <circle cx="410" cy="170" r="4" fill="currentColor"/>
                             <text x="108" y="62" font-family="Libre Baskerville, serif" font-style="italic" font-size="13" fill="currentColor">Ability to influence performance</text>
                             <text x="732" y="58" font-family="Libre Baskerville, serif" font-style="italic" font-size="13" fill="currentColor" opacity="0.7" text-anchor="end">Cost of changes</text>
-                            <text x="424" y="148" font-family="Archivo, sans-serif" font-size="10" fill="currentColor" opacity="0.78" letter-spacing="0.4">crossover at start of DD</text>
-                            <text x="424" y="162" font-family="Archivo, sans-serif" font-size="10" fill="currentColor" opacity="0.55" letter-spacing="0.4">~70–80% of EUI is locked in</text>
+                            <text x="424" y="148" font-family="Archivo, sans-serif" font-size="11" fill="currentColor" opacity="0.78" letter-spacing="0.4">crossover at start of DD</text>
+                            <text x="424" y="162" font-family="Archivo, sans-serif" font-size="11" fill="currentColor" opacity="0.55" letter-spacing="0.4">~70–80% of EUI is locked in</text>
                         </svg>
                         <figcaption>Influence and cost cross at the start of design development. Decisions made before that crossover shape most of what a building will use; decisions made after it mostly trim around the edges.</figcaption>
                     </figure>
@@ -247,7 +266,7 @@
                                 <line x1="590" y1="60" x2="590" y2="350"/>
                             </g>
                             <line x1="110" y1="60" x2="750" y2="60" stroke="currentColor" stroke-width="0.4" opacity="0.4"/>
-                            <g font-family="Archivo, sans-serif" font-size="10" fill="currentColor" opacity="0.7" text-anchor="middle" letter-spacing="1.4">
+                            <g font-family="Archivo, sans-serif" font-size="11" fill="currentColor" opacity="0.7" text-anchor="middle" letter-spacing="1.4">
                                 <text x="190" y="50">PRE-DESIGN</text>
                                 <text x="350" y="50">SCHEMATIC</text>
                                 <text x="510" y="50">DD</text>
@@ -292,11 +311,11 @@
                             </g>
                             <line x1="170" y1="340" x2="730" y2="340" stroke="currentColor" stroke-width="1.4" stroke-dasharray="5 4" opacity="0.7"/>
                             <path d="M 720 333 L 736 340 L 720 347" stroke="currentColor" stroke-width="1.2" fill="none" opacity="0.7" stroke-linejoin="round"/>
-                            <text x="430" y="365" font-family="Archivo, sans-serif" font-size="10" fill="currentColor" opacity="0.55" text-anchor="middle" letter-spacing="0.6" font-style="italic">overlays every phase — projects today's decision into 2050 / 2080 climate</text>
+                            <text x="430" y="365" font-family="Archivo, sans-serif" font-size="11" fill="currentColor" opacity="0.55" text-anchor="middle" letter-spacing="0.6" font-style="italic">overlays every phase — projects today's decision into 2050 / 2080 climate</text>
                             <g transform="translate(110, 388)">
                                 <circle cx="6" cy="0" r="6" fill="currentColor"/>
                                 <circle cx="28" cy="0" r="3.5" fill="currentColor" opacity="0.35"/>
-                                <text x="42" y="3" font-family="Archivo, sans-serif" font-size="9" fill="currentColor" opacity="0.6" letter-spacing="0.5">larger dot = stronger leverage at that phase</text>
+                                <text x="42" y="3" font-family="Archivo, sans-serif" font-size="11" fill="currentColor" opacity="0.6" letter-spacing="0.5">larger dot = stronger leverage at that phase</text>
                             </g>
                         </svg>
                         <figcaption>Each lever's leverage across phases, encoded by dot size. Climate peaks at pre-design; form at schematic; envelope and systems at DD. Time runs through all four, re-testing the same decisions against the climate fifty years out.</figcaption>
@@ -331,15 +350,15 @@
 
                             <circle cx="400" cy="100" r="72" fill="none" stroke="currentColor" stroke-width="1.2"/>
                             <text x="400" y="94" font-family="Libre Baskerville, serif" font-size="17" fill="currentColor" text-anchor="middle">Structure</text>
-                            <text x="400" y="115" font-family="Archivo, sans-serif" font-size="10" fill="currentColor" opacity="0.6" text-anchor="middle" letter-spacing="0.5">timber · concrete · steel</text>
+                            <text x="400" y="115" font-family="Archivo, sans-serif" font-size="11" fill="currentColor" opacity="0.6" text-anchor="middle" letter-spacing="0.5">timber · concrete · steel</text>
 
                             <circle cx="200" cy="320" r="72" fill="none" stroke="currentColor" stroke-width="1.2"/>
                             <text x="200" y="314" font-family="Libre Baskerville, serif" font-size="17" fill="currentColor" text-anchor="middle">Envelope</text>
-                            <text x="200" y="335" font-family="Archivo, sans-serif" font-size="10" fill="currentColor" opacity="0.6" text-anchor="middle" letter-spacing="0.5">glazing · insulation</text>
+                            <text x="200" y="335" font-family="Archivo, sans-serif" font-size="11" fill="currentColor" opacity="0.6" text-anchor="middle" letter-spacing="0.5">glazing · insulation</text>
 
                             <circle cx="600" cy="320" r="72" fill="none" stroke="currentColor" stroke-width="1.2"/>
                             <text x="600" y="314" font-family="Libre Baskerville, serif" font-size="17" fill="currentColor" text-anchor="middle">Systems</text>
-                            <text x="600" y="335" font-family="Archivo, sans-serif" font-size="10" fill="currentColor" opacity="0.6" text-anchor="middle" letter-spacing="0.5">VRF · DOAS · controls</text>
+                            <text x="600" y="335" font-family="Archivo, sans-serif" font-size="11" fill="currentColor" opacity="0.6" text-anchor="middle" letter-spacing="0.5">VRF · DOAS · controls</text>
 
                             <path d="M 351.5 152.6 L 248.5 267.4" fill="none" stroke="currentColor" stroke-width="1" opacity="0.55" marker-end="url(#coupling-arrow)"/>
                             <path d="M 448.5 152.6 L 551.5 267.4" fill="none" stroke="currentColor" stroke-width="1" opacity="0.55" marker-end="url(#coupling-arrow)"/>
@@ -358,7 +377,7 @@
                                 <text x="400" y="346" text-anchor="middle">→ smaller equipment</text>
                             </g>
 
-                            <text x="400" y="412" font-family="Archivo, sans-serif" font-size="10" fill="currentColor" opacity="0.55" text-anchor="middle" letter-spacing="0.6" font-style="italic">three couplings, run together, fund the next lever's investment</text>
+                            <text x="400" y="412" font-family="Archivo, sans-serif" font-size="11" fill="currentColor" opacity="0.55" text-anchor="middle" letter-spacing="0.6" font-style="italic">three couplings, run together, fund the next lever's investment</text>
                         </svg>
                         <figcaption>Three couplings carry most of the integration value. Structure locks in embodied impact and shapes how the building responds to temperature swings; envelope, by cutting peak load, lets the mechanical system shrink; systems compound efficiency on top of what the envelope already gave back.</figcaption>
                     </figure>
@@ -396,24 +415,24 @@
                             </g>
                             <g>
                                 <circle cx="400" cy="60" r="44" fill="none" stroke="currentColor" stroke-width="1.2"/>
-                                <text x="400" y="58" font-family="Libre Baskerville, serif" font-size="15" fill="currentColor" text-anchor="middle">Ask</text>
-                                <text x="400" y="76" font-family="Archivo, sans-serif" font-size="9" fill="currentColor" opacity="0.6" text-anchor="middle" letter-spacing="0.6">a phase question</text>
+                                <text x="400" y="52" font-family="Libre Baskerville, serif" font-size="15" fill="currentColor" text-anchor="middle">Ask</text>
+                                <text x="400" y="76" font-family="Archivo, sans-serif" font-size="11" fill="currentColor" opacity="0.6" text-anchor="middle" letter-spacing="0.3"><tspan x="400" y="69">a phase</tspan><tspan x="400" dy="13">question</tspan></text>
 
                                 <circle cx="530" cy="190" r="44" fill="none" stroke="currentColor" stroke-width="1.2"/>
-                                <text x="530" y="188" font-family="Libre Baskerville, serif" font-size="15" fill="currentColor" text-anchor="middle">Simulate</text>
-                                <text x="530" y="206" font-family="Archivo, sans-serif" font-size="9" fill="currentColor" opacity="0.6" text-anchor="middle" letter-spacing="0.6">two or three options</text>
+                                <text x="530" y="182" font-family="Libre Baskerville, serif" font-size="15" fill="currentColor" text-anchor="middle">Simulate</text>
+                                <text x="530" y="206" font-family="Archivo, sans-serif" font-size="11" fill="currentColor" opacity="0.6" text-anchor="middle" letter-spacing="0.3"><tspan x="530" y="199">two or three</tspan><tspan x="530" dy="13">options</tspan></text>
 
                                 <circle cx="400" cy="320" r="44" fill="none" stroke="currentColor" stroke-width="1.2"/>
-                                <text x="400" y="318" font-family="Libre Baskerville, serif" font-size="15" fill="currentColor" text-anchor="middle">Compare</text>
-                                <text x="400" y="336" font-family="Archivo, sans-serif" font-size="9" fill="currentColor" opacity="0.6" text-anchor="middle" letter-spacing="0.6">deltas, not absolutes</text>
+                                <text x="400" y="312" font-family="Libre Baskerville, serif" font-size="15" fill="currentColor" text-anchor="middle">Compare</text>
+                                <text x="400" y="336" font-family="Archivo, sans-serif" font-size="11" fill="currentColor" opacity="0.6" text-anchor="middle" letter-spacing="0.3"><tspan x="400" y="329">deltas, not</tspan><tspan x="400" dy="13">absolutes</tspan></text>
 
                                 <circle cx="270" cy="190" r="44" fill="none" stroke="currentColor" stroke-width="1.2"/>
-                                <text x="270" y="188" font-family="Libre Baskerville, serif" font-size="15" fill="currentColor" text-anchor="middle">Decide</text>
-                                <text x="270" y="206" font-family="Archivo, sans-serif" font-size="9" fill="currentColor" opacity="0.6" text-anchor="middle" letter-spacing="0.6">and lock it in</text>
+                                <text x="270" y="182" font-family="Libre Baskerville, serif" font-size="15" fill="currentColor" text-anchor="middle">Decide</text>
+                                <text x="270" y="206" font-family="Archivo, sans-serif" font-size="11" fill="currentColor" opacity="0.6" text-anchor="middle" letter-spacing="0.3"><tspan x="270" y="199">and lock</tspan><tspan x="270" dy="13">it in</tspan></text>
                             </g>
                             <path d="M 226 195 Q 175 225 130 250" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity="0.6" marker-end="url(#loop-arrow)"/>
                             <text x="130" y="270" font-family="Libre Baskerville, serif" font-style="italic" font-size="12" fill="currentColor" opacity="0.7" text-anchor="middle">Carry forward</text>
-                            <text x="130" y="285" font-family="Archivo, sans-serif" font-size="10" fill="currentColor" opacity="0.55" letter-spacing="0.6" text-anchor="middle">into next phase</text>
+                            <text x="130" y="285" font-family="Archivo, sans-serif" font-size="11" fill="currentColor" opacity="0.55" letter-spacing="0.6" text-anchor="middle">into next phase</text>
                         </svg>
                         <figcaption>Same four moves at every phase. What changes is what you ask, which variables you test, and what counts as a decision worth locking in. The exit arrow on the left is what makes the loop cumulative — every decision becomes a constraint the next phase has to honor.</figcaption>
                     </figure>
@@ -424,7 +443,7 @@
                         <svg viewBox="0 0 800 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fig-phase-strip-title">
                             <title id="fig-phase-strip-title">The performance-informed loop, phase by phase</title>
 
-                            <g font-family="Archivo, sans-serif" font-size="10" fill="currentColor" letter-spacing="1.4" text-anchor="middle" font-weight="500">
+                            <g font-family="Archivo, sans-serif" font-size="11" fill="currentColor" letter-spacing="1.4" text-anchor="middle" font-weight="500">
                                 <text x="215" y="42">PRE-DESIGN</text>
                                 <text x="365" y="42">SCHEMATIC</text>
                                 <text x="515" y="42">DD</text>
@@ -455,7 +474,7 @@
                                 <text x="128" y="254" font-size="15">Simulate</text>
                                 <text x="128" y="365" font-size="15">Decide</text>
                             </g>
-                            <g font-family="Archivo, sans-serif" font-size="9" fill="currentColor" opacity="0.55" text-anchor="end" letter-spacing="0.4">
+                            <g font-family="Archivo, sans-serif" font-size="11" fill="currentColor" opacity="0.55" text-anchor="end" letter-spacing="0.4">
                                 <text x="128" y="140">a phase question</text>
                                 <text x="128" y="269">two or three options</text>
                                 <text x="128" y="380">and lock it in</text>
@@ -513,7 +532,7 @@
                                 <text x="665" y="373">Code reporting</text>
                             </g>
 
-                            <text x="400" y="455" font-family="Archivo, sans-serif" font-size="10" fill="currentColor" opacity="0.55" text-anchor="middle" letter-spacing="0.6" font-style="italic">same loop, four phases — each cell is what you actually do at that station of the loop</text>
+                            <text x="400" y="455" font-family="Archivo, sans-serif" font-size="11" fill="currentColor" opacity="0.55" text-anchor="middle" letter-spacing="0.6" font-style="italic">same loop, four phases — each cell is what you actually do at that station of the loop</text>
                         </svg>
                         <figcaption>The same Ask / Simulate / Decide loop, instantiated at each phase. The questions sharpen as the project narrows; the variables tested change; what counts as a decision worth locking in changes. The loop's structure stays the same.</figcaption>
                     </figure>
@@ -603,30 +622,30 @@
                                 <line x1="240" y1="240" x2="740" y2="240"/>
                             </g>
 
-                            <text x="240" y="258" font-family="Archivo, sans-serif" font-size="9" fill="currentColor" opacity="0.55" text-anchor="middle" letter-spacing="0.4">0</text>
-                            <text x="360" y="258" font-family="Archivo, sans-serif" font-size="9" fill="currentColor" opacity="0.55" text-anchor="middle" letter-spacing="0.4">200</text>
-                            <text x="480" y="258" font-family="Archivo, sans-serif" font-size="9" fill="currentColor" opacity="0.55" text-anchor="middle" letter-spacing="0.4">400</text>
-                            <text x="600" y="258" font-family="Archivo, sans-serif" font-size="9" fill="currentColor" opacity="0.55" text-anchor="middle" letter-spacing="0.4">600</text>
-                            <text x="720" y="258" font-family="Archivo, sans-serif" font-size="9" fill="currentColor" opacity="0.55" text-anchor="middle" letter-spacing="0.4">800</text>
-                            <text x="490" y="278" font-family="Archivo, sans-serif" font-size="10" fill="currentColor" opacity="0.7" text-anchor="middle" letter-spacing="1.2">A1–A5 EMBODIED ENERGY · kBtu/sf · FULL SUPERSTRUCTURE</text>
+                            <text x="240" y="258" font-family="Archivo, sans-serif" font-size="11" fill="currentColor" opacity="0.55" text-anchor="middle" letter-spacing="0.4">0</text>
+                            <text x="360" y="258" font-family="Archivo, sans-serif" font-size="11" fill="currentColor" opacity="0.55" text-anchor="middle" letter-spacing="0.4">200</text>
+                            <text x="480" y="258" font-family="Archivo, sans-serif" font-size="11" fill="currentColor" opacity="0.55" text-anchor="middle" letter-spacing="0.4">400</text>
+                            <text x="600" y="258" font-family="Archivo, sans-serif" font-size="11" fill="currentColor" opacity="0.55" text-anchor="middle" letter-spacing="0.4">600</text>
+                            <text x="720" y="258" font-family="Archivo, sans-serif" font-size="11" fill="currentColor" opacity="0.55" text-anchor="middle" letter-spacing="0.4">800</text>
+                            <text x="490" y="278" font-family="Archivo, sans-serif" font-size="11" fill="currentColor" opacity="0.7" text-anchor="middle" letter-spacing="1.2">A1–A5 EMBODIED ENERGY · kBtu/sf · FULL SUPERSTRUCTURE</text>
 
                             <text x="230" y="92" font-family="Libre Baskerville, serif" font-size="13" fill="currentColor" text-anchor="end">Concrete + steel</text>
-                            <text x="230" y="108" font-family="Archivo, sans-serif" font-size="9" fill="currentColor" opacity="0.55" text-anchor="end" letter-spacing="0.4">baseline</text>
+                            <text x="230" y="108" font-family="Archivo, sans-serif" font-size="11" fill="currentColor" opacity="0.55" text-anchor="end" letter-spacing="0.4">baseline</text>
                             <rect x="240" y="80" width="450" height="22" fill="currentColor" opacity="0.85"/>
                             <text x="700" y="96" font-family="Libre Baskerville, serif" font-size="12" fill="currentColor">~750</text>
 
                             <text x="230" y="156" font-family="Libre Baskerville, serif" font-size="13" fill="currentColor" text-anchor="end">Hybrid mass timber</text>
-                            <text x="230" y="172" font-family="Archivo, sans-serif" font-size="9" fill="currentColor" opacity="0.55" text-anchor="end" letter-spacing="0.4">CLT slabs · glulam columns · concrete podium</text>
+                            <text x="230" y="172" font-family="Archivo, sans-serif" font-size="11" fill="currentColor" opacity="0.55" text-anchor="end" letter-spacing="0.4"><tspan x="230">CLT slabs · glulam columns ·</tspan><tspan x="230" dy="13">concrete podium</tspan></text>
                             <rect x="240" y="144" width="264" height="22" fill="currentColor" opacity="0.55"/>
                             <text x="516" y="160" font-family="Libre Baskerville, serif" font-size="12" fill="currentColor">~440</text>
 
                             <text x="230" y="220" font-family="Libre Baskerville, serif" font-size="13" fill="currentColor" text-anchor="end">Full mass timber</text>
-                            <text x="230" y="236" font-family="Archivo, sans-serif" font-size="9" fill="currentColor" opacity="0.55" text-anchor="end" letter-spacing="0.4">where code permitted</text>
+                            <text x="230" y="236" font-family="Archivo, sans-serif" font-size="11" fill="currentColor" opacity="0.55" text-anchor="end" letter-spacing="0.4">where code permitted</text>
                             <rect x="240" y="208" width="210" height="22" fill="currentColor" opacity="0.35"/>
                             <text x="462" y="224" font-family="Libre Baskerville, serif" font-size="12" fill="currentColor">~350</text>
 
                             <line x1="690" y1="80" x2="690" y2="240" stroke="currentColor" stroke-width="0.4" opacity="0.4" stroke-dasharray="3 3"/>
-                            <text x="696" y="76" font-family="Archivo, sans-serif" font-size="9" fill="currentColor" opacity="0.55" letter-spacing="0.4">baseline</text>
+                            <text x="696" y="76" font-family="Archivo, sans-serif" font-size="11" fill="currentColor" opacity="0.55" letter-spacing="0.4">baseline</text>
                         </svg>
                         <figcaption>A1–A5 embodied energy for a full superstructure, by system, from aggregated LCA studies. Concrete-and-steel baseline: ~750 kBtu/sf (~8.5 GJ/m²). Hybrid mass timber: ~440 kBtu/sf (~5 GJ/m²), a 41% reduction. Full mass timber where code permits: ~350 kBtu/sf (~4 GJ/m²), a 53% reduction. The carbon picture may amplify further when biogenic carbon storage is counted, but that depends on the accounting boundary. Specific values vary with span, fire rating, mill source, and concrete mix.</figcaption>
                     </figure>
@@ -795,7 +814,7 @@
                         <svg viewBox="0 0 800 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fig-wwr-title">
                             <title id="fig-wwr-title">Annual energy use vs. window-wall ratio, by orientation</title>
                             <rect x="292" y="40" width="160" height="240" fill="currentColor" opacity="0.05"/>
-                            <text x="372" y="32" font-family="Archivo, sans-serif" font-size="9" fill="currentColor" opacity="0.6" text-anchor="middle" letter-spacing="1.4">SOUTH SWEET SPOT 30–55%</text>
+                            <text x="372" y="32" font-family="Archivo, sans-serif" font-size="11" fill="currentColor" opacity="0.6" text-anchor="middle" letter-spacing="1.4">SOUTH SWEET SPOT 30–55%</text>
                             <g stroke="currentColor" stroke-width="0.3" opacity="0.10">
                                 <line x1="100" y1="80" x2="740" y2="80"/>
                                 <line x1="100" y1="130" x2="740" y2="130"/>
@@ -813,9 +832,9 @@
                                 <line x1="580" y1="280" x2="580" y2="285"/>
                                 <line x1="740" y1="280" x2="740" y2="285"/>
                             </g>
-                            <text x="60" y="160" font-family="Archivo, sans-serif" font-size="10" fill="currentColor" opacity="0.7" text-anchor="middle" letter-spacing="1.2" transform="rotate(-90 60 160)">ENERGY USE</text>
-                            <text x="420" y="338" font-family="Archivo, sans-serif" font-size="10" fill="currentColor" opacity="0.7" text-anchor="middle" letter-spacing="1.2">WINDOW-WALL RATIO</text>
-                            <g font-family="Archivo, sans-serif" font-size="9" fill="currentColor" opacity="0.55" text-anchor="middle">
+                            <text x="60" y="160" font-family="Archivo, sans-serif" font-size="11" fill="currentColor" opacity="0.7" text-anchor="middle" letter-spacing="1.2" transform="rotate(-90 60 160)">ENERGY USE</text>
+                            <text x="420" y="338" font-family="Archivo, sans-serif" font-size="11" fill="currentColor" opacity="0.7" text-anchor="middle" letter-spacing="1.2">WINDOW-WALL RATIO</text>
+                            <g font-family="Archivo, sans-serif" font-size="11" fill="currentColor" opacity="0.55" text-anchor="middle">
                                 <text x="100" y="300">0%</text>
                                 <text x="260" y="300">25%</text>
                                 <text x="420" y="300">50%</text>
@@ -938,18 +957,34 @@
                 </section>
             </div>
 
+            <nav class="ds-sheet prj-next is-single" aria-label="Article navigation">
+                <a href="../research.html"><span class="ds-label">← Back to</span><span class="ds-display">All research</span></a>
+            </nav>
         </article>
+        </main>
 
-        <nav class="article-nav" aria-label="Article navigation">
-            <a href="../research.html" class="prev">← All articles</a>
-        </nav>
-    </main>
-
-    <footer>
-        <span>© 2025 Yuchen Qiu</span>
-    </footer>
-    <script src="../vendor/gsap/gsap.min.js" defer></script>
-    <script src="../vendor/gsap/ScrollTrigger.min.js" defer></script>
-    <script src="../animations.js" defer></script>
+        <footer class="ds-foot">
+            <div>
+                <span class="ds-label">Studio</span>
+                <p class="ds-display">Studio Liminal <span lang="zh">间</span></p>
+            </div>
+            <div>
+                <span class="ds-label">Contact</span>
+                <p><a href="mailto:yauyueson@outlook.com">yauyueson@outlook.com</a><br>New York City</p>
+            </div>
+            <div>
+                <span class="ds-label">Sites</span>
+                <ul class="mono">
+                    <li><a href="../">yuchenqiu.com</a></li>
+                    <li><a href="https://datumstudy.com/">datumstudy.com</a></li>
+                </ul>
+            </div>
+            <div>
+                <span class="ds-label">Copyright</span>
+                <p class="mono">© 2026 Yuchen Qiu</p>
+            </div>
+        </footer>
+    </div>
+    </div>
 </body>
 </html>

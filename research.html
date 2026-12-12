@@ -24,8 +24,12 @@
     <meta name="twitter:image" content="https://yuchenqiu.com/images/spira-silva.jpg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital@0;1&family=Archivo:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <script src="shell.js" defer></script>
+    <script src="vendor/gsap/gsap.min.js" defer></script>
+    <script src="vendor/gsap/ScrollTrigger.min.js" defer></script>
+    <script src="animations.js" defer></script>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -51,43 +55,72 @@
     }
     </script>
 </head>
-<body>
-    <header>
-        <a href="home.html" class="logo"><img src="images/mark-light.svg" alt="Yuchen Qiu" width="38" height="80"></a>
-        <nav>
-            <a href="home.html">Projects</a>
-            <a href="research.html" class="active">Research</a>
-            <a href="home.html#about">About</a>
-            <a href="home.html#contact">Contact</a>
-        </nav>
-    </header>
-
-    <main>
-        <section class="research-header" data-reveal>
-            <h1>Research</h1>
-            <p class="research-subtitle">Notes, methodology guides, and lessons learned — adapted from practice and ongoing work at the intersection of architecture, computational design, and building performance.</p>
-        </section>
-
-        <section class="research-index">
-            <a href="research/performance-informed-design.html" class="research-entry" data-reveal>
-                <div class="research-entry-meta">
-                    <span>2025.08</span>
-                    <span>17 min read</span>
+<body class="ds ds-research">
+    <a class="ds-skip" href="#main">Skip to content</a>
+    <div class="ds-frame">
+    <div class="ds-border">
+        <header class="ds-strip">
+            <a class="ds-who" href="./"><svg viewBox="0 0 38 80" aria-hidden="true" focusable="false"><polygon points="0,0 11,6 11,80 0,80" fill="currentColor"/><polygon points="27,24 38,18 38,80 27,80" fill="currentColor"/></svg>Yuchen Qiu</a>
+            <button class="ds-menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+            <nav class="ds-nav" id="site-nav" aria-label="Primary">
+                <a href="./#projects">Projects</a>
+                <a href="films.html">Films</a>
+                <a href="websites.html">Websites</a>
+                <a href="research.html" aria-current="true">Research</a>
+            </nav>
+            <div class="ds-plaque">
+                <button class="ds-plaque-btn" type="button" aria-expanded="false" aria-controls="site-list">yuchenqiu.com<span class="ds-caret" aria-hidden="true">▾</span><span class="sr-only">: other sites</span></button>
+                <div class="ds-plaque-panel" id="site-list" hidden>
+                    <p class="ds-label">Sites</p>
+                    <ul>
+                        <li><a class="ds-site" href="./" aria-current="true">yuchenqiu.com<small>Studio Liminal · you are here</small></a></li>
+                        <li><a class="ds-site" href="https://datumstudy.com/">datumstudy.com<small>ARE study, one concept at a time</small></a></li>
+                    </ul>
                 </div>
-                <div class="research-entry-body">
-                    <h2>Performance-informed integrated design</h2>
-                    <p>What it is, the five levers it works on, and the cases from practice that show where each lever lives in design.</p>
-                    <p class="research-entry-tags">Computational Design · Building Performance · Sustainability</p>
-                </div>
-            </a>
-        </section>
-    </main>
+            </div>
+        </header>
 
-    <footer>
-        <span>© 2025 Yuchen Qiu</span>
-    </footer>
-    <script src="vendor/gsap/gsap.min.js" defer></script>
-    <script src="vendor/gsap/ScrollTrigger.min.js" defer></script>
-    <script src="animations.js" defer></script>
+        <main id="main">
+        <section class="rs" aria-labelledby="rs-title">
+            <div class="rs-intro">
+                <h1 id="rs-title">Research</h1>
+                <p class="rs-lede">Notes, methodology guides, and lessons learned — adapted from practice and ongoing work at the intersection of architecture, computational design, and building performance.</p>
+            </div>
+            <div class="rs-list">
+                <a class="art-row" href="research/performance-informed-design.html">
+                    <p class="art-row-meta"><time datetime="2025-08">2025.08</time><br>17 min read</p>
+                    <div>
+                        <h2>Performance-informed integrated design</h2>
+                        <p>What it is, the five levers it works on, and the cases from practice that show where each lever lives in design.</p>
+                        <p class="art-row-tags">Computational Design · Building Performance · Sustainability</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+        </main>
+
+        <footer class="ds-foot">
+            <div>
+                <span class="ds-label">Studio</span>
+                <p class="ds-display">Studio Liminal <span lang="zh">间</span></p>
+            </div>
+            <div>
+                <span class="ds-label">Contact</span>
+                <p><a href="mailto:yauyueson@outlook.com">yauyueson@outlook.com</a><br>New York City</p>
+            </div>
+            <div>
+                <span class="ds-label">Sites</span>
+                <ul class="mono">
+                    <li><a href="./">yuchenqiu.com</a></li>
+                    <li><a href="https://datumstudy.com/">datumstudy.com</a></li>
+                </ul>
+            </div>
+            <div>
+                <span class="ds-label">Copyright</span>
+                <p class="mono">© 2026 Yuchen Qiu</p>
+            </div>
+        </footer>
+    </div>
+    </div>
 </body>
 </html>

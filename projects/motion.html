@@ -24,8 +24,13 @@
     <meta name="twitter:image" content="https://yuchenqiu.com/images/motion.jpg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital@0;1&family=Archivo:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="preload" as="image" type="image/avif" imagesrcset="../images/motion/01-plaza-1200.avif 1200w, ../images/motion/01-plaza-1920.avif 1920w" imagesizes="(max-width: 900px) 94vw, calc(100vw - 420px)" fetchpriority="high">
     <link rel="stylesheet" href="../style.css">
+    <script src="../shell.js" defer></script>
+    <script src="../vendor/gsap/gsap.min.js" defer></script>
+    <script src="../vendor/gsap/ScrollTrigger.min.js" defer></script>
+    <script src="../animations.js" defer></script>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -39,97 +44,140 @@
     }
     </script>
 </head>
-<body>
-    <header>
-        <a href="../home.html" class="logo"><img src="../images/mark-light.svg" alt="Yuchen Qiu" width="38" height="80"></a>
-        <nav>
-            <a href="../home.html" class="active">Projects</a>
-            <a href="../research.html">Research</a>
-            <a href="../home.html#about">About</a>
-            <a href="../home.html#contact">Contact</a>
-        </nav>
-    </header>
+<body class="ds ds-project">
+    <a class="ds-skip" href="#main">Skip to content</a>
+    <div class="ds-frame">
+    <div class="ds-border">
+        <header class="ds-strip">
+            <a class="ds-who" href="../"><svg viewBox="0 0 38 80" aria-hidden="true" focusable="false"><polygon points="0,0 11,6 11,80 0,80" fill="currentColor"/><polygon points="27,24 38,18 38,80 27,80" fill="currentColor"/></svg>Yuchen Qiu</a>
+            <p class="ds-path"><a href="../#projects">Projects</a><span aria-hidden="true">/</span><b>Motion</b></p>
+            <button class="ds-menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+            <nav class="ds-nav" id="site-nav" aria-label="Primary">
+                <a href="../#projects" aria-current="true">Projects</a>
+                <a href="../films.html">Films</a>
+                <a href="../websites.html">Websites</a>
+                <a href="../research.html">Research</a>
+            </nav>
+            <div class="ds-plaque">
+                <button class="ds-plaque-btn" type="button" aria-expanded="false" aria-controls="site-list">yuchenqiu.com<span class="ds-caret" aria-hidden="true">▾</span><span class="sr-only">: other sites</span></button>
+                <div class="ds-plaque-panel" id="site-list" hidden>
+                    <p class="ds-label">Sites</p>
+                    <ul>
+                        <li><a class="ds-site" href="../" aria-current="true">yuchenqiu.com<small>Studio Liminal · you are here</small></a></li>
+                        <li><a class="ds-site" href="https://datumstudy.com/">datumstudy.com<small>ARE study, one concept at a time</small></a></li>
+                    </ul>
+                </div>
+            </div>
+        </header>
 
-    <main>
-    <section class="project-header">
-        <a href="../home.html" class="back-link">← Back to Projects</a>
-        <h1>Motion</h1>
-        <p class="project-subtitle">Preserving collective memories by creating a cultural center based on the idea of melting point.</p>
-        
-        <div class="project-details">
-            <div class="project-detail">
-                <p class="project-detail-label">Program</p>
-                <p class="project-detail-value">Cultural Complex</p>
+        <main id="main">
+        <article>
+            <div class="prj-first">
+                <figure class="prj-hero is-contain" style="--hero-pos: 50% 50%; --hw: 960; --hh: 540">
+                    <div class="prj-hero-img"><picture><source type="image/avif" srcset="../images/motion/01-plaza-1200.avif 1200w, ../images/motion/01-plaza-1920.avif 1920w" sizes="(max-width: 900px) 94vw, calc(100vw - 420px)"><img src="../images/motion/01-plaza-1920.jpg" srcset="../images/motion/01-plaza-1200.jpg 1200w, ../images/motion/01-plaza-1920.jpg 1920w" sizes="(max-width: 900px) 94vw, calc(100vw - 420px)" alt="Motion - Plaza View" decoding="async" fetchpriority="high" width="1920" height="1081"></picture></div>
+                    <figcaption class="ds-cap"><span>Plaza view</span></figcaption>
+                </figure>
+                <header class="prj-tb">
+                    <div class="ds-cell prj-title">
+                        <p class="ds-label">Project</p>
+                        <h1>Motion</h1>
+                        <p class="prj-sub">Preserving collective memories by creating a cultural center based on the idea of melting point.</p>
+                    </div>
+                    <dl class="prj-facts">
+                        <div class="ds-cell"><dt class="ds-label">Program</dt><dd>Cultural Complex</dd></div>
+                        <div class="ds-cell"><dt class="ds-label">Year</dt><dd>2020</dd></div>
+                        <div class="ds-cell"><dt class="ds-label">Location</dt><dd>New Jersey</dd></div>
+                        <div class="ds-cell"><dt class="ds-label">Team</dt><dd>With Hao Zhong, Peicong Zhang</dd></div>
+                        <div class="ds-cell is-wide"><dt class="ds-label">Award</dt><dd>Uni 'Liberty Today' Winner 2020</dd></div>
+                    </dl>
+                    <div class="ds-cell prj-stamp"><span class="ds-label">Studio</span><p>Studio Liminal <span lang="zh">间</span></p></div>
+                    <nav class="prj-pn" aria-label="Adjacent projects">
+                        <a href="school-of-methodology.html" rel="prev"><span class="ds-label">← Previous</span>The Weave</a>
+                        <a href="the-third-space.html" rel="next"><span class="ds-label">Next →</span>The Third Space</a>
+                    </nav>
+                </header>
             </div>
-            <div class="project-detail">
-                <p class="project-detail-label">Location</p>
-                <p class="project-detail-value">New Jersey</p>
-            </div>
-            <div class="project-detail">
-                <p class="project-detail-label">Year</p>
-                <p class="project-detail-value">2020</p>
-            </div>
-            <div class="project-detail">
-                <p class="project-detail-label">Team</p>
-                <p class="project-detail-value">With Hao Zhong, Peicong Zhang</p>
-            </div>
-            <div class="project-detail">
-                <p class="project-detail-label">Award</p>
-                <p class="project-detail-value">Uni 'Liberty Today' Winner 2020</p>
-            </div>
-        </div>
-    </section>
 
-    <section class="project-content">
-        <div class="project-description">
-            <p>The site originally served as a melting point for commuters, travelers, and immigrants beginning their journeys in America. The railway shed has remained vacant since train traffic ceased in 1964, a silent monument to a transformative era in American history.</p>
-        </div>
+            <section class="ds-sheet" aria-labelledby="seq-title">
+                <div class="ds-sheethead"><h2 id="seq-title">Drawings &amp; notes</h2></div>
+                <div class="prj-group is-full">
+                    <div class="prj-lead" data-reveal>
+                        <p class="ds-label">Overview</p>
+                        <p>The site originally served as a melting point for commuters, travelers, and immigrants beginning their journeys in America. The railway shed has remained vacant since train traffic ceased in 1964, a silent monument to a transformative era in American history.</p>
+                        <p>The design preserves the historic railway shed's architectural character while inserting new programmatic volumes that activate the space for contemporary use. The majority of the shed structure is maintained, with selective demolition of the western bays to create a new public plaza that welcomes visitors from the city.</p>
+                    </div>
+                </div>
+                <div class="prj-group">
+                    <div class="prj-note"><div class="prj-note-inner" data-reveal>
+                        <p class="ds-label">Exhibition boxes</p>
+                        <p>New exhibition boxes are inserted within the shed's steel frame, creating a dialogue between old and new. These colorful volumes house galleries, theaters, and educational spaces, their bold presence announcing the building's new cultural mission while the surrounding shed structure provides context and continuity with the past.</p>
+                    </div></div>
+                    <div class="prj-drawings">
+                    <figure class="ds-drawing" style="--ar: 1.500; --w: 1800">
+                        <div class="ds-drawing-img"><picture><source type="image/avif" srcset="../images/motion/02-site-plan-1200.avif 1200w, ../images/motion/02-site-plan-2000.avif 2000w, ../images/motion/02-site-plan-3200.avif 3200w, ../images/motion/02-site-plan-3600.avif 3600w" sizes="(max-width: 900px) 94vw, 61vw"><img src="../images/motion/02-site-plan-2000.jpg" srcset="../images/motion/02-site-plan-1200.jpg 1200w, ../images/motion/02-site-plan-2000.jpg 2000w" sizes="(max-width: 900px) 94vw, 61vw" alt="Motion - Site Plan" decoding="async" loading="lazy" width="3600" height="2400"></picture></div>
+                        <figcaption class="ds-cap"><span>Site plan</span></figcaption>
+                    </figure>
+                    <figure class="ds-drawing" style="--ar: 1.500; --w: 1800">
+                        <div class="ds-drawing-img"><picture><source type="image/avif" srcset="../images/motion/03-interior-section-1200.avif 1200w, ../images/motion/03-interior-section-2000.avif 2000w, ../images/motion/03-interior-section-3200.avif 3200w, ../images/motion/03-interior-section-3600.avif 3600w" sizes="(max-width: 900px) 94vw, 61vw"><img src="../images/motion/03-interior-section-2000.jpg" srcset="../images/motion/03-interior-section-1200.jpg 1200w, ../images/motion/03-interior-section-2000.jpg 2000w" sizes="(max-width: 900px) 94vw, 61vw" alt="Motion - Interior and Section" decoding="async" loading="lazy" width="3600" height="2400"></picture></div>
+                        <figcaption class="ds-cap"><span>Interior and section</span></figcaption>
+                    </figure>
+                    </div>
+                </div>
+                <div class="prj-group">
+                    <div class="prj-note"><div class="prj-note-inner" data-reveal>
+                        <p class="ds-label">Gallery</p>
+                        <p>The gallery spaces within the shed employ a flexible system of movable exhibition cabins mounted on the original rail tracks. These cabins can be reconfigured to accommodate different exhibition types and scales, maintaining a connection to the site's transportation heritage while enabling contemporary curatorial practices.</p>
+                    </div></div>
+                    <div class="prj-drawings">
+                    <figure class="ds-drawing" style="--ar: 1.500; --w: 1800">
+                        <div class="ds-drawing-img"><picture><source type="image/avif" srcset="../images/motion/04-gallery-1200.avif 1200w, ../images/motion/04-gallery-2000.avif 2000w, ../images/motion/04-gallery-3200.avif 3200w, ../images/motion/04-gallery-3600.avif 3600w" sizes="(max-width: 900px) 94vw, 61vw"><img src="../images/motion/04-gallery-2000.jpg" srcset="../images/motion/04-gallery-1200.jpg 1200w, ../images/motion/04-gallery-2000.jpg 2000w" sizes="(max-width: 900px) 94vw, 61vw" alt="Motion - Gallery Design" decoding="async" loading="lazy" width="3600" height="2400"></picture></div>
+                        <figcaption class="ds-cap"><span>Gallery design</span></figcaption>
+                    </figure>
+                    </div>
+                </div>
+                <div class="prj-group">
+                    <div class="prj-note"><div class="prj-note-inner" data-reveal>
+                        <p class="ds-label">Community</p>
+                        <p>The cultural center serves the local community by providing spaces of gathering and leisure, while also functioning as an icon embracing the values of unity and liberty—not only for the city but for the nation. It transforms a forgotten infrastructure into a vibrant destination that honors the past while creating space for new stories to unfold.</p>
+                    </div></div>
+                    <div class="prj-drawings">
+                    <figure class="ds-drawing" style="--ar: 1.500; --w: 1800">
+                        <div class="ds-drawing-img"><picture><source type="image/avif" srcset="../images/motion/05-overview-1200.avif 1200w, ../images/motion/05-overview-2000.avif 2000w, ../images/motion/05-overview-3200.avif 3200w, ../images/motion/05-overview-3600.avif 3600w" sizes="(max-width: 900px) 94vw, 61vw"><img src="../images/motion/05-overview-2000.jpg" srcset="../images/motion/05-overview-1200.jpg 1200w, ../images/motion/05-overview-2000.jpg 2000w" sizes="(max-width: 900px) 94vw, 61vw" alt="Motion - Overview" decoding="async" loading="lazy" width="3600" height="2400"></picture></div>
+                        <figcaption class="ds-cap"><span>Overview</span></figcaption>
+                    </figure>
+                    </div>
+                </div>
+            </section>
 
-        <div class="project-images">
-            <!-- Hero - Plaza View -->
-            <picture><source srcset="../images/motion/01-plaza.avif" type="image/avif"><img src="../images/motion/01-plaza.jpg" alt="Motion - Plaza View" class="image-full" decoding="async" fetchpriority="high" width="1800" height="1013"></picture>
-            
-            <div class="image-text">
-                <p>The design preserves the historic railway shed's architectural character while inserting new programmatic volumes that activate the space for contemporary use. The majority of the shed structure is maintained, with selective demolition of the western bays to create a new public plaza that welcomes visitors from the city.</p>
-            </div>
-            
-            <!-- Site Analysis + Plan -->
-            <picture><source srcset="../images/motion/02-site-plan.avif" type="image/avif"><img src="../images/motion/02-site-plan.jpg" alt="Motion - Site Plan" class="image-full" decoding="async" loading="lazy" width="1800" height="1200"></picture>
-            
-            <div class="image-text">
-                <p>New exhibition boxes are inserted within the shed's steel frame, creating a dialogue between old and new. These colorful volumes house galleries, theaters, and educational spaces, their bold presence announcing the building's new cultural mission while the surrounding shed structure provides context and continuity with the past.</p>
-            </div>
-            
-            <!-- Interior + Section -->
-            <picture><source srcset="../images/motion/03-interior-section.avif" type="image/avif"><img src="../images/motion/03-interior-section.jpg" alt="Motion - Interior and Section" class="image-full" decoding="async" loading="lazy" width="1800" height="1200"></picture>
-            
-            <!-- Gallery Strategy -->
-            <picture><source srcset="../images/motion/04-gallery.avif" type="image/avif"><img src="../images/motion/04-gallery.jpg" alt="Motion - Gallery Design" class="image-full" decoding="async" loading="lazy" width="1800" height="1200"></picture>
-            
-            <div class="image-text">
-                <p>The gallery spaces within the shed employ a flexible system of movable exhibition cabins mounted on the original rail tracks. These cabins can be reconfigured to accommodate different exhibition types and scales, maintaining a connection to the site's transportation heritage while enabling contemporary curatorial practices.</p>
-            </div>
-            
-            <!-- Overview + Section Perspective -->
-            <picture><source srcset="../images/motion/05-overview.avif" type="image/avif"><img src="../images/motion/05-overview.jpg" alt="Motion - Overview" class="image-full" decoding="async" loading="lazy" width="1800" height="1200"></picture>
-            
-            <div class="image-text">
-                <p>The cultural center serves the local community by providing spaces of gathering and leisure, while also functioning as an icon embracing the values of unity and liberty—not only for the city but for the nation. It transforms a forgotten infrastructure into a vibrant destination that honors the past while creating space for new stories to unfold.</p>
-            </div>
-        </div>
-    </section>
+            <nav class="ds-sheet prj-next" aria-label="Previous and next project">
+                <a href="school-of-methodology.html" rel="prev"><span class="ds-label">← Previous project</span><span class="ds-display">The Weave</span></a>
+                <a href="the-third-space.html" rel="next"><span class="ds-label">Next project →</span><span class="ds-display">The Third Space</span></a>
+            </nav>
+        </article>
+        </main>
 
-    <nav class="project-nav">
-        <a href="school-of-methodology.html" class="prev" aria-label="Previous project: The Weave">← The Weave</a>
-        <a href="the-third-space.html" class="next" aria-label="Next project: The Third Space">The Third Space →</a>
-    </nav>
-    </main>
-
-    <footer>
-        <span>© 2025 Yuchen Qiu</span>
-    </footer>
-    <script src="../vendor/gsap/gsap.min.js" defer></script>
-    <script src="../vendor/gsap/ScrollTrigger.min.js" defer></script>
-    <script src="../animations.js" defer></script>
+        <footer class="ds-foot">
+            <div>
+                <span class="ds-label">Studio</span>
+                <p class="ds-display">Studio Liminal <span lang="zh">间</span></p>
+            </div>
+            <div>
+                <span class="ds-label">Contact</span>
+                <p><a href="mailto:yauyueson@outlook.com">yauyueson@outlook.com</a><br>New York City</p>
+            </div>
+            <div>
+                <span class="ds-label">Sites</span>
+                <ul class="mono">
+                    <li><a href="../">yuchenqiu.com</a></li>
+                    <li><a href="https://datumstudy.com/">datumstudy.com</a></li>
+                </ul>
+            </div>
+            <div>
+                <span class="ds-label">Copyright</span>
+                <p class="mono">© 2026 Yuchen Qiu</p>
+            </div>
+        </footer>
+    </div>
+    </div>
 </body>
 </html>

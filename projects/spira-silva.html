@@ -24,8 +24,13 @@
     <meta name="twitter:image" content="https://yuchenqiu.com/images/spira-silva.jpg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital@0;1&family=Archivo:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="preload" as="image" type="image/avif" imagesrcset="../images/spira-silva/01-river-view-1200.avif 1200w, ../images/spira-silva/01-river-view-2000.avif 2000w, ../images/spira-silva/01-river-view-3200.avif 3200w" imagesizes="(max-width: 900px) 94vw, calc(100vw - 420px)" fetchpriority="high">
     <link rel="stylesheet" href="../style.css">
+    <script src="../shell.js" defer></script>
+    <script src="../vendor/gsap/gsap.min.js" defer></script>
+    <script src="../vendor/gsap/ScrollTrigger.min.js" defer></script>
+    <script src="../animations.js" defer></script>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -39,121 +44,187 @@
     }
     </script>
 </head>
-<body>
-    <header>
-        <a href="../home.html" class="logo"><img src="../images/mark-light.svg" alt="Yuchen Qiu" width="38" height="80"></a>
-        <nav>
-            <a href="../home.html" class="active">Projects</a>
-            <a href="../research.html">Research</a>
-            <a href="../home.html#about">About</a>
-            <a href="../home.html#contact">Contact</a>
-        </nav>
-    </header>
+<body class="ds ds-project">
+    <a class="ds-skip" href="#main">Skip to content</a>
+    <div class="ds-frame">
+    <div class="ds-border">
+        <header class="ds-strip">
+            <a class="ds-who" href="../"><svg viewBox="0 0 38 80" aria-hidden="true" focusable="false"><polygon points="0,0 11,6 11,80 0,80" fill="currentColor"/><polygon points="27,24 38,18 38,80 27,80" fill="currentColor"/></svg>Yuchen Qiu</a>
+            <p class="ds-path"><a href="../#projects">Projects</a><span aria-hidden="true">/</span><b>Spira Silva</b></p>
+            <button class="ds-menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+            <nav class="ds-nav" id="site-nav" aria-label="Primary">
+                <a href="../#projects" aria-current="true">Projects</a>
+                <a href="../films.html">Films</a>
+                <a href="../websites.html">Websites</a>
+                <a href="../research.html">Research</a>
+            </nav>
+            <div class="ds-plaque">
+                <button class="ds-plaque-btn" type="button" aria-expanded="false" aria-controls="site-list">yuchenqiu.com<span class="ds-caret" aria-hidden="true">▾</span><span class="sr-only">: other sites</span></button>
+                <div class="ds-plaque-panel" id="site-list" hidden>
+                    <p class="ds-label">Sites</p>
+                    <ul>
+                        <li><a class="ds-site" href="../" aria-current="true">yuchenqiu.com<small>Studio Liminal · you are here</small></a></li>
+                        <li><a class="ds-site" href="https://datumstudy.com/">datumstudy.com<small>ARE study, one concept at a time</small></a></li>
+                    </ul>
+                </div>
+            </div>
+        </header>
 
-    <main>
-    <section class="project-header">
-        <a href="../home.html" class="back-link">← Back to Projects</a>
-        <h1>Spira Silva</h1>
-        <p class="project-subtitle">A carbon-conscious timber skyscraper exploring how contemporary timber construction can redefine the high-rise typology.</p>
-        
-        <div class="project-details">
-            <div class="project-detail">
-                <p class="project-detail-label">Program</p>
-                <p class="project-detail-value">Mixed-Use High-rise</p>
+        <main id="main">
+        <article>
+            <div class="prj-first">
+                <figure class="prj-hero" style="--hero-pos: 50% 50%; --hw: 1600; --hh: 1600">
+                    <div class="prj-hero-img"><picture><source type="image/avif" srcset="../images/spira-silva/01-river-view-1200.avif 1200w, ../images/spira-silva/01-river-view-2000.avif 2000w, ../images/spira-silva/01-river-view-3200.avif 3200w" sizes="(max-width: 900px) 94vw, calc(100vw - 420px)"><img src="../images/spira-silva/01-river-view-2000.jpg" srcset="../images/spira-silva/01-river-view-1200.jpg 1200w, ../images/spira-silva/01-river-view-2000.jpg 2000w" sizes="(max-width: 900px) 94vw, calc(100vw - 420px)" alt="Spira Silva - East River View" decoding="async" fetchpriority="high" width="3200" height="3200"></picture></div>
+                    <figcaption class="ds-cap"><span>East River view</span></figcaption>
+                </figure>
+                <header class="prj-tb">
+                    <div class="ds-cell prj-title">
+                        <p class="ds-label">Project</p>
+                        <h1>Spira Silva</h1>
+                        <p class="prj-sub">A carbon-conscious timber skyscraper exploring how contemporary timber construction can redefine the high-rise typology.</p>
+                    </div>
+                    <dl class="prj-facts">
+                        <div class="ds-cell"><dt class="ds-label">Program</dt><dd>Mixed-Use High-rise</dd></div>
+                        <div class="ds-cell"><dt class="ds-label">Year</dt><dd>2023</dd></div>
+                        <div class="ds-cell"><dt class="ds-label">Location</dt><dd>Williamsburg, Brooklyn</dd></div>
+                        <div class="ds-cell"><dt class="ds-label">Team</dt><dd>With Hao Zhong</dd></div>
+                        <div class="ds-cell is-wide"><dt class="ds-label">Awards</dt><dd>MUSE Design Platinum 2025<br>A' Design Gold 2025<br>SKYHIVE Finalist 2023</dd></div>
+                        <div class="ds-cell is-wide"><dt class="ds-label">Exhibition</dt><dd>Utopia, 40X40 International Exhibition<br>THE BLANC Gallery, NYC<br><a href="https://calendar.aiany.org/2026/05/02/reflection-of-the-future-2026/" target="_blank" rel="noopener">Reflection of the Future 2026, REALM</a><br>VITA New York</dd></div>
+                    </dl>
+                    <div class="ds-cell prj-stamp"><span class="ds-label">Studio</span><p>Studio Liminal <span lang="zh">间</span></p></div>
+                    <nav class="prj-pn" aria-label="Adjacent projects">
+                        <a href="intertwine.html" rel="prev"><span class="ds-label">← Previous</span>Intertwine</a>
+                        <a href="the-ripple.html" rel="next"><span class="ds-label">Next →</span>The Ripple</a>
+                    </nav>
+                </header>
             </div>
-            <div class="project-detail">
-                <p class="project-detail-label">Location</p>
-                <p class="project-detail-value">Williamsburg, Brooklyn</p>
-            </div>
-            <div class="project-detail">
-                <p class="project-detail-label">Year</p>
-                <p class="project-detail-value">2023</p>
-            </div>
-            <div class="project-detail">
-                <p class="project-detail-label">Team</p>
-                <p class="project-detail-value">With Hao Zhong</p>
-            </div>
-            <div class="project-detail">
-                <p class="project-detail-label">Awards</p>
-                <p class="project-detail-value">MUSE Design Platinum 2025<br>A' Design Gold 2025<br>SKYHIVE Finalist 2023</p>
-            </div>
-            <div class="project-detail">
-                <p class="project-detail-label">Exhibition</p>
-                <p class="project-detail-value">Utopia, 40X40 International Exhibition<br>THE BLANC Gallery, NYC<br><a href="https://calendar.aiany.org/2026/05/02/reflection-of-the-future-2026/" target="_blank" rel="noopener">Reflection of the Future 2026, REALM</a><br>VITA New York</p>
-            </div>
-        </div>
-    </section>
 
-    <section class="project-content">
-        <div class="project-description">
-            <p>Spira Silva explores how contemporary timber construction can redefine the typology of the high-rise. At the core of the project is a simple but transformative idea: beginning with a single cross-laminated timber (CLT) panel and allowing its natural ability to bend and warp to generate the building's architectural and structural expression.</p>
-        </div>
+            <section class="ds-sheet" aria-labelledby="seq-title">
+                <div class="ds-sheethead"><h2 id="seq-title">Drawings &amp; notes</h2></div>
+                <div class="prj-group is-tall">
+                    <div class="prj-lead" data-reveal>
+                        <p class="ds-label">Overview</p>
+                        <p>Spira Silva explores how contemporary timber construction can redefine the typology of the high-rise. At the core of the project is a simple but transformative idea: beginning with a single cross-laminated timber (CLT) panel and allowing its natural ability to bend and warp to generate the building's architectural and structural expression.</p>
+                    </div>
+                    <div class="prj-drawings">
+                    <figure class="ds-drawing" style="--ar: 0.695; --w: 1251">
+                        <div class="ds-drawing-img"><picture><source type="image/avif" srcset="../images/spira-silva/02-street-view-1200.avif 1200w, ../images/spira-silva/02-street-view-2000.avif 2000w, ../images/spira-silva/02-street-view-2502.avif 2502w" sizes="(max-width: 900px) 94vw, calc((100vh - 94px) * 0.695)"><img src="../images/spira-silva/02-street-view-2000.jpg" srcset="../images/spira-silva/02-street-view-1200.jpg 1200w, ../images/spira-silva/02-street-view-2000.jpg 2000w" sizes="(max-width: 900px) 94vw, calc((100vh - 94px) * 0.695)" alt="Spira Silva - Street View" decoding="async" loading="lazy" width="2502" height="3600"></picture></div>
+                        <figcaption class="ds-cap"><span>Street view</span></figcaption>
+                    </figure>
+                    </div>
+                </div>
+                <div class="prj-group">
+                    <div class="prj-note"><div class="prj-note-inner" data-reveal>
+                        <p class="ds-label">CLT panel</p>
+                        <p>The design begins with a single CLT panel—a standardized prefabricated element that, when allowed to bend and warp according to its natural material behavior, becomes the generator of the building's form. This warping creates a spiraling motion that defines the tower's silhouette, producing terraces, carved interiors, and a dynamic shifting profile as it rises.</p>
+                    </div></div>
+                    <div class="prj-drawings">
+                    <figure class="ds-drawing" style="--ar: 1.831; --w: 1380">
+                        <div class="ds-drawing-img"><picture><source type="image/avif" srcset="../images/spira-silva/03-panel-diagram-1200.avif 1200w, ../images/spira-silva/03-panel-diagram-2000.avif 2000w, ../images/spira-silva/03-panel-diagram-2760.avif 2760w" sizes="(max-width: 900px) 94vw, 61vw"><img src="../images/spira-silva/03-panel-diagram-2000.jpg" srcset="../images/spira-silva/03-panel-diagram-1200.jpg 1200w, ../images/spira-silva/03-panel-diagram-2000.jpg 2000w" sizes="(max-width: 900px) 94vw, 61vw" alt="Spira Silva - CLT Panel Concept" decoding="async" loading="lazy" width="2760" height="1507"></picture></div>
+                        <figcaption class="ds-cap"><span>CLT panel concept</span></figcaption>
+                    </figure>
+                    </div>
+                    <div class="prj-drawings prj-span">
+                    <figure class="ds-drawing is-strip" style="--ar: 3.339; --w: 1365">
+                        <div class="ds-drawing-img"><picture><source type="image/avif" srcset="../images/spira-silva/03b-panel-diagram-2-1200.avif 1200w, ../images/spira-silva/03b-panel-diagram-2-2000.avif 2000w, ../images/spira-silva/03b-panel-diagram-2-2731.avif 2731w" sizes="(max-width: 900px) calc(150px * 3.339), 94vw"><img src="../images/spira-silva/03b-panel-diagram-2-2000.jpg" srcset="../images/spira-silva/03b-panel-diagram-2-1200.jpg 1200w, ../images/spira-silva/03b-panel-diagram-2-2000.jpg 2000w" sizes="(max-width: 900px) calc(150px * 3.339), 94vw" alt="Spira Silva - CLT Panel Detail" decoding="async" loading="lazy" width="2731" height="818"></picture></div>
+                        <figcaption class="ds-cap"><span>CLT panel detail</span></figcaption>
+                    </figure>
+                    </div>
+                </div>
+                <div class="prj-group">
+                    <div class="prj-note"><div class="prj-note-inner" data-reveal>
+                        <p class="ds-label">Facade</p>
+                        <p>The tower's facade is composed of these warped CLT panels arranged in a rhythmic pattern, creating depth and shadow play throughout the day. Each panel serves both structural and expressive purposes—bearing load while also defining private terraces for residential units above and shaded outdoor spaces for retail below.</p>
+                    </div></div>
+                    <div class="prj-drawings">
+                    <div class="prj-pair" style="--ar: 2.000; --w: 1800">
+                    <figure class="ds-drawing" style="--ar: 1.000; --w: 1600">
+                        <div class="ds-drawing-img"><picture><source type="image/avif" srcset="../images/spira-silva/04-tower-closeup-1200.avif 1200w, ../images/spira-silva/04-tower-closeup-2000.avif 2000w, ../images/spira-silva/04-tower-closeup-3200.avif 3200w" sizes="(max-width: 560px) 94vw, calc(61vw * 0.500)"><img src="../images/spira-silva/04-tower-closeup-2000.jpg" srcset="../images/spira-silva/04-tower-closeup-1200.jpg 1200w, ../images/spira-silva/04-tower-closeup-2000.jpg 2000w" sizes="(max-width: 560px) 94vw, calc(61vw * 0.500)" alt="Spira Silva - Tower Detail" decoding="async" loading="lazy" width="3200" height="3200"></picture></div>
+                        <figcaption class="ds-cap"><span>Tower detail</span></figcaption>
+                    </figure>
+                    <figure class="ds-drawing" style="--ar: 1.000; --w: 900">
+                        <div class="ds-drawing-img"><picture><source type="image/avif" srcset="../images/spira-silva/05-terrace-view-1200.avif 1200w, ../images/spira-silva/05-terrace-view-1800.avif 1800w" sizes="(max-width: 560px) 94vw, calc(61vw * 0.500)"><img src="../images/spira-silva/05-terrace-view-1800.jpg" srcset="../images/spira-silva/05-terrace-view-1200.jpg 1200w, ../images/spira-silva/05-terrace-view-1800.jpg 1800w" sizes="(max-width: 560px) 94vw, calc(61vw * 0.500)" alt="Spira Silva - Terrace View" decoding="async" loading="lazy" width="1800" height="1800"></picture></div>
+                        <figcaption class="ds-cap"><span>Terrace view</span></figcaption>
+                    </figure>
+                    </div>
+                    </div>
+                </div>
+                <div class="prj-group">
+                    <div class="prj-note"><div class="prj-note-inner" data-reveal>
+                        <p class="ds-label">Podium atrium</p>
+                        <p>At the base, a multi-story podium houses retail and community programs, anchored by a central atrium that draws natural light deep into the building. The timber structure is left exposed throughout, celebrating the warmth and tactility of wood while showcasing the precision of contemporary mass timber engineering.</p>
+                    </div></div>
+                    <div class="prj-drawings">
+                    <figure class="ds-drawing" style="--ar: 1.000; --w: 900">
+                        <div class="ds-drawing-img"><picture><source type="image/avif" srcset="../images/spira-silva/06-atrium-lookup-1200.avif 1200w, ../images/spira-silva/06-atrium-lookup-1800.avif 1800w" sizes="(max-width: 900px) 94vw, 61vw"><img src="../images/spira-silva/06-atrium-lookup-1800.jpg" srcset="../images/spira-silva/06-atrium-lookup-1200.jpg 1200w, ../images/spira-silva/06-atrium-lookup-1800.jpg 1800w" sizes="(max-width: 900px) 94vw, 61vw" alt="Spira Silva - Podium Atrium" decoding="async" loading="lazy" width="1800" height="1800"></picture></div>
+                        <figcaption class="ds-cap"><span>Podium atrium</span></figcaption>
+                    </figure>
+                    <div class="prj-pair" style="--ar: 2.000; --w: 1800">
+                    <figure class="ds-drawing" style="--ar: 1.000; --w: 900">
+                        <div class="ds-drawing-img"><picture><source type="image/avif" srcset="../images/spira-silva/07-store-interior-1200.avif 1200w, ../images/spira-silva/07-store-interior-1800.avif 1800w" sizes="(max-width: 560px) 94vw, calc(61vw * 0.500)"><img src="../images/spira-silva/07-store-interior-1800.jpg" srcset="../images/spira-silva/07-store-interior-1200.jpg 1200w, ../images/spira-silva/07-store-interior-1800.jpg 1800w" sizes="(max-width: 560px) 94vw, calc(61vw * 0.500)" alt="Spira Silva - Retail Interior" decoding="async" loading="lazy" width="1800" height="1800"></picture></div>
+                        <figcaption class="ds-cap"><span>Retail interior</span></figcaption>
+                    </figure>
+                    <figure class="ds-drawing" style="--ar: 1.000; --w: 900">
+                        <div class="ds-drawing-img"><picture><source type="image/avif" srcset="../images/spira-silva/08-residential-interior-1200.avif 1200w, ../images/spira-silva/08-residential-interior-1800.avif 1800w" sizes="(max-width: 560px) 94vw, calc(61vw * 0.500)"><img src="../images/spira-silva/08-residential-interior-1800.jpg" srcset="../images/spira-silva/08-residential-interior-1200.jpg 1200w, ../images/spira-silva/08-residential-interior-1800.jpg 1800w" sizes="(max-width: 560px) 94vw, calc(61vw * 0.500)" alt="Spira Silva - Residential Interior" decoding="async" loading="lazy" width="1800" height="1800"></picture></div>
+                        <figcaption class="ds-cap"><span>Residential interior</span></figcaption>
+                    </figure>
+                    </div>
+                    </div>
+                </div>
+                <div class="prj-group is-full">
+                    <div class="prj-lead is-close" data-reveal>
+                        <p>The project imagines a future where mass timber is not only an ecological alternative to steel and concrete but a catalyst for new spatial and formal possibilities in high-rise design.</p>
+                    </div>
+                </div>
+                <div class="prj-group is-full">
+                    <div class="prj-drawings">
+                    <div class="prj-pair" style="--ar: 2.882; --w: 2511">
+                    <figure class="ds-drawing" style="--ar: 1.294; --w: 1650">
+                        <div class="ds-drawing-img"><picture><source type="image/avif" srcset="../images/spira-silva/09-site-plan-1200.avif 1200w, ../images/spira-silva/09-site-plan-2000.avif 2000w, ../images/spira-silva/09-site-plan-3300.avif 3300w" sizes="(max-width: 560px) 94vw, calc(94vw * 0.449)"><img src="../images/spira-silva/09-site-plan-2000.jpg" srcset="../images/spira-silva/09-site-plan-1200.jpg 1200w, ../images/spira-silva/09-site-plan-2000.jpg 2000w" sizes="(max-width: 560px) 94vw, calc(94vw * 0.449)" alt="Spira Silva - Site Plan" decoding="async" loading="lazy" width="3300" height="2550"></picture></div>
+                        <figcaption class="ds-cap"><span>Site plan</span></figcaption>
+                    </figure>
+                    <figure class="ds-drawing" style="--ar: 1.587; --w: 1383">
+                        <div class="ds-drawing-img"><picture><source type="image/avif" srcset="../images/spira-silva/10-podium-plan-1200.avif 1200w, ../images/spira-silva/10-podium-plan-2000.avif 2000w, ../images/spira-silva/10-podium-plan-2767.avif 2767w" sizes="(max-width: 560px) 94vw, calc(94vw * 0.551)"><img src="../images/spira-silva/10-podium-plan-2000.jpg" srcset="../images/spira-silva/10-podium-plan-1200.jpg 1200w, ../images/spira-silva/10-podium-plan-2000.jpg 2000w" sizes="(max-width: 560px) 94vw, calc(94vw * 0.551)" alt="Spira Silva - Podium Floor Plan" decoding="async" loading="lazy" width="2767" height="1743"></picture></div>
+                        <figcaption class="ds-cap"><span>Podium floor plan</span></figcaption>
+                    </figure>
+                    </div>
+                    <figure class="ds-drawing is-strip" style="--ar: 3.550; --w: 1800">
+                        <div class="ds-drawing-img"><picture><source type="image/avif" srcset="../images/spira-silva/11-tower-plan-1200.avif 1200w, ../images/spira-silva/11-tower-plan-2000.avif 2000w, ../images/spira-silva/11-tower-plan-3200.avif 3200w, ../images/spira-silva/11-tower-plan-3600.avif 3600w" sizes="(max-width: 900px) calc(150px * 3.550), 94vw"><img src="../images/spira-silva/11-tower-plan-2000.jpg" srcset="../images/spira-silva/11-tower-plan-1200.jpg 1200w, ../images/spira-silva/11-tower-plan-2000.jpg 2000w" sizes="(max-width: 900px) calc(150px * 3.550), 94vw" alt="Spira Silva - Tower Floor Plans" decoding="async" loading="lazy" width="3600" height="1014"></picture></div>
+                        <figcaption class="ds-cap"><span>Tower floor plans</span></figcaption>
+                    </figure>
+                    </div>
+                </div>
+            </section>
 
-        <div class="project-images">
-            <!-- Hero - River View -->
-            <picture><source srcset="../images/spira-silva/01-river-view.avif" type="image/avif"><img src="../images/spira-silva/01-river-view.jpg" alt="Spira Silva - East River View" class="image-full" decoding="async" fetchpriority="high" width="1800" height="1800"></picture>
-            
-            <!-- Street View -->
-            <picture><source srcset="../images/spira-silva/02-street-view.avif" type="image/avif"><img src="../images/spira-silva/02-street-view.jpg" alt="Spira Silva - Street View" class="image-full" decoding="async" loading="lazy" width="1800" height="2590"></picture>
-            
-            <div class="image-text">
-                <p>The design begins with a single CLT panel—a standardized prefabricated element that, when allowed to bend and warp according to its natural material behavior, becomes the generator of the building's form. This warping creates a spiraling motion that defines the tower's silhouette, producing terraces, carved interiors, and a dynamic shifting profile as it rises.</p>
-            </div>
-            
-            <!-- CLT Panel Diagram -->
-            <picture><source srcset="../images/spira-silva/03-panel-diagram.avif" type="image/avif"><img src="../images/spira-silva/03-panel-diagram.jpg" alt="Spira Silva - CLT Panel Concept" class="image-full" decoding="async" loading="lazy" width="1800" height="983"></picture>
+            <nav class="ds-sheet prj-next" aria-label="Previous and next project">
+                <a href="intertwine.html" rel="prev"><span class="ds-label">← Previous project</span><span class="ds-display">Intertwine</span></a>
+                <a href="the-ripple.html" rel="next"><span class="ds-label">Next project →</span><span class="ds-display">The Ripple</span></a>
+            </nav>
+        </article>
+        </main>
 
-            <!-- CLT Panel Diagram 2 -->
-            <picture><source srcset="../images/spira-silva/03b-panel-diagram-2.avif" type="image/avif"><img src="../images/spira-silva/03b-panel-diagram-2.jpg" alt="Spira Silva - CLT Panel Detail" class="image-full" decoding="async" loading="lazy" width="1800" height="539"></picture>
-
-            <div class="image-text">
-                <p>The tower's facade is composed of these warped CLT panels arranged in a rhythmic pattern, creating depth and shadow play throughout the day. Each panel serves both structural and expressive purposes—bearing load while also defining private terraces for residential units above and shaded outdoor spaces for retail below.</p>
+        <footer class="ds-foot">
+            <div>
+                <span class="ds-label">Studio</span>
+                <p class="ds-display">Studio Liminal <span lang="zh">间</span></p>
             </div>
-            
-            <!-- Tower Detail + Terrace (same 1:1 ratio, good for grid) -->
-            <div class="image-grid">
-                <picture><source srcset="../images/spira-silva/04-tower-closeup.avif" type="image/avif"><img src="../images/spira-silva/04-tower-closeup.jpg" alt="Spira Silva - Tower Detail" decoding="async" loading="lazy" width="1000" height="1000"></picture>
-                <picture><source srcset="../images/spira-silva/05-terrace-view.avif" type="image/avif"><img src="../images/spira-silva/05-terrace-view.jpg" alt="Spira Silva - Terrace View" decoding="async" loading="lazy" width="1000" height="1000"></picture>
+            <div>
+                <span class="ds-label">Contact</span>
+                <p><a href="mailto:yauyueson@outlook.com">yauyueson@outlook.com</a><br>New York City</p>
             </div>
-            
-            <!-- Atrium -->
-            <picture><source srcset="../images/spira-silva/06-atrium-lookup.avif" type="image/avif"><img src="../images/spira-silva/06-atrium-lookup.jpg" alt="Spira Silva - Podium Atrium" class="image-full" decoding="async" loading="lazy" width="1800" height="1800"></picture>
-            
-            <div class="image-text">
-                <p>At the base, a multi-story podium houses retail and community programs, anchored by a central atrium that draws natural light deep into the building. The timber structure is left exposed throughout, celebrating the warmth and tactility of wood while showcasing the precision of contemporary mass timber engineering.</p>
+            <div>
+                <span class="ds-label">Sites</span>
+                <ul class="mono">
+                    <li><a href="../">yuchenqiu.com</a></li>
+                    <li><a href="https://datumstudy.com/">datumstudy.com</a></li>
+                </ul>
             </div>
-            
-            <!-- Interior Views (same 1:1 ratio, good for grid) -->
-            <div class="image-grid">
-                <picture><source srcset="../images/spira-silva/07-store-interior.avif" type="image/avif"><img src="../images/spira-silva/07-store-interior.jpg" alt="Spira Silva - Retail Interior" decoding="async" loading="lazy" width="1000" height="1000"></picture>
-                <picture><source srcset="../images/spira-silva/08-residential-interior.avif" type="image/avif"><img src="../images/spira-silva/08-residential-interior.jpg" alt="Spira Silva - Residential Interior" decoding="async" loading="lazy" width="1000" height="1000"></picture>
+            <div>
+                <span class="ds-label">Copyright</span>
+                <p class="mono">© 2026 Yuchen Qiu</p>
             </div>
-            
-            <div class="image-text">
-                <p>The project imagines a future where mass timber is not only an ecological alternative to steel and concrete but a catalyst for new spatial and formal possibilities in high-rise design.</p>
-            </div>
-            
-            <!-- Site Plan -->
-            <picture><source srcset="../images/spira-silva/09-site-plan.avif" type="image/avif"><img src="../images/spira-silva/09-site-plan.jpg" alt="Spira Silva - Site Plan" class="image-full" decoding="async" loading="lazy" width="1800" height="1391"></picture>
-
-            <!-- Floor Plans - different ratios, show separately -->
-            <picture><source srcset="../images/spira-silva/10-podium-plan.avif" type="image/avif"><img src="../images/spira-silva/10-podium-plan.jpg" alt="Spira Silva - Podium Floor Plan" class="image-full" decoding="async" loading="lazy" width="1800" height="1134"></picture>
-            
-            <picture><source srcset="../images/spira-silva/11-tower-plan.avif" type="image/avif"><img src="../images/spira-silva/11-tower-plan.jpg" alt="Spira Silva - Tower Floor Plans" class="image-full" decoding="async" loading="lazy" width="1800" height="507"></picture>
-        </div>
-    </section>
-
-    <nav class="project-nav">
-        <a href="intertwine.html" class="prev" aria-label="Previous project: Intertwine">← Intertwine</a>
-        <a href="the-ripple.html" class="next" aria-label="Next project: The Ripple">The Ripple →</a>
-    </nav>
-    </main>
-
-    <footer>
-        <span>© 2025 Yuchen Qiu</span>
-    </footer>
-    <script src="../vendor/gsap/gsap.min.js" defer></script>
-    <script src="../vendor/gsap/ScrollTrigger.min.js" defer></script>
-    <script src="../animations.js" defer></script>
+        </footer>
+    </div>
+    </div>
 </body>
 </html>

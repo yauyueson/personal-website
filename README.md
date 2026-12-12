@@ -14,20 +14,26 @@ Deploy to Vercel and access via `[your-project-name].vercel.app`
 
 ```
 portfolio-site/
-├── index.html              # Cover page — embossed logo + auto-rotating slideshow
-├── home.html               # Main portfolio — project grid, about, contact
+├── index.html              # Homepage — drawing-set project index, research, about, contact
+├── home.html               # Retired — 301 to / (meta-refresh fallback)
+├── shell.js                # Drawing-set nav shell: mobile Menu + site plaque
+├── films.html              # Films — screening room + film strip (films.js)
+├── films/                  # A page each for The X and Extraction, Control
+├── websites.html           # Websites — Datum (data drawing + screenshot)
+├── films.js                # Films page: swap film, click-to-load youtube-nocookie
 ├── research.html           # Research index — long-form articles (reverse-chrono)
-├── style.css               # Shared stylesheet (cover overrides inline in index.html)
-├── animations.js           # GSAP + ScrollTrigger engine (home, project, research)
+├── style.css               # Shared stylesheet (drawing-set family + site layers)
+├── animations.js           # GSAP + ScrollTrigger engine (all pages)
 ├── vendor/gsap/            # Self-hosted GSAP 3.12.7 + ScrollTrigger
 ├── images/
 │   ├── [project].jpg       # Project thumbnails (16:10)
-│   ├── cover/              # Cover slideshow images
+│   ├── cover/              # Old cover slideshow images — unused, kept as brand material
 │   ├── [project-name]/     # One folder per project
 │   └── research/[slug]/    # Article figures — AVIF + JPG, originals in _source/
 ├── projects/
 │   ├── spira-silva.html
 │   ├── the-ripple.html
+│   ├── the-carbon-island.html
 │   ├── the-loop.html
 │   ├── motion.html
 │   ├── the-third-space.html
@@ -38,7 +44,7 @@ portfolio-site/
     └── performance-informed-design.html
 ```
 
-`index.html` runs its own inline animation script for the cover transition. Every other page loads `animations.js`. Detailed conventions live in `DESIGN-GUIDELINES.md` (and §12 specifically covers the research / article system).
+Every page loads `shell.js` and `animations.js` and shares the same nav strip and footer title block (copy them verbatim). Detailed conventions live in `DESIGN-GUIDELINES.md` (and §12 specifically covers the research / article system).
 
 ---
 
@@ -47,10 +53,10 @@ portfolio-site/
 | Project | Type | Location | Year | Team | Awards |
 |---------|------|----------|------|------|--------|
 | **Spira Silva** | Mixed-Use High-rise | Williamsburg, Brooklyn | 2023 | Hao Zhong | MUSE Platinum, A' Design Gold, SKYHIVE Finalist |
-| **The Ripple** | Hospice | NYC Chinatown | 2025 | Hao Zhong, Tom Lin | — |
+| **The Ripple** | Hospice | NYC Chinatown | 2025 | Hao Zhong, Minghan Lin | A' Design Silver, DNA Paris Winner, LOOP Citation Winner, Hospice 5th Edition Shortlist |
 | **The Loop** | Housing | Melrose, Bronx | 2020 | Hao Zhong | Creative Mood Expo, #3 Top 5 Axonometric |
 | **Motion** | Cultural Complex | New Jersey | 2020 | Hao Zhong, Peicong Zhang | Uni 'Liberty Today' Winner |
-| **The Third Space** | Cultural Center | Bronx, NY | 2020 | Tom Lin, Qing Hou, Claire Chen | — |
+| **The Third Space** | Cultural Center | Bronx, NY | 2020 | Minghan Lin, Qing Hou, Claire Chen | — |
 | **Intertwine** | Visitor Center | Craco, Italy | 2019 | Hao Zhong, Peicong Zhang, Muyu Wu | Young Architects Finalist |
 | **School of Methodology** | School | Adaptive Reuse | 2020 | — | — |
 
@@ -88,23 +94,22 @@ portfolio-site/
 1. Create thumbnail → `images/[project-name].jpg` (displayed at 16:10)
 2. Create image folder → `images/[project-name]/`
 3. Create HTML page → `projects/[project-name].html` (copy an existing page as template)
-4. Add a `.project-item[data-reveal]` card to `home.html`
+4. Add an entry to the `.idx-sheets` list in `index.html` (name, year, type · place)
 5. Update prev/next nav links on adjacent project pages
 
 ### Add a New Research Article
 
 1. Copy `research/_template.html` → `research/[slug].html`, replace tokens (title, date, meta, body, TOC)
-2. Add a `.research-entry` link to `research.html`, sorted by date descending
+2. Add an `.art-row` link to `research.html` (and the homepage Research list), sorted by date descending
 3. Place article images in `images/research/[slug]/` per `DESIGN-GUIDELINES.md` §9.4 — keep originals in `_source/`, ship JPG + AVIF, cap longest side at 2000px
 4. Update prev/next links on adjacent articles when more than one exists
 
 ### Update Styles
 
-All styles in `style.css` (cover overrides are inline in `index.html`):
-- `.project-images`, `.image-full`, `.image-grid`, `.image-text` — project page layouts
-- `.project-header`, `.about` — project page header / home about section
-- `.article-header`, `.article-toc`, `.article-body`, `.article-figure`, `.table-wrap` — research articles
-- CSS custom properties on `:root` — `--bg`, `--text`, `--text-muted`, `--border`, `--font-serif`, `--font-sans`
+All styles in `style.css` — see `DESIGN-GUIDELINES.md` §13:
+- `.ds-*` — drawing-set family components (frame, nav strip, plaque, cells, captions, footer)
+- `.idx-*`, `.home-*` — homepage; `.prj-*` — project pages; `.rs`, `.art-row`, `.art-head` — research index and articles
+- `.article-toc`, `.article-body`, `.article-figure`, `.table-wrap` — research article body (§12)
 
 ---
 

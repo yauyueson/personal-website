@@ -1,7 +1,9 @@
 # Design Guidelines — Yuchen Qiu Portfolio
 
 > Studio Liminal | Architecture + Design
-> Last updated: 2026-04-25
+> Last updated: 2026-12-11
+>
+> **Current system: §13 Drawing Set** (every page is on it since 2026-12-11). Sections 2–8 describe the retired cover + legacy page design and are kept as a record; §9 (images) and §12 (article body) still apply.
 
 ---
 
@@ -227,7 +229,9 @@ Symmetric mirror layout — the small tagline is sandwiched between two equal-we
 - `scaleX(0)` to `scaleX(1)` on hover, origin left
 - Transition: 0.3s ease
 
-### 6.6 Grain Texture Overlay
+### 6.6 Grain Texture Overlay — retired 2026-12-11
+
+Removed with the drawing-set rollout: the site now sits on plain white paper (`--paper: #ffffff`), as in the direction-B mock-up. Kept below as a record only.
 
 A subtle SVG fractal-noise grain laid over every page to evoke the tactility of printed paper. Sitewide; applied via `body::after` pseudo-element so it never blocks pointer events.
 
@@ -240,7 +244,9 @@ If the grain ever feels noisy on a new surface, drop the opacity rather than rem
 
 ---
 
-## 7. Cover Page — Embossed Logo
+## 7. Cover Page — Embossed Logo (retired 2026-12-11)
+
+The cover page and its embossed logo are no longer used on the site. The files (`images/cover/*`, the logo SVGs) stay in the repo as brand material; do not delete them. The record below describes how it was built.
 
 ### 7.1 Structure
 
@@ -450,22 +456,22 @@ The Research section (`/research.html` index + `/research/[slug].html` articles)
 
 Articles are wrapped in `<article>`, with these top-level containers (in order):
 
-1. `.article-header` — back-link, meta row (date · reading time · tags), `<h1>`, `.article-subtitle`, `.article-byline`, `.article-provenance`
+1. `.art-head` — the drawing-set title block (§13): `.art-title` (label, `<h1>` in the display face, `.art-sub`, optional `.article-provenance`) beside `.art-facts` (Published · Reading time · Author · Topics). The strip breadcrumb (`Research / <title>`) replaces the old back-link.
 2. `.article-toc` — bordered top + bottom, two-column on desktop, single-column on mobile, numbered with `decimal-leading-zero`
 3. `.article-body` — sectioned by `<h2 id="slug">`, optional `<h3>`, prose / lists / tables / blockquotes
 4. `.article-footnotes` — numeric `<ol>`, in-text refs use `<sup><a href="#fn-1">1</a></sup>`
 5. `.article-acknowledgments` — small italic block. **Co-authors and source attribution belong here, not in `.article-byline` (which is reserved for the primary author).**
-6. `.article-nav` — back to research / next article
+6. `.prj-next.is-single` — "Back to · All research" (drop `is-single` and add a next link once a neighbouring article exists)
 
 ### Typography (article-specific)
 
 | Element | Treatment |
 |---|---|
-| Article `h1` | serif, `clamp(32px, 5vw, 44px)`, weight 400, line-height 1.2 (matches project h1) |
-| `.article-subtitle` | serif italic, 18px, muted, line-height 1.5 |
-| `.article-byline` | uppercase 11px, 0.14em tracking, full text colour, prefixed by muted `By ` via `::before` |
+| Article `h1` | display face (Archivo 125%, uppercase), `clamp(28px, 3.4vw, 44px)` — same family as project titles |
+| `.art-sub` | 20px, `--ink-2`, line-height 1.5 |
+| `.art-facts` | title-block cells; labels 11px mono; the date is mono 500 in ink, topics are quieter (`--ink-2`) than the date |
 | `.article-provenance` | italic 14px, left-bordered, muted — load-bearing context note |
-| `.article-meta` | uppercase 10px, 0.12em letter-spacing, separated by `·` middle dot |
+| Small labels (TOC, parts, cases, footnotes) | never below 11px |
 | `.article-body p` | 16px / 450 weight / line-height 1.8, max-width 800px |
 | `.article-body h2` | serif 24px, weight 400, `scroll-margin-top: 100px`, `margin-top: 64px` |
 | `.article-body h3` | serif 18px, weight 400, `scroll-margin-top: 100px`, `margin-top: 40px` |
@@ -490,18 +496,17 @@ Mobile: tables drop to 13px and tighter padding. The wrapper handles overflow sc
 
 ### Anchor offset (critical)
 
-Because the header is `position: fixed`, smooth-scrolled anchor targets need `scroll-margin-top: 100px` to clear it. This is set on `.article-body h2` and `.article-body h3`. Do not remove. Test with both clicked-from-TOC and direct URL load (`?#section-id`).
+The nav strip is sticky, so anchor targets need a scroll margin to clear it. `.ds main [id]` sets it to the strip height; `.article-body h2/h3` keep their own as a fallback. Do not remove. Test with both clicked-from-TOC and direct URL load (`?#section-id`).
 
 ### Reveal animations
 
-Apply `data-reveal` to large block elements only — `.article-header`, `.article-toc`, and each `<section>` wrapping an H2. Do NOT put `data-reveal` on every paragraph; per-paragraph reveals feel chatty and break the editorial register.
+Apply `data-reveal` to large block elements only — `.article-toc` and each `<section>` wrapping an H2 (the title block cascades in on its own). Do NOT put `data-reveal` on every paragraph; per-paragraph reveals feel chatty and break the editorial register.
 
 ### Asset paths
 
 Articles live one directory deeper than home, so all asset references use `../`:
 - Stylesheet: `../style.css`
-- Animations: `../animations.js`
-- Logo: `../images/mark-light.svg`
+- Scripts: `../shell.js`, `../vendor/gsap/*`, `../animations.js` (all `defer` in `<head>`)
 - Article images: `../images/research/[slug]/[file]`
 
 Article-specific images live in `images/research/[slug]/`. Reserve the folder when you create the article, even if no images at launch. For figure images (cropping, AVIF/JPG encoding, sizing, markup), follow §9.4 — that is the contract for everything published under `images/research/`.
@@ -510,7 +515,65 @@ Article-specific images live in `images/research/[slug]/`. Reserve the folder wh
 
 1. Copy `research/_template.html` → `research/[slug].html`
 2. Replace placeholder tokens (title, date, meta, provenance, body, TOC entries)
-3. Add a `.research-entry` link to `research.html`, sorted by date descending
+3. Add an `.art-row` link to `research.html` (and update the homepage Research list), sorted by date descending
 4. Update prev/next links on adjacent articles (when more than one exists)
 5. Place any images in `images/research/[slug]/` per §9.4 (originals in `_source/`, cropped + encoded JPG/AVIF at the top level)
-6. Verify: nav has `Research` highlighted, TOC anchors land below the fixed header, tables scroll on mobile, reveals fire on sections (not paragraphs), figure images are sharp under AVIF (not just JPG)
+6. Verify: nav has `Research` marked current, TOC anchors land below the sticky strip, tables scroll on mobile, reveals fire on sections (not paragraphs), figure images are sharp under AVIF (not just JPG)
+
+
+---
+
+## 13. Drawing Set system (2026-12 redesign)
+
+Direction B, chosen 2026-12-11, rolled out to every page the same day. The site reads as one architectural drawing: a ruled frame, a title block, hairline cells. Pages opt in with `<body class="ds ds-home|ds-project|ds-research|ds-article">`.
+
+**Two layers in `style.css`.** The *family layer* (`--paper`, `--ink`, `--hair`, `--rule`, `--font-mono`, the type ladder `--fs-*`, the 4px spacing scale `--s1…--s9`, motion `--ease-*`) is shared with Datum (datumstudy.com) and changes only together with it. The *site layer* holds what is ours: `--accent: #c23b22` (red pencil; Datum uses blue), `--font-display` (Archivo at `font-stretch: 125%`, uppercase).
+
+**Rules**
+- **No sheet numbers or set wording on this site.** No A-1xx / A-500 / A-900, no N-01 note numbers, no "Sheet 04 of 08", no drawing counts (nor film or article counts in labels), no "Project set", "Sheets", "sites in this set". Show the content itself: project name, type, place, year; nav reads Projects / Films / Websites / Research (About stays at the foot of the homepage and in the footer). People who have seen Datum find the codes repetitive here. The frame, rules and title-block cells stay; only the numbering goes.
+- Sheet numbering is an **optional family component** (`.ds-no`, `.ds-series`, `.ds-callout`, sheet numbers in `.ds-sheethead`). Datum uses it; yuchenqiu.com leaves it off. The components work with or without a number (the sheet head is a flex row; plaque rows take an optional series letter).
+- Plain white paper, no grain overlay (§6.6 retired).
+- Title-block cells never sit empty and no label stands alone: when a field goes, re-pair the cells (short facts two per row, long ones full width).
+- One accent, ≤5% of a screen: current nav item and breadcrumb, focus ring, the hover/focus trace, 间 in the studio mark. Never shown at rest on the project index. Never for body text or fills.
+- Lines, not shadows: 1.5px ink `--rule` for the frame and sheet edges, 1px `--hair` inside.
+- Minimum type size 11px (`--fs-label`). Mono for dates and labels; Archivo for reading text.
+- The first screen of the homepage and of each project is one closed sheet (frame + paper gap below, desktop). Homepage first screen shows all 8 projects on desktop; a project's first screen shows its main drawing.
+- Article diagrams (inline SVG) use labels of at least 11 units on their 800-unit canvas; on narrow screens they keep that size and scroll sideways, like tables.
+- The footer title block sits on the bottom rule even on short pages (`.ds-border` is a flex column).
+
+**Placing drawings (project pages).** Pick the slot from each image's own ratio (`ar` = width / height) and pixel width (`w`); never from habit.
+
+| Image | Slot (desktop) | Why |
+| --- | --- | --- |
+| Strip, `ar ≥ 2.5` (long sections, diagrams in a row, wide plans) | Full width of the row; if it belongs to a note, the note sits above or beside and the strip runs underneath across both columns (`.prj-span`; note-only-plus-strip groups are `.is-stack`) | In the drawing column it would be too short to read |
+| Wide, `1.25 ≤ ar < 2.5` | With a note: the drawing column, left edge on the column. Without a note: its own full row, centred | Fits a column without leftover space |
+| Square-ish, `0.85 ≤ ar < 1.25` | With a note: the drawing column. Without a note: never alone in a full row — pair it with a neighbouring drawing (`.prj-pair`) | Alone, a square leaves wide blanks on both sides |
+| Tall, `ar < 0.85` (portraits, tall plans) | Beside its text at its own width (`.prj-group.is-tall`: text column + drawing at `min(screen-height × ar, w)`), or paired | A tall image in a row by itself leaves most of the row empty |
+
+**One note, several drawings:** never stack two or more full-size drawings beside a short note; the note's column stands empty. Put the note above (`.prj-group.is-stack.is-cols`, its paragraphs on the same two columns) and the drawings below in `.prj-pair` rows; an odd last drawing takes a full row. Sticky text does not count as a fix.
+
+Hard limits, all set in CSS from `--ar` and `--w` on each figure:
+- **Never cropped.** Sequence drawings keep their full frame (`width: 100%; height: auto`). Only the first-screen hero may crop, and only an atmosphere render where the crop removes sky, water or ground; if the building reaches the edges, the hero shows the whole image (`.prj-hero.is-contain`). Check every hero against the original before shipping.
+- **Never taller than the screen:** width ≤ `ar × (100svh − strip − 48px)`.
+- **Sharp on 2x screens:** displayed CSS width × 2 ≤ the largest file actually served. `--w` on each figure is half the largest exported width, so a drawing never grows past what a 2x screen can show sharply. If even the original is too small for the slot, the slot shrinks (never stretch, upscale or regenerate) and the image goes on the "needs a higher-resolution original" list for Yuchen.
+- **Pairs share one height** (each drawing takes width in proportion to its ratio); the pair obeys the same height and pixel caps (`--w` on the pair = the height every drawing in it can support at 2x × summed ratio).
+
+**Image files (project pages).** Export from the unedited originals (kept outside the repo in `personal-website resources-unedited/`, read-only), cropped to the published ratio. Widths: 1200, 2000, 3200 and the largest the original allows (drawings — plans, sections, diagrams — up to 3600; renders up to 3200), dropping a step closer than 300px to the top. Files are `name-<width>.avif` for every width and `name-<width>.jpg` up to 2000 (JPG is only the fallback). AVIF per §9.4 (`-q 80 -y 444`), stepping quality down only if a file passes 1MB. Every `<picture>` lists the widths in `srcset` with a `sizes` that matches the slot (column 61vw, full row 94vw, pair = its share of the column, tall = screen height × ratio, phones 94vw); `width`/`height` are the largest file's.
+- **Phones:** everything runs the column width; pairs stack below 560px; strips keep ~150px height and scroll sideways.
+
+**Shell (identical on every page; no build step, so change one, change all).** `.ds-strip`: name · breadcrumb (`.ds-path`, project and article pages) · Projects / Films / Websites / Research · site plaque (`yuchenqiu.com ▾` → "Sites": yuchenqiu.com, datumstudy.com). `.ds-foot`: Studio · Contact · Sites · © 2026.
+
+**Components (family, reusable)**: `.ds-frame/.ds-border` frame · `.ds-strip` sticky nav strip (`.ds-who`, `.ds-path`, `.ds-nav`, `.ds-menu-btn`) · `.ds-plaque` site plaque (`shell.js`; Esc and outside-click close, focus returns) · `.ds-sheet` + `.ds-sheethead` section sheet · `.ds-cell` + `.ds-label` title-block cell · `.ds-cap` caption · `.ds-drawing` framed drawing · `.ds-foot` footer title block · optional for Datum: `.ds-no`, `.ds-series`, `.ds-callout`.
+
+**Site layouts**
+- Home (`.idx-*`, `.home-*`): 8 project drawings (name, year, type · place) + a 300px rail (`.idx-rail`, three `.idx-also` cells: Films, Websites, Research — one image and one line each, same red-pencil trace) + title block (Studio, Architect, Based in, Contact); then Research, then About + Contact. Phones: title block, then the rail as three rows (image left, words right), then the projects. Architecture leads; the rail is how the studio shows its other work (direction C, chosen 2026-12-11).
+- Films (`films.html`, `.flm-*`, `films.js`): screening room — one film on the stage (16:9 player frame, wider films letterboxed on ink, never cropped) beside a facts block (Now showing, Published, On YouTube as, Watch on YouTube); below, a film strip at each film's own ratio (`--ar` on the link sets the width). Choosing a film swaps the stage; nothing loads from YouTube until Play, then a `youtube-nocookie.com` iframe replaces the still (CSP `frame-src` in `vercel.json` allows only that host). Display names: the name Yuchen gave the work, else the title read off the film itself, else the YouTube title (sources in the comment at the top of `films.html`; evidence: `design-exploration/multidisciplinary/film-titles/`). A film with its own page carries a `.flm-note[data-film]` (one short paragraph, a link to the page, Course, Faculty) that joins the facts block; films without one show no empty cells. Notes are written in the HTML so they read without JS; only the film name is announced (`aria-live` on `#flm-title`). Stills: `images/films/<youtube id>.jpg|.avif` at source resolution, never upscaled.
+- Film pages (`films/*.html`, `<body class="ds ds-project ds-film">`): the project layout with Films as the current nav item — hero shown whole (`.prj-hero.is-whole`), title block, then the player (`films.js`, loads on Play) beside the full text, then notes beside images. Text is Yuchen's own (presentation script, school page); captions only where the source has them. Anything a project imagines is labelled "imagined" (chapter labels on Extraction, Control). `.prj-chapters` = a row of chapter cells; `.flm-struck` = the struck-through two-word title from that project's cover (the comma stays in the text, invisible).
+- Websites (`websites.html`, `.web-*`): Datum as data — sheets per ARE division drawn as hatched bars, the five headline counts, one screenshot of a sheet, a link out. Only facts published on datumstudy.com; no role or credits. The figures are a dated snapshot (the page source says where they come from); update them by hand. Datum cannot be framed (it sends `frame-ancestors 'none'`).
+- Project (`.prj-*`): main drawing + vertical title block (Project title and summary, facts, Studio mark, Previous/Next). Below, "Drawings & notes": an Overview row, then each note beside the drawings it describes (`.prj-group`), drawings without a note run full width (`.is-full`), image pairs sit in `.prj-pair`, a note without drawings is a full-width text row (`.prj-lead.is-text`), a closing line is `.prj-lead.is-close`. Previous / next follow the homepage order and wrap around.
+- Research index (`.rs`, `.art-row`): title + intro beside the article list; the column rule runs to the footer.
+- Article (`.art-head`): title block over the §12 reading column.
+
+**Motion (`animations.js`)**: index captions settle in (0.7s power3.out); project images always show in their own colour and nothing is pre-selected; pointing at a project (hover devices only) or tabbing to it traces a square red-pencil frame (0.6s clip-path); no entrance trace, no graphite-to-colour switch; title-block cells cascade on project and article pages; drawings uncover top-down on scroll (0.9s power3.inOut); `[data-reveal]` blocks fade up. Images in the first screen are never hidden (LCP). All off under `prefers-reduced-motion`.
+
+Source prototypes and the family draft: `design-exploration/redesign-2026-12/` (`directions/b/`, `family-foundation.md`).

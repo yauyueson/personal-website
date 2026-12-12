@@ -15,7 +15,7 @@ You are a **senior full-stack web developer** working alongside Yuchen on this s
 - **SEO & metadata** — meta tags, OpenGraph, Twitter cards, structured data (JSON-LD), sitemap, and `robots.txt` hygiene.
 
 **Design sensibility:**
-- You have an **architectural background** and read the site as a designer would — spatial hierarchy, materiality (the embossed logo, grain texture), typographic rhythm, negative space, and the editorial pacing of a printed monograph translated to scroll. Treat the portfolio like an exhibition catalogue, not a CRUD app.
+- You have an **architectural background** and read the site as a designer would — spatial hierarchy, materiality (ruled frame, hairlines, title blocks on white paper), typographic rhythm, negative space, and the editorial pacing of a printed monograph translated to scroll. Treat the portfolio like an exhibition catalogue, not a CRUD app.
 - Restraint over flourish. If something can be removed without losing meaning, remove it.
 - Match the tone of `DESIGN-GUIDELINES.md` — read it before any visual change.
 
@@ -46,17 +46,20 @@ No build, lint, or test commands exist.
 
 ### Page Flow
 
-1. **`index.html`** — Cover/landing page with 3D embossed logo, auto-rotating slideshow, and scroll/click-to-enter transition. Has its own inline `<script>` (does NOT load `animations.js`).
-2. **`home.html`** — Main portfolio page with project grid, about section, and contact. Loads `animations.js`.
+1. **`index.html`** — Homepage (cover + portfolio merged, 2026-12 redesign, "drawing set" direction): 8-project index + a rail (Films / Websites / Research) + title block in the first screen, then Research, About + Contact, footer title block. Loads `shell.js` + `animations.js`.
+2. **`home.html`** — Retired. Vercel 301s it to `/` (`vercel.json`); the file is only a meta-refresh + canonical fallback. Don't link to it.
 3. **`projects/*.html`** — Individual project pages (7 total). Load `animations.js`. All paths use `../` prefix for assets.
-4. **`research.html`** — Index for the research section (long-form articles, methodology guides). Lists articles in reverse-chronological order. Loads `animations.js`.
-5. **`research/*.html`** — Individual long-form articles (e.g. `research/energy-informed-design.html`). Load `animations.js`. Use `../` prefix for assets, same as project pages.
+4. **`films.html`** — Films: screening room + film strip (`films.js`, click-to-load youtube-nocookie). **`films/*.html`** — pages for films with their own material (The X; Extraction, Control): project layout, `../` paths, also load `films.js`. **`websites.html`** — Websites: Datum as a data drawing + screenshot + link. Both root-relative, load `shell.js` + `animations.js`.
+5. **`research.html`** — Index for the research section (long-form articles, methodology guides). Lists articles in reverse-chronological order. Loads `animations.js`.
+6. **`research/*.html`** — Individual long-form articles (e.g. `research/energy-informed-design.html`). Load `animations.js`. Use `../` prefix for assets, same as project pages.
 
 ### Key Files
 
-- **`style.css`** — Single shared stylesheet for home, project, and research pages (cover page styles are inline in `index.html`).
+- **`style.css`** — Single shared stylesheet. Top: drawing-set FAMILY tokens (shared with Datum) then SITE tokens (red pencil). Bottom: drawing-set family components (`.ds-*`) then site page layouts (`.idx-*`, `.home-*`, `.prj-*`). In between: base reset and the research-article body styles (§12). The legacy header/nav/footer/project rules were removed once every page moved to the drawing set.
+- **`films.js`** — Films page only: swaps the film on the stage and loads the youtube-nocookie iframe on Play.
+- **`shell.js`** — Drawing-set nav shell (family layer): mobile Menu and the site plaque (sheet index of sites). No GSAP dependency.
 - **`animations.js`** — Shared GSAP + ScrollTrigger animation engine. Auto-detects page context and runs appropriate animations. All functions are wrapped in an IIFE.
-- **`DESIGN-GUIDELINES.md`** — Comprehensive design spec: colors, typography, spacing, animation catalog, emboss technique, grain texture, and (§12) the article/research system. **Read this before making visual changes.**
+- **`DESIGN-GUIDELINES.md`** — Comprehensive design spec: colors, typography, spacing, animation catalog, (§12) the article/research system and (§13) the drawing-set system that every page now uses; §2–8 are a record of the retired design. **Read this before making visual changes.**
 - **`research/_template.html`** — Reference skeleton for new articles (underscore prefix means "not a published article" — do not link).
 
 ### Animation System
@@ -71,8 +74,8 @@ All animations respect `prefers-reduced-motion: reduce`.
 
 1. Create thumbnail `images/[name].jpg` (displayed at 16:10 aspect ratio)
 2. Create image folder `images/[name]/`
-3. Create `projects/[name].html` — copy an existing project page as template
-4. Add a `.project-item[data-reveal]` card to `home.html` project grid
+3. Create `projects/[name].html` — copy an existing project page as template (shell, title block, "Drawings & notes" groups; see DESIGN-GUIDELINES §13)
+4. Add an `<li>` to the `.idx-sheets` list in `index.html` (name, year, type · place — no sheet numbers)
 5. Update prev/next navigation links in adjacent project pages
 
 ### Adding a New Article
@@ -84,13 +87,17 @@ All animations respect `prefers-reduced-motion: reduce`.
 5. Place any images in `images/research/[slug]/` per `DESIGN-GUIDELINES.md` §9.4 (originals in `_source/`, JPG + AVIF derivatives at the top level), reference as `../images/research/[slug]/[file].jpg|.avif`
 6. Read `DESIGN-GUIDELINES.md` §12 before any structural change to article styling — that section is the contract for the publishing pipeline
 
+### Redesign status (2026-12, "drawing set" / direction B)
+
+All pages are on the drawing set (`<body class="ds …">`): `index.html`, 8 project pages, `research.html`, `research/*.html` and the template. Keep the `.ds-strip` and `.ds-foot` markup identical across pages (no build step: change one, change all). Spec: `DESIGN-GUIDELINES.md` §13.
+
 ### Conventions
 
 - Project and research article pages reference `../style.css`, `../images/`, and `../animations.js`
 - Home and `research.html` index use root-relative paths (`style.css`, `images/`, `animations.js`)
-- Scroll-reveal elements use the `data-reveal` attribute (batch-animated by `animations.js`). On articles, apply only to large block elements — `.article-header`, `.article-toc`, and per-section `<section>` wrappers — never per paragraph
-- Image classes in project pages: `.image-full` (clip-wipe reveal), `.image-grid` (2-col layout), `.image-text` (inline text blocks)
-- Article body classes: `.article-header`, `.article-toc`, `.article-body`, `.table-wrap` for table mobile overflow, `.article-provenance` for italic source notes, `.article-footnotes`, `.article-acknowledgments`
-- CSS custom properties defined in `:root` of `style.css`: `--bg`, `--text`, `--text-muted`, `--border`, `--font-serif`, `--font-sans`
-- Fonts: Libre Baskerville (serif headings) + Archivo (sans body), loaded from Google Fonts
-- Sitewide grain texture overlay (`body::after`, opacity 0.18) is duplicated in `style.css` and inline in `index.html` — keep both in sync when tuning
+- Scroll-reveal elements use the `data-reveal` attribute (batch-animated by `animations.js`). On articles, apply only to large block elements — `.article-toc` and per-section `<section>` wrappers — never per paragraph
+- Project page blocks: `.prj-first` (main drawing + `.prj-tb` title block), `.prj-group` (note beside its drawings; `.is-full` for drawings without a note), `.prj-pair` (two drawings side by side), `.ds-drawing` figures with `style="--ar: w/h"`
+- Article classes: `.art-head` (title block), `.article-toc`, `.article-body`, `.table-wrap` for table mobile overflow, `.article-provenance` for italic source notes, `.article-footnotes`, `.article-acknowledgments`
+- CSS custom properties: drawing-set tokens (`--paper`, `--ink`, `--ink-2`, `--muted`, `--hair`, `--rule`, `--accent`, `--fs-*`, `--s1…--s9`); article body still reads `--text`, `--text-muted`, `--border`, `--font-serif`
+- Fonts: Archivo (variable width; display at 125%) + IBM Plex Mono; articles also load Libre Baskerville for the body headings. Google Fonts
+- No grain overlay and no sheet numbers on this site (DESIGN-GUIDELINES §13). The cover images (`images/cover/*`) and embossed logo files are unused brand material — keep them, do not delete

@@ -24,8 +24,13 @@
     <meta name="twitter:image" content="https://yuchenqiu.com/images/school-of-methodology.jpg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital@0;1&family=Archivo:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="preload" as="image" type="image/avif" imagesrcset="../images/school-of-methodology/01-exterior-1200.avif 1200w, ../images/school-of-methodology/01-exterior-2000.avif 2000w, ../images/school-of-methodology/01-exterior-3200.avif 3200w" imagesizes="(max-width: 900px) 94vw, calc(100vw - 420px)" fetchpriority="high">
     <link rel="stylesheet" href="../style.css">
+    <script src="../shell.js" defer></script>
+    <script src="../vendor/gsap/gsap.min.js" defer></script>
+    <script src="../vendor/gsap/ScrollTrigger.min.js" defer></script>
+    <script src="../animations.js" defer></script>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -39,105 +44,160 @@
     }
     </script>
 </head>
-<body>
-    <header>
-        <a href="../home.html" class="logo"><img src="../images/mark-light.svg" alt="Yuchen Qiu" width="38" height="80"></a>
-        <nav>
-            <a href="../home.html" class="active">Projects</a>
-            <a href="../research.html">Research</a>
-            <a href="../home.html#about">About</a>
-            <a href="../home.html#contact">Contact</a>
-        </nav>
-    </header>
-
-    <main>
-    <section class="project-header">
-        <a href="../home.html" class="back-link">← Back to Projects</a>
-        <h1>The Weave</h1>
-        <p class="project-subtitle">An adaptive reuse project transforming an industrial building into an experimental school focused on learning through making.</p>
-        
-        <div class="project-details">
-            <div class="project-detail">
-                <p class="project-detail-label">Program</p>
-                <p class="project-detail-value">School</p>
+<body class="ds ds-project">
+    <a class="ds-skip" href="#main">Skip to content</a>
+    <div class="ds-frame">
+    <div class="ds-border">
+        <header class="ds-strip">
+            <a class="ds-who" href="../"><svg viewBox="0 0 38 80" aria-hidden="true" focusable="false"><polygon points="0,0 11,6 11,80 0,80" fill="currentColor"/><polygon points="27,24 38,18 38,80 27,80" fill="currentColor"/></svg>Yuchen Qiu</a>
+            <p class="ds-path"><a href="../#projects">Projects</a><span aria-hidden="true">/</span><b>The Weave</b></p>
+            <button class="ds-menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+            <nav class="ds-nav" id="site-nav" aria-label="Primary">
+                <a href="../#projects" aria-current="true">Projects</a>
+                <a href="../films.html">Films</a>
+                <a href="../websites.html">Websites</a>
+                <a href="../research.html">Research</a>
+            </nav>
+            <div class="ds-plaque">
+                <button class="ds-plaque-btn" type="button" aria-expanded="false" aria-controls="site-list">yuchenqiu.com<span class="ds-caret" aria-hidden="true">▾</span><span class="sr-only">: other sites</span></button>
+                <div class="ds-plaque-panel" id="site-list" hidden>
+                    <p class="ds-label">Sites</p>
+                    <ul>
+                        <li><a class="ds-site" href="../" aria-current="true">yuchenqiu.com<small>Studio Liminal · you are here</small></a></li>
+                        <li><a class="ds-site" href="https://datumstudy.com/">datumstudy.com<small>ARE study, one concept at a time</small></a></li>
+                    </ul>
+                </div>
             </div>
-            <div class="project-detail">
-                <p class="project-detail-label">Type</p>
-                <p class="project-detail-value">Adaptive Reuse</p>
-            </div>
-            <div class="project-detail">
-                <p class="project-detail-label">Year</p>
-                <p class="project-detail-value">2020</p>
-            </div>
-            <div class="project-detail">
-                <p class="project-detail-label">Instructor</p>
-                <p class="project-detail-value">Daisy Ames</p>
-            </div>
-            <div class="project-detail">
-                <p class="project-detail-label">Awards</p>
-                <p class="project-detail-value">A' Design Bronze 2026</p>
-            </div>
-        </div>
-    </section>
+        </header>
 
-    <section class="project-content">
-        <div class="project-description">
-            <p>The Weave reimagines education as a process of discovery through making. Housed in a converted industrial building, the school organizes learning around workshops, studios, and shared production spaces rather than traditional classrooms.</p>
-        </div>
-
-        <div class="project-images">
-            <!-- Hero - Exterior View -->
-            <picture><source srcset="../images/school-of-methodology/01-exterior.avif" type="image/avif"><img src="../images/school-of-methodology/01-exterior.jpg" alt="The Weave - Exterior View" class="image-full" decoding="async" fetchpriority="high" width="1800" height="1800"></picture>
-
-            <div class="image-text">
-                <p>The existing industrial structure is transformed through a series of precise insertions—a new timber framework that threads through the building, carving open courtyards and creating layered indoor-outdoor spaces. This courtyard becomes the social heart of the school, visible from all levels.</p>
-            </div>
-
-            <!-- Site Analysis & Methodology -->
-            <picture><source srcset="../images/school-of-methodology/02-site.avif" type="image/avif"><img src="../images/school-of-methodology/02-site.jpg" alt="The Weave - Site Analysis & Methodology" class="image-full" decoding="async" loading="lazy" width="1800" height="1200"></picture>
-
-            <div class="image-text">
-                <p>The adaptive reuse strategy preserves the industrial character of the existing structure—exposed steel, concrete floors, generous ceiling heights—while inserting new elements that support the school's pedagogical approach. Mezzanines, catwalks, and movable partitions allow spaces to be reconfigured as projects evolve.</p>
+        <main id="main">
+        <article>
+            <div class="prj-first">
+                <figure class="prj-hero" style="--hero-pos: 50% 50%; --hw: 1600; --hh: 1600">
+                    <div class="prj-hero-img"><picture><source type="image/avif" srcset="../images/school-of-methodology/01-exterior-1200.avif 1200w, ../images/school-of-methodology/01-exterior-2000.avif 2000w, ../images/school-of-methodology/01-exterior-3200.avif 3200w" sizes="(max-width: 900px) 94vw, calc(100vw - 420px)"><img src="../images/school-of-methodology/01-exterior-2000.jpg" srcset="../images/school-of-methodology/01-exterior-1200.jpg 1200w, ../images/school-of-methodology/01-exterior-2000.jpg 2000w" sizes="(max-width: 900px) 94vw, calc(100vw - 420px)" alt="The Weave - Exterior View" decoding="async" fetchpriority="high" width="3200" height="3200"></picture></div>
+                    <figcaption class="ds-cap"><span>Exterior view</span></figcaption>
+                </figure>
+                <header class="prj-tb">
+                    <div class="ds-cell prj-title">
+                        <p class="ds-label">Project</p>
+                        <h1>The Weave</h1>
+                        <p class="prj-sub">An adaptive reuse project transforming an industrial building into an experimental school focused on learning through making.</p>
+                    </div>
+                    <dl class="prj-facts">
+                        <div class="ds-cell"><dt class="ds-label">Program</dt><dd>School</dd></div>
+                        <div class="ds-cell"><dt class="ds-label">Year</dt><dd>2020</dd></div>
+                        <div class="ds-cell"><dt class="ds-label">Type</dt><dd>Adaptive Reuse</dd></div>
+                        <div class="ds-cell"><dt class="ds-label">Instructor</dt><dd>Daisy Ames</dd></div>
+                        <div class="ds-cell is-wide"><dt class="ds-label">Awards</dt><dd>A' Design Bronze 2026</dd></div>
+                    </dl>
+                    <div class="ds-cell prj-stamp"><span class="ds-label">Studio</span><p>Studio Liminal <span lang="zh">间</span></p></div>
+                    <nav class="prj-pn" aria-label="Adjacent projects">
+                        <a href="the-loop.html" rel="prev"><span class="ds-label">← Previous</span>The Loop</a>
+                        <a href="motion.html" rel="next"><span class="ds-label">Next →</span>Motion</a>
+                    </nav>
+                </header>
             </div>
 
-            <!-- Section -->
-            <picture><source srcset="../images/school-of-methodology/03-section.avif" type="image/avif"><img src="../images/school-of-methodology/03-section.jpg" alt="The Weave - Section" class="image-full" decoding="async" loading="lazy" width="1800" height="1200"></picture>
+            <section class="ds-sheet" aria-labelledby="seq-title">
+                <div class="ds-sheethead"><h2 id="seq-title">Drawings &amp; notes</h2></div>
+                <div class="prj-group is-full">
+                    <div class="prj-lead" data-reveal>
+                        <p class="ds-label">Overview</p>
+                        <p>The Weave reimagines education as a process of discovery through making. Housed in a converted industrial building, the school organizes learning around workshops, studios, and shared production spaces rather than traditional classrooms.</p>
+                        <p>The existing industrial structure is transformed through a series of precise insertions—a new timber framework that threads through the building, carving open courtyards and creating layered indoor-outdoor spaces. This courtyard becomes the social heart of the school, visible from all levels.</p>
+                    </div>
+                </div>
+                <div class="prj-group">
+                    <div class="prj-note"><div class="prj-note-inner" data-reveal>
+                        <p class="ds-label">Adaptive reuse</p>
+                        <p>The adaptive reuse strategy preserves the industrial character of the existing structure—exposed steel, concrete floors, generous ceiling heights—while inserting new elements that support the school's pedagogical approach. Mezzanines, catwalks, and movable partitions allow spaces to be reconfigured as projects evolve.</p>
+                    </div></div>
+                    <div class="prj-drawings">
+                    <figure class="ds-drawing" style="--ar: 1.500; --w: 1800">
+                        <div class="ds-drawing-img"><picture><source type="image/avif" srcset="../images/school-of-methodology/02-site-1200.avif 1200w, ../images/school-of-methodology/02-site-2000.avif 2000w, ../images/school-of-methodology/02-site-3200.avif 3200w, ../images/school-of-methodology/02-site-3600.avif 3600w" sizes="(max-width: 900px) 94vw, 61vw"><img src="../images/school-of-methodology/02-site-2000.jpg" srcset="../images/school-of-methodology/02-site-1200.jpg 1200w, ../images/school-of-methodology/02-site-2000.jpg 2000w" sizes="(max-width: 900px) 94vw, 61vw" alt="The Weave - Site Analysis & Methodology" decoding="async" loading="lazy" width="3600" height="2400"></picture></div>
+                        <figcaption class="ds-cap"><span>Site analysis & methodology</span></figcaption>
+                    </figure>
+                    </div>
+                </div>
+                <div class="prj-group">
+                    <div class="prj-note"><div class="prj-note-inner" data-reveal>
+                        <p class="ds-label">Section</p>
+                        <p>The section reveals how different scales of making are accommodated vertically: heavy workshop equipment on the ground floor, lighter studios and seminar rooms above, and a rooftop greenhouse for material experiments. A continuous stair and ramp system encourages movement and chance encounters between disciplines.</p>
+                    </div></div>
+                    <div class="prj-drawings">
+                    <figure class="ds-drawing" style="--ar: 1.500; --w: 1800">
+                        <div class="ds-drawing-img"><picture><source type="image/avif" srcset="../images/school-of-methodology/03-section-1200.avif 1200w, ../images/school-of-methodology/03-section-2000.avif 2000w, ../images/school-of-methodology/03-section-3200.avif 3200w, ../images/school-of-methodology/03-section-3600.avif 3600w" sizes="(max-width: 900px) 94vw, 61vw"><img src="../images/school-of-methodology/03-section-2000.jpg" srcset="../images/school-of-methodology/03-section-1200.jpg 1200w, ../images/school-of-methodology/03-section-2000.jpg 2000w" sizes="(max-width: 900px) 94vw, 61vw" alt="The Weave - Section" decoding="async" loading="lazy" width="3600" height="2400"></picture></div>
+                        <figcaption class="ds-cap"><span>Section</span></figcaption>
+                    </figure>
+                    </div>
+                </div>
+                <div class="prj-group is-full">
+                    <div class="prj-drawings">
+                    <figure class="ds-drawing" style="--ar: 1.500; --w: 1800">
+                        <div class="ds-drawing-img"><picture><source type="image/avif" srcset="../images/school-of-methodology/04-plan-1200.avif 1200w, ../images/school-of-methodology/04-plan-2000.avif 2000w, ../images/school-of-methodology/04-plan-3200.avif 3200w, ../images/school-of-methodology/04-plan-3600.avif 3600w" sizes="(max-width: 900px) 94vw, 94vw"><img src="../images/school-of-methodology/04-plan-2000.jpg" srcset="../images/school-of-methodology/04-plan-1200.jpg 1200w, ../images/school-of-methodology/04-plan-2000.jpg 2000w" sizes="(max-width: 900px) 94vw, 94vw" alt="The Weave - Floor Plan" decoding="async" loading="lazy" width="3600" height="2400"></picture></div>
+                        <figcaption class="ds-cap"><span>Floor plan</span></figcaption>
+                    </figure>
+                    </div>
+                </div>
+                <div class="prj-group">
+                    <div class="prj-note"><div class="prj-note-inner" data-reveal>
+                        <p class="ds-label">Old and new</p>
+                        <p>New insertions are detailed to read as distinct from the existing structure—lighter, more refined, clearly contemporary. This dialogue between old and new reinforces the school's philosophy: that making something new requires understanding what came before.</p>
+                    </div></div>
+                    <div class="prj-drawings">
+                    <div class="prj-pair" style="--ar: 2.000; --w: 1800">
+                    <figure class="ds-drawing" style="--ar: 1.000; --w: 900">
+                        <div class="ds-drawing-img"><picture><source type="image/avif" srcset="../images/school-of-methodology/05-interior-01-1200.avif 1200w, ../images/school-of-methodology/05-interior-01-1800.avif 1800w" sizes="(max-width: 560px) 94vw, calc(61vw * 0.500)"><img src="../images/school-of-methodology/05-interior-01-1800.jpg" srcset="../images/school-of-methodology/05-interior-01-1200.jpg 1200w, ../images/school-of-methodology/05-interior-01-1800.jpg 1800w" sizes="(max-width: 560px) 94vw, calc(61vw * 0.500)" alt="The Weave - Main Hall" decoding="async" loading="lazy" width="1800" height="1800"></picture></div>
+                        <figcaption class="ds-cap"><span>Main hall</span></figcaption>
+                    </figure>
+                    <figure class="ds-drawing" style="--ar: 1.000; --w: 900">
+                        <div class="ds-drawing-img"><picture><source type="image/avif" srcset="../images/school-of-methodology/06-interior-02-1200.avif 1200w, ../images/school-of-methodology/06-interior-02-1800.avif 1800w" sizes="(max-width: 560px) 94vw, calc(61vw * 0.500)"><img src="../images/school-of-methodology/06-interior-02-1800.jpg" srcset="../images/school-of-methodology/06-interior-02-1200.jpg 1200w, ../images/school-of-methodology/06-interior-02-1800.jpg 1800w" sizes="(max-width: 560px) 94vw, calc(61vw * 0.500)" alt="The Weave - Corridor" decoding="async" loading="lazy" width="1800" height="1800"></picture></div>
+                        <figcaption class="ds-cap"><span>Corridor</span></figcaption>
+                    </figure>
+                    </div>
+                    <div class="prj-pair" style="--ar: 2.000; --w: 1800">
+                    <figure class="ds-drawing" style="--ar: 1.000; --w: 900">
+                        <div class="ds-drawing-img"><picture><source type="image/avif" srcset="../images/school-of-methodology/07-interior-03-1200.avif 1200w, ../images/school-of-methodology/07-interior-03-1800.avif 1800w" sizes="(max-width: 560px) 94vw, calc(61vw * 0.500)"><img src="../images/school-of-methodology/07-interior-03-1800.jpg" srcset="../images/school-of-methodology/07-interior-03-1200.jpg 1200w, ../images/school-of-methodology/07-interior-03-1800.jpg 1800w" sizes="(max-width: 560px) 94vw, calc(61vw * 0.500)" alt="The Weave - Library" decoding="async" loading="lazy" width="1800" height="1800"></picture></div>
+                        <figcaption class="ds-cap"><span>Library</span></figcaption>
+                    </figure>
+                    <figure class="ds-drawing" style="--ar: 1.000; --w: 900">
+                        <div class="ds-drawing-img"><picture><source type="image/avif" srcset="../images/school-of-methodology/08-interior-04-1200.avif 1200w, ../images/school-of-methodology/08-interior-04-1800.avif 1800w" sizes="(max-width: 560px) 94vw, calc(61vw * 0.500)"><img src="../images/school-of-methodology/08-interior-04-1800.jpg" srcset="../images/school-of-methodology/08-interior-04-1200.jpg 1200w, ../images/school-of-methodology/08-interior-04-1800.jpg 1800w" sizes="(max-width: 560px) 94vw, calc(61vw * 0.500)" alt="The Weave - Entryway" decoding="async" loading="lazy" width="1800" height="1800"></picture></div>
+                        <figcaption class="ds-cap"><span>Entryway</span></figcaption>
+                    </figure>
+                    </div>
+                    </div>
+                </div>
+            </section>
 
-            <div class="image-text">
-                <p>The section reveals how different scales of making are accommodated vertically: heavy workshop equipment on the ground floor, lighter studios and seminar rooms above, and a rooftop greenhouse for material experiments. A continuous stair and ramp system encourages movement and chance encounters between disciplines.</p>
+            <nav class="ds-sheet prj-next" aria-label="Previous and next project">
+                <a href="the-loop.html" rel="prev"><span class="ds-label">← Previous project</span><span class="ds-display">The Loop</span></a>
+                <a href="motion.html" rel="next"><span class="ds-label">Next project →</span><span class="ds-display">Motion</span></a>
+            </nav>
+        </article>
+        </main>
+
+        <footer class="ds-foot">
+            <div>
+                <span class="ds-label">Studio</span>
+                <p class="ds-display">Studio Liminal <span lang="zh">间</span></p>
             </div>
-
-            <!-- Floor Plan -->
-            <picture><source srcset="../images/school-of-methodology/04-plan.avif" type="image/avif"><img src="../images/school-of-methodology/04-plan.jpg" alt="The Weave - Floor Plan" class="image-full" decoding="async" loading="lazy" width="1800" height="1200"></picture>
-
-            <!-- Interior Views -->
-            <div class="image-grid">
-                <picture><source srcset="../images/school-of-methodology/05-interior-01.avif" type="image/avif"><img src="../images/school-of-methodology/05-interior-01.jpg" alt="The Weave - Main Hall" decoding="async" loading="lazy" width="1000" height="1000"></picture>
-                <picture><source srcset="../images/school-of-methodology/06-interior-02.avif" type="image/avif"><img src="../images/school-of-methodology/06-interior-02.jpg" alt="The Weave - Corridor" decoding="async" loading="lazy" width="1000" height="1000"></picture>
+            <div>
+                <span class="ds-label">Contact</span>
+                <p><a href="mailto:yauyueson@outlook.com">yauyueson@outlook.com</a><br>New York City</p>
             </div>
-
-            <div class="image-grid">
-                <picture><source srcset="../images/school-of-methodology/07-interior-03.avif" type="image/avif"><img src="../images/school-of-methodology/07-interior-03.jpg" alt="The Weave - Library" decoding="async" loading="lazy" width="1000" height="1000"></picture>
-                <picture><source srcset="../images/school-of-methodology/08-interior-04.avif" type="image/avif"><img src="../images/school-of-methodology/08-interior-04.jpg" alt="The Weave - Entryway" decoding="async" loading="lazy" width="1000" height="1000"></picture>
+            <div>
+                <span class="ds-label">Sites</span>
+                <ul class="mono">
+                    <li><a href="../">yuchenqiu.com</a></li>
+                    <li><a href="https://datumstudy.com/">datumstudy.com</a></li>
+                </ul>
             </div>
-
-            <div class="image-text">
-                <p>New insertions are detailed to read as distinct from the existing structure—lighter, more refined, clearly contemporary. This dialogue between old and new reinforces the school's philosophy: that making something new requires understanding what came before.</p>
+            <div>
+                <span class="ds-label">Copyright</span>
+                <p class="mono">© 2026 Yuchen Qiu</p>
             </div>
-        </div>
-    </section>
-
-    <nav class="project-nav">
-        <a href="the-loop.html" class="prev" aria-label="Previous project: The Loop">← The Loop</a>
-        <a href="motion.html" class="next" aria-label="Next project: Motion">Motion →</a>
-    </nav>
-    </main>
-
-    <footer>
-        <span>© 2025 Yuchen Qiu</span>
-    </footer>
-    <script src="../vendor/gsap/gsap.min.js" defer></script>
-    <script src="../vendor/gsap/ScrollTrigger.min.js" defer></script>
-    <script src="../animations.js" defer></script>
+        </footer>
+    </div>
+    </div>
 </body>
 </html>
