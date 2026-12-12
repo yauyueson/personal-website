@@ -2935,6 +2935,11 @@ a.ds-site:hover {
     object-position: center bottom;
 }
 
+/* Nor the top of the highest phone */
+.is-tint .web-render {
+    object-position: center 25%;
+}
+
 .web-intro,
 .web-figures {
     position: relative;
@@ -3010,7 +3015,8 @@ a.ds-site:hover {
    scripts/update-datum.py) keeps 1,275 or 12,750 clear of the laptop. */
 .web-figures .is-lead dd {
     margin-left: -0.05em;
-    font-size: min(13.6cqw, calc(40.8cqw / var(--chars, 3)));
+    padding-bottom: calc((var(--chars, 3) - 3) * 0.06em); /* room for the comma's tail */
+    font-size: min(13.6cqw, calc(47cqw / var(--chars, 3)));
     letter-spacing: -0.045em;
 }
 
@@ -3159,6 +3165,7 @@ a.ds-site:hover {
     .web-intro p {
         max-width: 60ch;
         margin: 0;
+        text-wrap: balance;
     }
 
     .web-render {
@@ -3177,22 +3184,17 @@ a.ds-site:hover {
     }
 }
 
-/* Phones: tall renders. The large type sits in their empty top; the date and
-   the link sit on paper below. */
+/* Phones: tall renders. The large type sits in their empty top, the date on
+   the clear floor at lower left, the link on paper below. */
 @media (max-width: 640px) {
     .web-intro {
         grid-template-columns: minmax(0, 1fr);
         justify-items: start;
-        padding: var(--s5) var(--s3);
+        padding: var(--s5) var(--s3) var(--s4);
     }
 
     .web-render {
         aspect-ratio: 2 / 3;
-    }
-
-    /* A little shorter, so the next picture shows under the first */
-    .is-paper .web-render {
-        aspect-ratio: 7 / 10;
     }
 
     .web-figures {
@@ -3205,7 +3207,7 @@ a.ds-site:hover {
         z-index: 1;
         grid-area: 2 / 1;
         align-self: start;
-        margin: 18px var(--s3) 0;
+        margin: var(--s4) var(--s3) 0;
     }
 
     .web-figures dd {
@@ -3217,7 +3219,7 @@ a.ds-site:hover {
     }
 
     .web-figures .is-lead dd {
-        font-size: min(41cqw, calc(123cqw / var(--chars, 3)));
+        font-size: min(39cqw, calc(135cqw / var(--chars, 3)));
     }
 
     .web-steps {
@@ -3231,5 +3233,13 @@ a.ds-site:hover {
         padding: var(--s3);
         color: var(--ink);
         background: var(--paper);
+    }
+
+    .is-paper .web-figures > p {
+        z-index: 1;
+        grid-area: 2 / 1;
+        align-self: end;
+        max-width: 21ch;
+        background: none;
     }
 }
