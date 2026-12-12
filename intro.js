@@ -19,7 +19,7 @@
 
     var root = document.documentElement;
     var overlay = document.querySelector('.intro');
-    var SKIP = ['pointerdown', 'touchstart', 'wheel', 'keydown', 'focusin', 'scroll'];
+    var SKIP = ['touchstart', 'wheel', 'keydown', 'focusin', 'scroll'];
     var running = [];
     var timer, size;
 
@@ -31,6 +31,44 @@
         if (viewport() !== size) finish();
     }
 
+    // Is this point on the part of the sheet that shows right now? Reads the
+    // opening's corners off the cover as currently drawn (see cover()).
+    function uncovered(x, y) {
+        var part = function (name) { return getComputedStyle(overlay.querySelector('.intro-' + name)); };
+        var n = (part('cover').clipPath.match(/-?[\d.]+(?=px)/g) || []).map(Number);
+        if (n.length < 26 || part('paper').opacity > 0.5) return false;   // still the bare mark
+        var tl = [n[12], n[13]], tr = [n[14], n[15]], bottom = n[19];
+        var top = tl[1] + (tr[1] - tl[1]) * (x - tl[0]) / (tr[0] - tl[0]);
+        return x > tl[0] && x < tr[0] && y > top && y < bottom;
+    }
+
+    // Drops the click that belongs to the press just made, and only that one
+    function swallowClick() {
+        function drop(e) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            stop();
+        }
+        function stop() {
+            ['click', 'auxclick'].forEach(function (type) { window.removeEventListener(type, drop, true); });
+            ['pointerdown', 'pointercancel', 'keydown'].forEach(function (type) { window.removeEventListener(type, stop, true); });
+            window.removeEventListener('pointerup', release, true);
+        }
+        function release() {
+            setTimeout(stop, 400);   // a press that never became a click
+        }
+        ['click', 'auxclick'].forEach(function (type) { window.addEventListener(type, drop, true); });
+        // Any newer input is the visitor's next action: leave it alone
+        ['pointerdown', 'pointercancel', 'keydown'].forEach(function (type) { window.addEventListener(type, stop, true); });
+        window.addEventListener('pointerup', release, true);
+    }
+
+    // A press on the sheet goes through to it; on the white or the bars it only skips
+    function onPress(e) {
+        if (!uncovered(e.clientX, e.clientY)) swallowClick();
+        finish();
+    }
+
     // Straight to the finished page. Safe to call at any time, more than once.
     function finish() {
         clearTimeout(timer);
@@ -39,6 +77,7 @@
         SKIP.forEach(function (type) {
             window.removeEventListener(type, finish, true);
         });
+        window.removeEventListener('pointerdown', onPress, true);
         window.removeEventListener('resize', onResize);
         window.removeEventListener('pagehide', finish);
         window.removeEventListener('beforeprint', finish);
@@ -170,8 +209,10 @@
     function play() {
         if (!overlay || !overlay.animate) return finish();
         size = viewport();
-        // Any input ends the intro and still reaches the page (nothing is prevented,
-        // and the overlay takes no pointer events)
+        // Any input ends the intro. Keys, wheel and touch scrolling still reach the
+        // page; a press on the white does not open the link hidden under it.
+        overlay.style.pointerEvents = 'none';
+        window.addEventListener('pointerdown', onPress, true);
         SKIP.forEach(function (type) {
             window.addEventListener(type, finish, { capture: true, passive: true });
         });
