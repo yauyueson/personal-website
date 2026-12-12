@@ -1,0 +1,169 @@
+/**
+ * Homepage opening: the two bars of the mark part, the sheet is uncovered
+ * between them, and they land as the left and right rules of the frame.
+ *
+ * Runs only when the inline script in index.html's <head> has set
+ * <html data-intro="play"> (first visit, or ?intro=1). That script also owns
+ * the 3s fallback, so if this file never arrives the page still shows.
+ * The page underneath is never touched: a white cover with a hole sits on top.
+ * Native Web Animations only; does not wait for GSAP.
+ */
+(function () {
+    'use strict';
+
+    var HOLD = 350;    // the mark stands still
+    var MOVE = 1450;   // the bars part
+    var LIMIT = 3000;  // from first paint to the bare page, whatever happens
+    var EASE = 'cubic-bezier(0.7, 0, 0.15, 1)';   // heavy start, long settle, no overshoot
+
+    var root = document.documentElement;
+    var overlay = document.querySelector('.intro');
+    var SKIP = ['pointerdown', 'touchstart', 'wheel', 'keydown', 'focusin', 'scroll'];
+    var running = [];
+    var timer, size;
+
+    function viewport() {
+        return window.innerWidth + 'x' + window.innerHeight;
+    }
+
+    function onResize() {
+        if (viewport() !== size) finish();
+    }
+
+    // Straight to the finished page. Safe to call at any time, more than once.
+    function finish() {
+        clearTimeout(timer);
+        clearTimeout(window.introTimer);
+        root.setAttribute('data-intro', 'done');
+        SKIP.forEach(function (type) {
+            window.removeEventListener(type, finish, true);
+        });
+        window.removeEventListener('resize', onResize);
+        window.removeEventListener('pagehide', finish);
+        window.removeEventListener('beforeprint', finish);
+        document.removeEventListener('visibilitychange', finish);
+        running.forEach(function (a) {
+            a.onfinish = null;
+            a.cancel();
+        });
+        running = [];
+    }
+
+    function polygon(points, rule) {
+        return 'polygon(' + (rule ? rule + ', ' : '') + points.map(function (p) {
+            return p[0].toFixed(3) + 'px ' + p[1].toFixed(3) + 'px';
+        }).join(', ') + ')';
+    }
+
+    // Each shape is [from, to] with the same corners in the same order, and all
+    // share one curve, so bars and opening stay locked together on every frame.
+    function shapes() {
+        var box = overlay.getBoundingClientRect();
+        var mark = overlay.querySelector('svg').getBoundingClientRect();
+        var frame = document.querySelector('.ds-border');
+        var sheet = document.querySelector('.idx');
+        var f = frame.getBoundingClientRect();
+        var u = mark.width / 38;
+        var rule = parseFloat(getComputedStyle(frame).borderLeftWidth);
+
+        // Desktop: the first sheet closes on its own rule. Phones: the frame
+        // runs on past the screen, so the bars stop at the screen edge.
+        var closed = parseFloat(getComputedStyle(sheet).marginBottom) > 0;
+        var end = closed ? sheet.getBoundingClientRect().bottom : f.bottom;
+        var top = f.top;
+        var bottom = Math.min(end, box.height);
+
+        function at(x, y) {
+            return [mark.left + x * u, mark.top + y * u];
+        }
+
+        // The opening runs to the middle of each bar; the bar covers its edge.
+        function cover(tl, tr, br, bl, l, r) {
+            var W = box.width, H = box.height;
+            return polygon([
+                [0, 0], [W, 0], [W, H], [0, H], [0, 0],
+                [l, tl[1]], tl, tr, [r, tr[1]], [r, br[1]], [l, bl[1]], [l, tl[1]],
+                [0, 0]
+            ], 'evenodd');
+        }
+
+        return {
+            left: [
+                polygon([at(0, 0), at(11, 6), at(11, 80), at(0, 80)]),
+                polygon([[f.left, top], [f.left + rule, top], [f.left + rule, bottom], [f.left, bottom]])
+            ],
+            right: [
+                polygon([at(27, 24), at(38, 18), at(38, 80), at(27, 80)]),
+                polygon([[f.right - rule, top], [f.right, top], [f.right, bottom], [f.right - rule, bottom]])
+            ],
+            cover: [
+                cover(at(11, 6), at(27, 24), at(27, 80), at(11, 80), at(5.5, 0)[0], at(32.5, 0)[0]),
+                cover([f.left + rule, top], [f.right - rule, top], [f.right - rule, bottom], [f.left + rule, bottom],
+                    f.left + rule / 2, f.right - rule / 2)
+            ]
+        };
+    }
+
+    function animate(el, keyframes, delay, duration, easing) {
+        var a = el.animate(keyframes, { delay: delay, duration: duration, easing: easing || 'linear', fill: 'both' });
+        running.push(a);
+        return a;
+    }
+
+    function start() {
+        if (root.getAttribute('data-intro') !== 'play') return;
+        try {
+            // The mark may have been on screen for a while already (slow script)
+            var paint = performance.getEntriesByType('paint')[0];
+            var shown = overlay.hasAttribute('data-replay') || !paint ? 0 : performance.now() - paint.startTime;
+            if (window.scrollY > 0 || shown + MOVE > LIMIT) return finish();
+            var hold = Math.max(0, HOLD - shown);
+
+            clearTimeout(window.introTimer);
+            timer = setTimeout(finish, LIMIT - shown);
+
+            var s = shapes();
+            var part = function (name) { return overlay.querySelector('.intro-' + name); };
+            var bar = animate(part('left'), { clipPath: s.left }, hold, MOVE, EASE);
+            animate(part('right'), { clipPath: s.right }, hold, MOVE, EASE);
+            animate(part('cover'), { clipPath: s.cover }, hold, MOVE, EASE);
+            // The gap inside the mark is white paper; the sheet comes up in it as the bars leave
+            animate(part('paper'), { opacity: [1, 0] }, hold + 120, 360);
+            animate(overlay.querySelector('svg'), { opacity: [0, 0] }, 0, 1);
+            // The small mark in the nav strip returns once the bars have landed
+            animate(document.querySelector('.ds-who svg'), { opacity: [0, 1] }, hold + MOVE - 220, 220);
+            bar.onfinish = finish;
+        } catch (e) {
+            finish();
+        }
+    }
+
+    function play() {
+        if (!overlay || !overlay.animate) return finish();
+        size = viewport();
+        // Any input ends the intro and still reaches the page (nothing is prevented,
+        // and the overlay takes no pointer events)
+        SKIP.forEach(function (type) {
+            window.addEventListener(type, finish, { capture: true, passive: true });
+        });
+        window.addEventListener('resize', onResize);
+        window.addEventListener('pagehide', finish);
+        window.addEventListener('beforeprint', finish);
+        document.addEventListener('visibilitychange', finish);
+        // Two frames: the still mark is on screen before the hold is counted
+        requestAnimationFrame(function () {
+            requestAnimationFrame(start);
+        });
+    }
+
+    // For the preview page's replay button
+    window.replayIntro = function () {
+        finish();
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        overlay.setAttribute('data-replay', '');
+        root.setAttribute('data-intro', 'play');
+        requestAnimationFrame(play);
+    };
+
+    if (root.getAttribute('data-intro') === 'play') play();
+})();

@@ -44,8 +44,10 @@
     /**
      * Drawing set — index: sheet captions settle in after the images paint.
      * Images are never hidden (LCP).
+     * Skipped when the opening (intro.js) plays: that is the entrance.
      */
     function initIndexEntrance() {
+        if (document.documentElement.hasAttribute('data-intro')) return;
         const caps = document.querySelectorAll('.idx-cap, .idx-also-cap, .idx-tb > div');
         if (!caps.length) return;
         gsap.from(caps, {
