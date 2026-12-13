@@ -2485,10 +2485,6 @@ a.ds-site:hover {
     object-fit: cover;
 }
 
-.idx-also-img.is-top img {
-    object-position: top;
-}
-
 /* Research figures are drawings: shown whole, never cropped */
 .idx-also-img.is-fig {
     background: var(--paper);
@@ -2890,7 +2886,7 @@ a.ds-site:hover {
 }
 
 /* ---------- Websites: Datum ----------
-   3D renders, one per screen, in plain document flow. Each fills the
+   Three renders, one per screen, in plain document flow. Each fills the
    frame; words and weekly figures are type laid over its empty left side.
    Sizes follow the stage (cqw), so 1440 and 2560 keep one composition.
    The height cap leaves the edge of the next picture in view. */
@@ -2917,6 +2913,11 @@ a.ds-site:hover {
     --web-ground: #e4e2dd;
 }
 
+.web-stage.is-blue {
+    --web-ground: #2c4899;
+    color: var(--paper);
+}
+
 .web-stage.is-tint {
     --web-ground: #cdd5ee;
 }
@@ -2929,7 +2930,17 @@ a.ds-site:hover {
     object-fit: cover;
 }
 
-/* A shorter stage must not cut the top of the highest phone */
+/* A shorter stage must not cut the laptop's lid or the phone's foot */
+.is-paper .web-render {
+    object-position: center 70%;
+}
+
+/* The phone runs off the top; a shorter stage must not cut its foot */
+.is-blue .web-render {
+    object-position: center bottom;
+}
+
+/* Nor the top of the highest phone */
 .is-tint .web-render {
     object-position: center 25%;
 }
@@ -3017,25 +3028,6 @@ a.ds-site:hover {
 .web-figures > p {
     margin-top: clamp(16px, 1.5cqw, 36px);
     font: 400 clamp(12px, 0.85cqw, 18px)/1.5 var(--font-mono);
-}
-
-/* A figure as one line of small type, under the steps */
-.web-figures .web-inline {
-    margin-top: clamp(16px, 1.5cqw, 36px);
-}
-
-.web-figures .web-inline > div {
-    flex: 0 1 auto;
-    flex-direction: row-reverse;
-    align-items: baseline;
-    gap: 0.6ch;
-}
-
-.web-figures .web-inline dt,
-.web-figures .web-inline dd {
-    margin: 0;
-    font: 500 clamp(13px, 1cqw, 22px)/1.35 var(--font-mono);
-    letter-spacing: 0;
 }
 
 /* Left to right on the blocks, top to bottom here */
@@ -3197,8 +3189,9 @@ a.ds-site:hover {
     }
 }
 
-/* Phones: tall renders. The large type sits in their empty top, the date on
-   the clear floor at lower left, the link on paper below. */
+/* Phones: tall renders. The large type sits in their empty top (on blue, the
+   empty foot), the date on the clear floor at lower left, the link on paper
+   below. */
 @media (max-width: 640px) {
     .web-intro {
         grid-template-columns: minmax(0, 1fr);
@@ -3221,6 +3214,12 @@ a.ds-site:hover {
         grid-area: 2 / 1;
         align-self: start;
         margin: var(--s4) var(--s3) 0;
+    }
+
+    /* The phone comes in from the top here, so its caption stays whole */
+    .is-blue .web-figures dl {
+        align-self: end;
+        margin: 0 var(--s3) var(--s5);
     }
 
     .web-figures dd {
@@ -3246,18 +3245,6 @@ a.ds-site:hover {
         padding: var(--s3);
         color: var(--ink);
         background: var(--paper);
-    }
-
-    .web-figures .web-inline {
-        grid-area: 3 / 1;
-        margin: 0;
-        padding: var(--s3) var(--s3) 0;
-        color: var(--ink);
-        background: var(--paper);
-    }
-
-    .web-figures .web-inline + p {
-        grid-area: 4 / 1;
     }
 
     .is-paper .web-figures > p {
